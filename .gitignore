@@ -1,0 +1,4 @@
+
+# Local execution logs
+/cli/log/*
+!/cli/log/.gitkeep

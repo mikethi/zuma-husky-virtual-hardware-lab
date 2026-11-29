@@ -1,0 +1,9 @@
+post_install() {
+  echo "==> omatel-agent starts on its own when Phone or Messages opens (D-Bus activation);"
+  echo "    there is nothing to enable."
+}
+
+post_upgrade() {
+  echo "==> omatel-agent: a running agent keeps the old version until you log out again,"
+  echo "    or until: systemctl --user restart omatel-agent"
+}

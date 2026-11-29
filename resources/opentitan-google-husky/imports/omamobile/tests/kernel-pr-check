@@ -1,0 +1,444 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+# tools/kernel-pr-check's commit checks against a stand-in kernel tree (a
+# git repository with a fake scripts/checkpatch.pl): sign-offs, prefixes,
+# checkpatch errors and warnings, and a checker that is missing or doesn't
+# run to the end. Its device-tree comparison runs against a second
+# stand-in whose make prints the messages each board file asks for; the
+# real builds (clang, dtc, dt-validate) need a real tree and are run by hand.
+set -euo pipefail
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+t=$(mktemp -d)
+trap 'rm -rf "$t"' EXIT
+fail() { echo "not ok - $*" >&2; exit 1; }
+
+k=$t/linux
+mkdir -p "$k/scripts" "$k/drivers"
+# checkpatch's stand-in: an ERROR for any added line with "BADSTYLE", a
+# WARNING for "WARNSTYLE", and checkpatch's exit status: 1 when it reported
+# something.
+cat > "$k/scripts/checkpatch.pl" <<'EOF'
+#!/usr/bin/perl
+my $st = 0;
+while (<STDIN>) {
+  if (/^\+.*BADSTYLE/) { print "-:1: ERROR:CODE_STYLE: bad style\n"; $st = 1; }
+  if (/^\+.*WARNSTYLE/) { print "-:1: WARNING:CODE_STYLE: odd style\n"; $st = 1; }
+}
+exit $st;
+EOF
+chmod +x "$k/scripts/checkpatch.pl"
+cd "$k"
+git init -q -b omamobile
+git config user.name "A Human"
+git config user.email human@example.org
+echo base > drivers/a.c
+git add -A && git commit -q -m "base"
+
+run() { # name expect [pattern] [absent pattern]; $rbase and $rhead stand in for omamobile and HEAD
+  local out status=0
+  out=$("$here/tools/kernel-pr-check" -C "$k" "${rbase:-omamobile}" "${rhead:-HEAD}" 2>&1) || status=$?
+  [[ $status == "$2" ]] || { echo "$out"; fail "$1: exit $status, expected $2"; }
+  [[ -z ${3:-} ]] || grep -c -- "$3" <<<"$out" >/dev/null || { echo "$out"; fail "$1: says '$3'"; }
+  [[ -z ${4:-} ]] || ! grep -c -- "$4" <<<"$out" >/dev/null || { echo "$out"; fail "$1: says '$4'"; }
+}
+branch() { git checkout -q omamobile && git checkout -q -b "$1"; }
+
+branch good
+echo good >> drivers/a.c
+git commit -q -am "drivers: a: a good change" -m "Signed-off-by: A Human <human@example.org>" -m "Assisted-by: Claude:claude-opus-5-5"
+run "a good commit" 0
+echo "ok - a signed-off, prefixed, clean commit passes (Assisted-by is fine)"
+
+branch nosob
+echo x >> drivers/a.c
+git commit -q -am "drivers: a: unsigned"
+run "no sign-off" 1 "no human Signed-off-by"
+echo "ok - a commit without a sign-off fails"
+
+branch other
+echo x >> drivers/a.c
+git commit -q -am "drivers: a: someone else signs" -m "Signed-off-by: Someone Else <else@example.org>"
+run "not the author's sign-off" 1 "no Signed-off-by from the author"
+echo "ok - a sign-off that isn't the author's fails"
+
+branch aisob
+echo x >> drivers/a.c
+git commit -q -am "drivers: a: AI signs" -m "Signed-off-by: A Human <human@example.org>" -m "Signed-off-by: Claude <noreply@anthropic.com>"
+run "an AI sign-off" 1 "from an AI agent"
+echo "ok - an AI Signed-off-by fails"
+
+# An AI's name is matched as a whole word: Claudette Tillman at precursor
+# and Dana Geminiani are human sign-offs, and every AI form still fails.
+# The pattern is this tool's own line; tools/pr-check's policy line also
+# says "from an AI agent".
+branch tillman
+echo x >> drivers/a.c
+git -c user.name="Claudette Tillman" -c user.email=claudette@precursor.example.org commit -q -am "drivers: a: Tillman signs" \
+  -m "Signed-off-by: Claudette Tillman <claudette@precursor.example.org>"
+run "a name that only contains AI names" 0
+branch geminiani
+echo x >> drivers/a.c
+git -c user.name="Dana Geminiani" -c user.email=dana.geminiani@example.org commit -q -am "drivers: a: Geminiani signs" \
+  -m "Signed-off-by: Dana Geminiani <dana.geminiani@example.org>"
+run "a surname that only contains an AI's name" 0 "" ": no human Signed-off-by"
+i=0
+for who in "Claude Opus 5.5 <noreply@anthropic.com>" "Anthropic <helper@example.org>" "OpenAI <helper@example.org>" \
+  "GitHub Copilot <copilot@users.noreply.github.com>" "Codex <helper@example.org>" "ChatGPT <chatgpt@example.org>" \
+  "Cursor Agent <cursoragent@cursor.com>" "Gemini <gemini@example.org>" "An LLM <llm@example.org>" \
+  "Claude3 <helper@example.org>" "dependabot[bot] <dependabot[bot]@users.noreply.github.com>"; do
+  branch "aisob-$((i += 1))"
+  echo x >> drivers/a.c
+  git commit -q -am "drivers: a: AI signs" -m "Signed-off-by: A Human <human@example.org>" -m "Signed-off-by: $who"
+  run "Signed-off-by: $who" 1 ": a Signed-off-by from an AI agent"
+done
+echo "ok - a name that only contains an AI's name passes; each AI form fails"
+
+branch noprefix
+echo x >> drivers/a.c
+git commit -q -am "Fix the thing" -m "Signed-off-by: A Human <human@example.org>"
+run "no prefix" 1 "without a subsystem prefix"
+echo "ok - a subject without a subsystem prefix fails"
+
+# L-1147 / kernel #279: mainline PM / devfreq: uses spaces around /.
+# The old character class rejected that spelling while accepting PM/devfreq:.
+branch pm-spaced
+echo x >> drivers/a.c
+python3 -c "open('$t/msg','w').write('PM / ' 'devfreq: scale the MIF\n\nSigned-off-by: A Human <human@example.org>\n')"
+git commit -q -a -F "$t/msg"
+run "spaced slash prefix" 0
+echo "ok - a mainline spaced-slash PM/devfreq subject passes"
+
+branch pm-nospace
+echo x >> drivers/a.c
+git commit -q -am "PM/devfreq: scale the MIF" -m "Signed-off-by: A Human <human@example.org>"
+run "PM/devfreq without spaces" 0
+echo "ok - a PM/devfreq: subject without spaces still passes"
+
+branch pm-spaces-no-slash
+echo x >> drivers/a.c
+python3 -c "open('$t/msg','w').write('PM  ' 'devfreq: spaces without a slash\n\nSigned-off-by: A Human <human@example.org>\n')"
+git commit -q -a -F "$t/msg"
+run "spaces without a slash" 1 "without a subsystem prefix"
+echo "ok - spaces between prefix words without a slash still fail"
+
+branch pm-leading-slash
+echo x >> drivers/a.c
+python3 -c "open('$t/msg','w').write(' / ' 'devfreq: leading slash space\n\nSigned-off-by: A Human <human@example.org>\n')"
+git commit -q -a -F "$t/msg"
+run "leading slash space" 1 "without a subsystem prefix"
+echo "ok - a subject that starts with a spaced slash still fails"
+
+branch nested-prefix
+echo x >> drivers/a.c
+git commit -q -am "drivers: a: still a nested prefix" -m "Signed-off-by: A Human <human@example.org>"
+run "nested colon prefixes" 0
+echo "ok - existing nested subsystem prefixes still pass"
+
+branch empty-slash-segment
+echo x >> drivers/a.c
+python3 -c "open('$t/msg','w').write('PM/: empty after slash\n\nSigned-off-by: A Human <human@example.org>\n')"
+git commit -q -a -F "$t/msg"
+run "empty slash segment" 1 "without a subsystem prefix"
+echo "ok - an empty segment after / still fails"
+
+branch spaced-empty-slash
+echo x >> drivers/a.c
+python3 -c "open('$t/msg','w').write('PM / : empty after spaced slash\n\nSigned-off-by: A Human <human@example.org>\n')"
+git commit -q -a -F "$t/msg"
+run "empty segment after spaced slash" 1 "without a subsystem prefix"
+echo "ok - an empty segment after a spaced / still fails"
+
+branch style
+echo "BADSTYLE" >> drivers/a.c
+git commit -q -am "drivers: a: style" -m "Signed-off-by: A Human <human@example.org>"
+run "a checkpatch error" 1 "checkpatch --strict errors" "didn't run to the end"
+echo "ok - a checkpatch error fails"
+
+nc_status=0
+nc_out=$("$here/tools/kernel-pr-check" --no-checkpatch -C "$k" omamobile HEAD 2>&1) || nc_status=$?
+[[ $nc_status == 0 ]] || { echo "$nc_out"; fail "--no-checkpatch: exit $nc_status, expected 0"; }
+grep -c 'checkpatch: --no-checkpatch # SKIP' <<<"$nc_out" >/dev/null || { echo "$nc_out"; fail "--no-checkpatch: doesn't say it skipped"; }
+echo "ok - --no-checkpatch skips checkpatch and still runs the rest"
+
+branch coauthor
+echo x >> drivers/a.c
+git commit -q -am "drivers: a: co-authored" -m "Signed-off-by: A Human <human@example.org>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+run "a Co-Authored-By trailer" 0 "^ok - Co-Authored-By trailers.*# WARN"
+st_status=0
+st_out=$("$here/tools/kernel-pr-check" --strict-trailers -C "$k" omamobile HEAD 2>&1) || st_status=$?
+[[ $st_status == 0 ]] && grep -c "^ok - Co-Authored-By trailers.*# WARN" <<<"$st_out" >/dev/null || { echo "$st_out"; fail "--strict-trailers: a Co-Authored-By trailer still only warns"; }
+echo "ok - a Co-Authored-By trailer warns, with the old --strict-trailers too"
+
+branch warn
+echo "WARNSTYLE" >> drivers/a.c
+git commit -q -am "drivers: a: warn" -m "Signed-off-by: A Human <human@example.org>"
+run "a checkpatch warning" 0 "checkpatch --strict: no errors (1 warnings"
+echo "ok - a checkpatch warning (exit 1) is listed, not failed"
+
+# A checker that doesn't run to the end fails, and what it said on stderr
+# is shown. checkpatch comes from the merge base, so each one is committed
+# on its own base, with a clean change on top.
+cpbase() { # name [checker]   (no checker: the base deletes it)
+  branch "cp-$1"
+  if [[ -n ${2:-} ]]; then printf '%s\n' "$2" > scripts/checkpatch.pl; else git rm -q scripts/checkpatch.pl; fi
+  git commit -q -am "base: $1 checker"
+  git checkout -q -b "cp-$1-change"
+  echo x >> drivers/a.c
+  git commit -q -am "drivers: a: a clean change" -m "Signed-off-by: A Human <human@example.org>"
+  git checkout -q omamobile   # the tree the tool reads always has a checker
+}
+cpbase crash 'while (<STDIN>) {} print STDERR "checkpatch: crashed here\n"; exit 255;'
+rbase=cp-crash rhead=cp-crash-change run "a crashing checker" 1 "^    checkpatch: crashed here" "no errors"
+cpbase syntax 'sub {'
+rbase=cp-syntax rhead=cp-syntax-change run "a checker that doesn't compile" 1 "didn't run to the end" "no errors"
+cpbase stdout 'while (<STDIN>) {} print "checkpatch: needs a newer perl\n"; exit 1;'
+rbase=cp-stdout rhead=cp-stdout-change run "a checker that exits 1 reporting nothing" 1 "^    checkpatch: needs a newer perl" "no errors"
+cpbase signal 'kill "TERM", $$;'
+rbase=cp-signal rhead=cp-signal-change run "a checker killed by a signal" 1 ": exit 143$" "no errors"
+echo "ok - a checker that crashes, doesn't compile, exits 1 with no report or dies on a signal fails, with what it said"
+cpbase missing
+rbase=cp-missing rhead=cp-missing-change run "a merge base without a checker" 1 "Can't open perl script" "no errors"
+echo "ok - a merge base without scripts/checkpatch.pl fails"
+
+# CI runs `kernel-pr-check -C linux` from the directory that contains the
+# kernel checkout. The path has to still work after the tool cds in.
+rel_status=0
+rel_out=$(cd "$t" && "$here/tools/kernel-pr-check" -C linux omamobile good 2>&1) || rel_status=$?
+[[ $rel_status == 0 ]] || { echo "$rel_out"; fail "relative -C: exit $rel_status"; }
+grep -q 'policy (tools/pr-check)' <<<"$rel_out" || { echo "$rel_out"; fail "relative -C did not run the policy check"; }
+echo "ok - a relative -C still reaches the kernel tree"
+
+miss_status=0
+miss_out=$("$here/tools/kernel-pr-check" -C "$t/no-such-tree" omamobile HEAD 2>&1) || miss_status=$?
+[[ $miss_status == 2 ]] || { echo "$miss_out"; fail "missing tree: exit $miss_status, expected 2"; }
+grep -q 'no such tree' <<<"$miss_out" || { echo "$miss_out"; fail "missing tree: silent"; }
+echo "ok - a missing -C is reported"
+
+in_status=0
+in_out=$("$here/tools/kernel-pr-check" -C "$k" --build "$k/out" omamobile HEAD 2>&1) || in_status=$?
+[[ $in_status == 2 ]] || { echo "$in_out"; fail "--build inside the tree: exit $in_status, expected 2"; }
+grep -q 'inside the kernel tree' <<<"$in_out" || { echo "$in_out"; fail "--build inside the tree: silent"; }
+rel_build_status=0
+rel_build_out=$(cd "$k" && "$here/tools/kernel-pr-check" -C . --build out omamobile HEAD 2>&1) || rel_build_status=$?
+[[ $rel_build_status == 2 ]] || { echo "$rel_build_out"; fail "a relative --build inside the tree: exit $rel_build_status, expected 2"; }
+echo "ok - --build is refused inside the kernel tree, relative or not"
+
+# Nor where the builds would delete the tree or its git directory. clang and
+# ld.lld stubs let the tool reach the builds, and its rm records what under
+# $c (resolved, as the rm compares resolved paths) it is asked to delete and
+# deletes none of it: a regression reports the deletion instead of making it.
+c=$(cd -- "$t" && pwd -P)/collide real_rm=$(command -v rm)
+mkdir -p "$c/bin" "$c/link-out" "$c/deep-out/build"
+printf '#!/bin/sh\nexit 0\n' > "$c/bin/clang"
+cp "$c/bin/clang" "$c/bin/ld.lld"
+cat > "$c/bin/rm" <<'EOF'
+#!/bin/bash
+for a; do [[ $a == -* ]] || [[ $(realpath -m -- "$a")/ != "$COLLIDE"/* ]] || { echo "$a" >> "$COLLIDE/rm.log"; exit 1; }; done
+exec "$REAL_RM" "$@"
+EOF
+chmod +x "$c/bin/clang" "$c/bin/ld.lld" "$c/bin/rm"
+git clone -q "$k" "$c/src"
+git clone -q "$k" "$c/main/src"
+git -C "$c/main/src" worktree add -q "$c/main/wt" HEAD
+ln -s "$c/src" "$c/link-out/build"
+ln -s "$c/src/arch" "$c/deep-out/build/arch"
+refused() { # name tree out
+  local out status=0
+  out=$(PATH=$c/bin:$PATH COLLIDE=$c REAL_RM=$real_rm "$here/tools/kernel-pr-check" -C "$2" --build "$3" origin/omamobile HEAD 2>&1) || status=$?
+  [[ ! -e $c/rm.log ]] || { echo "$out"; fail "$1: deleted $(paste -sd' ' "$c/rm.log")"; }
+  [[ $status == 2 ]] || { echo "$out"; fail "$1: exit $status, expected 2"; }
+  grep -c 'overlaps the kernel tree' <<<"$out" >/dev/null || { echo "$out"; fail "$1: silent"; }
+}
+refused "OUT holds a tree named src" "$c/src" "$c"
+refused "OUT/build links to the tree" "$c/src" "$c/link-out"
+refused "OUT/build/arch links into the tree" "$c/src" "$c/deep-out"
+refused "OUT/src holds a worktree's git directory" "$c/main/wt" "$c/main"
+[[ -x $c/src/scripts/checkpatch.pl && -d $c/main/src/.git ]] || fail "a collision fixture lost its tree"
+echo "ok - --build is refused where its src, src-base, build or build-base would delete the tree or its git directory"
+
+# --merge: the base moves on after the branch is cut. A clean merge passes
+# and says so; a conflict fails as "rebase needed" while the commit checks
+# still run.
+git checkout -q omamobile && git checkout -q -b newbase
+echo other > drivers/b.c
+git add -A && git commit -q -m "drivers: b: added on the base"
+objs=$(git count-objects -v | grep -E '^(count|in-pack):')
+m_status=0
+m_out=$("$here/tools/kernel-pr-check" -C "$k" --merge newbase good 2>&1) || m_status=$?
+[[ $m_status == 0 ]] || { echo "$m_out"; fail "--merge, clean: exit $m_status"; }
+grep -q 'merges cleanly onto' <<<"$m_out" || { echo "$m_out"; fail "--merge, clean: silent"; }
+[[ $(git count-objects -v | grep -E '^(count|in-pack):') == "$objs" ]] || fail "--merge wrote objects into the kernel tree"
+echo "ok - --merge passes a branch that merges cleanly onto a newer base, and writes nothing to the tree"
+
+echo conflicting > drivers/a.c
+git commit -q -am "drivers: a: changed on the base"
+c_status=0
+c_out=$("$here/tools/kernel-pr-check" -C "$k" --merge newbase good 2>&1) || c_status=$?
+[[ $c_status == 1 ]] || { echo "$c_out"; fail "--merge, conflict: exit $c_status, expected 1"; }
+grep -q 'rebase needed' <<<"$c_out" && grep -q 'drivers/a.c' <<<"$c_out" || { echo "$c_out"; fail "--merge, conflict: doesn't name the rebase or the file"; }
+grep -q 'signed off by their authors' <<<"$c_out" || { echo "$c_out"; fail "--merge, conflict: skipped the commit checks"; }
+echo "ok - --merge fails a conflicting branch as 'rebase needed', and still checks its commits"
+
+# ---------------------------------------------------------------- --build
+# The device-tree comparison, with a stand-in make: each board's .dts lists
+# the messages its build prints ("msg <text>", @B@ for the board's name),
+# "broken" fails its build, and a board with no .dts stops make there, as
+# the kernel's does when asked for a DTB it has no source for.
+d=$t/dtk
+mkdir -p "$d/scripts/kconfig" "$d/arch/arm64/boot/dts/exynos/google" "$t/bin"
+cp "$k/scripts/checkpatch.pl" "$d/scripts/"
+printf '#!/bin/sh\nexit 0\n' > "$d/scripts/kconfig/merge_config.sh"
+cat > "$d/scripts/fake-dtbs" <<'EOF'
+#!/bin/sh
+for t; do
+  f=arch/arm64/boot/dts/${t%.dtb}.dts b=$(basename "$t" .dtb)
+  [ -e "$f" ] || { echo "make[5]: *** No rule to make target '$f'.  Stop." >&2; exit 2; }
+  grep -q '^broken' "$f" && { echo "make[5]: *** [$t] Error 1" >&2; exit 2; }
+  sed -n 's/^msg //p' "$f" | sed "s|@B@|$b|g; s|^|arch/arm64/boot/dts/$t: |"
+done
+EOF
+# The C objects' stand-in: a .c with a "nobuild" line fails, any other
+# builds and writes the object's .cmd, listing the .c and each "dep FILE"
+# line in it, and prints a W=1 warning for each "warn TEXT" line (the files an #include really compiled in).
+cat > "$d/scripts/fake-cc" <<'EOF'
+#!/bin/sh
+o=$1 c=${2%.o}.c
+[ -e "$c" ] || { echo "make[4]: *** No rule to make target '$2'.  Stop." >&2; exit 2; }
+grep -q '^nobuild' "$c" && { echo "$c:1:9: error: use of undeclared identifier" >&2; exit 2; }
+sed -n "s|^warn \\(.*\\)|$c:1:1: warning: \\1|p" "$c" >&2
+mkdir -p "$o/$(dirname "$c")"
+{ echo "deps_$2 := $c"; sed -n 's/^dep //p' "$c"; } > "$o/$(dirname "$c")/.$(basename "$2").cmd"
+EOF
+chmod +x "$d/scripts/kconfig/merge_config.sh" "$d/scripts/fake-dtbs" "$d/scripts/fake-cc"
+cat > "$d/Makefile" <<'EOF'
+DTBS := $(filter %.dtb,$(MAKECMDGOALS))
+OBJS := $(filter %.o,$(MAKECMDGOALS))
+.PHONY: defconfig olddefconfig $(DTBS) $(OBJS)
+$(OBJS):
+	@sh scripts/fake-cc $(O) $@
+defconfig olddefconfig:
+	@mkdir -p $(O) && touch $(O)/.config
+$(firstword $(DTBS)):
+	@sh scripts/fake-dtbs $(DTBS)
+$(wordlist 2,999,$(DTBS)):
+	@:
+EOF
+# Builds are skipped without clang, ld.lld and dt-validate; the stand-in
+# make calls none of them.
+for b in clang ld.lld dt-validate; do printf '#!/bin/sh\nexit 0\n' > "$t/bin/$b"; chmod +x "$t/bin/$b"; done
+g=$d/arch/arm64/boot/dts/exynos/google
+soc="msg / (google,@B@): soc_id: b'\\t\\x85P\\x01' is not of type 'object'"
+cd "$d"
+git init -q -b omamobile
+git config user.name "A Human"
+git config user.email human@example.org
+printf '%s\n' "$soc" > "$g/gs201-cheetah.dts"
+printf '%s\n' "msg phy@11110000 (google,zuma-eusb2-phy): 'vdd-supply' is a required property" > "$g/zuma-husky.dts"
+git add -A && git commit -q -m "base"
+brun() { # name expect pattern [not-pattern]   ($merge: --merge or empty)
+  local out status=0
+  out=$(PATH=$t/bin:$PATH "$here/tools/kernel-pr-check" -C "$d" --build "$t/out" ${merge-} omamobile HEAD 2>&1) || status=$?
+  [[ $status == "$2" ]] || { echo "$out"; fail "$1: exit $status, expected $2"; }
+  grep -c -- "$3" <<<"$out" >/dev/null || { echo "$out"; fail "$1: doesn't say '$3'"; }
+  [[ -z ${4:-} ]] || ! grep -c -- "$4" <<<"$out" >/dev/null || { echo "$out"; fail "$1: says '$4'"; }
+}
+dbranch() { git checkout -q omamobile && git checkout -q -b "$1"; }
+merge=--merge
+
+# kernel #108: a new gs201 board, whose only message is one cheetah has at
+# the base. The base build was asked for the new board too and stopped
+# there, before zuma-husky, so husky's warning read as new; and panther's
+# soc_id message, cheetah's word for word, counted as new.
+dbranch newboard
+printf '%s\n' "$soc" > "$g/gs201-panther.dts"
+git add -A && git commit -q -m "arm64: dts: exynos: google: add panther" -m "Signed-off-by: A Human <human@example.org>"
+brun "a new board with a sibling's message" 0 "no new warnings" "zuma-husky"
+brun "a new board with a sibling's message" 0 "^#   arch/arm64/boot/dts/exynos/google/gs201-panther.dtb: / (google,gs201-panther): soc_id"
+echo "ok - a new board isn't failed for a base board it stopped the base build before, or for its sibling's message (kernel #108)"
+
+dbranch newboard-own
+printf '%s\n' "$soc" "msg / (google,@B@): 'foo' is a required property" > "$g/gs201-panther.dts"
+git add -A && git commit -q -m "arm64: dts: exynos: google: add panther" -m "Signed-off-by: A Human <human@example.org>"
+brun "a new board's own message" 1 "^    arch/arm64/boot/dts/exynos/google/gs201-panther.dtb: / (google,gs201-panther): 'foo' is a required"
+echo "ok - a message no sibling has at the base is new on a new board"
+
+dbranch oldboard
+printf '%s\n' "$soc" "msg phy@11110000 (google,zuma-eusb2-phy): 'vdd-supply' is a required property" > "$g/zuma-husky.dts"
+git commit -q -am "arm64: dts: exynos: google: zuma-husky: change" -m "Signed-off-by: A Human <human@example.org>"
+brun "a sibling's message on a board the base has" 1 "zuma-husky.dtb: / (google,zuma-husky): soc_id"
+echo "ok - a board the base has is compared with itself, not with its siblings"
+
+# A base that doesn't build (here a pull request fixes it): the boards that
+# did build are still compared, and the log says which didn't. Without
+# --merge, so the base is the branch point. husky built nowhere at the base,
+# so its message counts as new; cheetah's does not.
+git checkout -q omamobile && echo broken >> "$g/zuma-husky.dts" && git commit -q -am "base: break husky"
+dbranch fixbase
+sed -i '/^broken/d' "$g/zuma-husky.dts"
+git commit -q -am "arm64: dts: exynos: google: zuma-husky: fix" -m "Signed-off-by: A Human <human@example.org>"
+merge="" brun "a base that doesn't build" 1 "the base's device trees don't all build"
+merge="" brun "a base that doesn't build" 1 "^    arch/arm64/boot/dts/exynos/google/zuma-husky.dtb: phy" "^    .*gs201-cheetah.dtb"
+echo "ok - a base that doesn't all build is compared where it did, and says so"
+
+# An included .c (a KUnit test #included at the end of its driver) is built
+# through its includer when it doesn't build alone. It counts as built only
+# when the includer's .cmd lists it; otherwise the result is a SKIP naming
+# it. A .c whose directory Makefile names its .o fails as before.
+git checkout -q omamobile
+mkdir -p "$d/drivers/power/supply/tests"
+printf 'obj-y += chg.o\n' > "$d/drivers/power/supply/Makefile"
+printf 'int chg;\n#include "tests/chg_test.c"\n' > "$d/drivers/power/supply/chg.c"
+git add -A && git commit -q -m "base: a driver"
+dbranch inc-built
+printf 'nobuild\n' > "$d/drivers/power/supply/tests/chg_test.c"
+printf 'dep drivers/power/supply/tests/chg_test.c\n' >> "$d/drivers/power/supply/chg.c"
+git add -A && git commit -q -m "power: supply: chg: add a test" -m "Signed-off-by: A Human <human@example.org>"
+merge="" brun "an included test that is compiled" 0 "^ok - W=1 builds of 2 touched C files$"
+merge="" brun "an included test that is compiled" 0 "included by drivers/power/supply/chg.c, which builds" "not compiled"
+echo "ok - an included .c that its includer's .cmd lists counts as built"
+
+dbranch inc-not-built
+mkdir -p "$d/drivers/power/supply/tests"
+printf 'nobuild\n' > "$d/drivers/power/supply/tests/chg_test.c"
+git add -A && git commit -q -m "power: supply: chg: add a test" -m "Signed-off-by: A Human <human@example.org>"
+merge="" brun "an included test that is not compiled" 0 "^ok - W=1 builds of 0 touched C files; 1 not compiled under this config (chg_test.c, included by chg.c) # SKIP$"
+echo "ok - an included .c missing from its includer's .cmd is a SKIP, not counted as built"
+
+dbranch inc-own-object
+mkdir -p "$d/drivers/power/supply/tests"
+printf 'nobuild\n' > "$d/drivers/power/supply/tests/chg_test.c"
+printf 'obj-y += chg_test.o\n' > "$d/drivers/power/supply/tests/Makefile"
+printf 'dep drivers/power/supply/tests/chg_test.c\n' >> "$d/drivers/power/supply/chg.c"
+git add -A && git commit -q -m "power: supply: chg: add a test" -m "Signed-off-by: A Human <human@example.org>"
+merge="" brun "an included .c its Makefile names" 1 "^not ok - W=1 builds:" "which builds"
+echo "ok - a .c whose Makefile names its .o fails when it doesn't build, includer or not"
+
+for mk in "drivers/power/supply/Makefile:obj-y += chg.o tests/chg_test.o" "drivers/power/supply/tests/Kbuild:obj-y += chg_test.o"; do
+  dbranch_n=${mk%%:*}; dbranch "inc-own-$dbranch_n"
+  mkdir -p "$d/drivers/power/supply/tests"
+  printf 'nobuild\n' > "$d/drivers/power/supply/tests/chg_test.c"
+  printf '%s\n' "${mk#*:}" > "$d/$dbranch_n"
+  printf 'dep drivers/power/supply/tests/chg_test.c\n' >> "$d/drivers/power/supply/chg.c"
+  git add -A && git commit -q -m "power: supply: chg: add a test" -m "Signed-off-by: A Human <human@example.org>"
+  merge="" brun "an included .c named in $dbranch_n" 1 "^not ok - W=1 builds:" "which builds"
+done
+echo "ok - a .c named by path in its parent's Makefile, or in a Kbuild, fails when it doesn't build"
+
+dbranch inc-dotdot
+mkdir -p "$d/drivers/power/supply/tests"
+printf 'nobuild\n' > "$d/drivers/power/supply/tests/chg_test.c"
+printf 'dep drivers/power/supply/../supply/tests/./chg_test.c\n' >> "$d/drivers/power/supply/chg.c"
+git add -A && git commit -q -m "power: supply: chg: add a test" -m "Signed-off-by: A Human <human@example.org>"
+merge="" brun "an included test the .cmd spells with ../" 0 "^ok - W=1 builds of 2 touched C files$" "not compiled"
+echo "ok - an includer's .cmd that spells the included path with ../ counts as compiling it"
+
+dbranch inc-warn
+mkdir -p "$d/drivers/power/supply/tests"
+printf 'nobuild\n' > "$d/drivers/power/supply/tests/chg_test.c"
+printf 'dep drivers/power/supply/tests/chg_test.c\nwarn unused variable xyzzy\n' >> "$d/drivers/power/supply/chg.c"
+git add -A && git commit -q -m "power: supply: chg: add a test" -m "Signed-off-by: A Human <human@example.org>"
+merge="" brun "a touched includer with warnings" 1 "unused variable xyzzy"
+out=$(PATH=$t/bin:$PATH "$here/tools/kernel-pr-check" -C "$d" --build "$t/out" omamobile HEAD 2>&1) || true
+n=$(grep -c "unused variable xyzzy" <<<"$out" || true)
+[[ $n == 1 ]] || { echo "$out"; fail "a touched includer's warnings listed $n times, expected 1"; }
+echo "ok - a touched includer's W=1 warnings are listed once"

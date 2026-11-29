@@ -1,0 +1,16 @@
+[submodule "resources/omarchy"]
+	path = resources/omarchy
+	url = https://github.com/mikethi/omarchy.git
+	branch = quattro
+[submodule "resources/omamobile"]
+	path = resources/omamobile
+	url = https://github.com/mikethi/omamobile.git
+	branch = main
+[submodule "resources/linux-omamobile"]
+	path = resources/linux-omamobile
+	url = https://github.com/mikethi/linux-omamobile.git
+	branch = omamobile
+[submodule "resources/opentitan-earlgrey"]
+	path = resources/opentitan-earlgrey
+	url = https://github.com/lowRISC/opentitan.git
+	branch = earlgrey_1.0.0
