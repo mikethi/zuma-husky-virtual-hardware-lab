@@ -306,3 +306,293 @@ verification, virtual execution and physical-device confirmation. A successful
 virtual test or unlocked-device flash is not proof of physical hardware
 equivalence or successful boot.
 <!-- END ZHVL_CURRENT_ENGINEERING_BASELINE_2026_11_30 -->
+
+---
+
+# Titan M2, Weaver and GSC Investigation — 2026-11-30
+
+<!-- BEGIN ZHVL_TITAN_M2_WEAVER_GSC_BASELINE_2026_11_30 -->
+
+## 1. Weaver architecture investigation
+
+The laboratory now has an initial source-derived architecture for investigating the Android Weaver interface and its possible relationship to Google's Titan M2 / GSC security hardware.
+
+The architecture distinguishes three layers:
+
+1. **Android-facing Weaver interface** — the `android.hardware.weaver.IWeaver/default` service and its `getConfig`, `read` and `write` operations.
+2. **Weaver protocol and adapter layer** — translates the Android-facing operations into the underlying request and response representation.
+3. **GSC transport layer** — the proposed serialized transport to the Google Security Chip, subject to verification against the actual Husky platform implementation and available interfaces.
+
+These layers must remain independently testable. An Android service implementation does not establish that the underlying hardware transport is available or functional.
+
+### Recovery-derived implementation references
+
+The following recovery-side sources were examined as architectural references:
+
+- Repository: `leegarchat/twrp_device_google_pixels`
+- Branch: `R12_16`
+- Reference commit: `274afbe5b6273e99e370b3745dd14446e24e629d`
+
+Relevant source areas include:
+
+- `include/recovery-tensor-daemon/src/weaver/service.rs`
+- `include/recovery-tensor-daemon/src/weaver/proto.rs`
+- `include/recovery-tensor-daemon/src/weaver/gsc.rs`
+- `patches/files/modified/system/vold/Weaver1.cpp`
+- `patches/files/modified/system/vold/Decrypt.cpp`
+- `docs/decrypt.md`
+
+The recovery implementation provides useful evidence for a possible service-to-GSC request path. It is a recovery-derived reference, not proof that the same implementation, protocol, or ABI exists in the shipping Husky firmware or kernel.
+
+### Android and storage integration
+
+The Android-side reference includes the `.weaver` metadata format:
+
+- One version byte.
+- A four-byte big-endian slot identifier.
+
+The referenced Vold path uses `PERSONALISATION_WEAVER_KEY` when deriving the key and calls `IWeaver.read(slot, key)` through the Android Weaver interface.
+
+The reference also contains a separate `recovery_storageproxyd` path for Trusty IPC/RPMB-related storage operations.
+
+**Important:** the storage-proxy/RPMB path is not the Weaver GSC transport. These interfaces must not be merged into one assumed hardware path merely because they participate in related recovery or decryption workflows.
+
+### GSC request and transport observations
+
+The recovery reference contains the following implementation details:
+
+- GSC device access through `/dev/gsc0`.
+- `GSC_IOC_GSA_NOS_CALL` as the referenced ioctl.
+- GSC application ID `0x03`.
+- A maximum buffer size of 4096 bytes.
+- A 24-byte request descriptor.
+- A mutex protecting the shared transport buffer.
+- A zero call status representing transport-level success in the referenced implementation.
+- Protocol operation parameters:
+  - `getConfig`: 0
+  - `write`: 1
+  - `read`: 2
+
+These are observations about the examined recovery reference. They are not independently verified Husky kernel UAPI guarantees or confirmation of Titan M2 internals.
+
+### Proposed virtual transport model
+
+The architecture uses one serialized transport rather than assuming that three independent hardware queues exist for `getConfig`, `read` and `write`.
+
+The proposed logical state progression is:
+
+`OFFLINE → READY → REQUEST_QUEUED → IN_FLIGHT → RESPONSE_VALIDATION → COMPLETE → READY`
+
+Transport or protocol failures transition to a fault state. Reset invalidates outstanding work. Shared request and response buffers require explicit ownership and zeroization rules.
+
+A virtual model should separately report:
+
+- Transport errors.
+- Protocol errors.
+- Weaver operation errors.
+- Platform or device availability errors.
+
+A failed or uncertain write must not be blindly retried: the model must represent the possibility that the operation reached the device even if the response was lost.
+
+The proposed `gsc_nos_xfer(...)` adapter is an architectural abstraction. It is not a claim that this function already exists in the Husky kernel or that it is an established Linux UAPI.
+
+## 2. GSA / AoC and GSC / Weaver are separate investigations
+
+The laboratory tracks Google security and always-on subsystems separately.
+
+- **GSA / AoC:** the application and always-on processor integration work, including the Linux-facing support investigated in the Husky kernel.
+- **GSC / Weaver:** the security-chip transport and Android Weaver operation path investigated through recovery references and protocol analysis.
+
+The Husky Linux PR reference:
+
+`https://github.com/derekross/linux-omamobile/pull/313`
+
+is relevant to the GSA/AoC investigation. It is not evidence that the GSC/Weaver interface is implemented.
+
+Searches in the examined `derekross/linux-omamobile` and `derekross/omamobile` source trees did not locate the exact recovery-reference symbols and paths, including `GSC_IOC_GSA_NOS_CALL` and `/dev/gsc0`.
+
+That is a bounded search result, not proof that the interface is absent from every kernel branch, downstream patch set, firmware component, or proprietary implementation.
+
+## 3. Earlgrey OpenTitan reference boundary
+
+The imported OpenTitan Earlgrey source tree is a substantial RTL, firmware, verification, formal-analysis and build-system reference.
+
+It is useful for studying reusable hardware-engineering patterns, including:
+
+- Finite-state-machine structure.
+- Request/acknowledgement handshakes.
+- Backpressure and endpoint flow control.
+- Reset behavior.
+- Error propagation.
+- Buffer clearing and lifecycle handling.
+- Register interfaces and interrupt behavior.
+- Verification and formal-property organization.
+
+It is not a substitute implementation of Tensor G3, Zuma, Titan M2 or Google's proprietary security hardware.
+
+### EDN investigation
+
+The Earlgrey Entropy Distribution Network (EDN) was examined as a reference subsystem.
+
+Relevant source areas include:
+
+- `edn.sv`
+- `edn_core.sv`
+- `edn_main_sm.sv`
+- `edn_ack_sm.sv`
+- `edn_field_en.sv`
+- `edn_reg_top.sv`
+- `edn_pkg.sv`
+
+The examined Earlgrey top-level design contains two EDN instances:
+
+- EDN0, with eight endpoints.
+- EDN1, with one endpoint.
+
+The documented consumer relationships include Key Manager, OTP, AST, KMAC, Alert Handler, AES, OTBN URND and Ibex-related consumers. EDN1 is associated with OTBN RND.
+
+The EDN is an entropy-distribution subsystem. It is not a Weaver implementation, a GSC transport, or evidence of Titan M2's internal architecture.
+
+Only general engineering patterns such as handshaking, backpressure, reset handling, endpoint isolation and error-state design should be transferred into the laboratory's proposed models. Entropy-specific semantics must not be reused as if they described Weaver operations.
+
+## 4. Titan M2 provenance and evidence requirements
+
+Titan M2 investigation is maintained as a separate provenance-driven workstream.
+
+The laboratory must distinguish:
+
+- Publicly documented platform behavior.
+- Recovery-derived implementation observations.
+- Kernel source and UAPI evidence.
+- Firmware and service-interface evidence.
+- Proposed architecture.
+- Simulated behavior.
+- Physical-device measurements.
+
+A recovery implementation can demonstrate that a particular software path has been implemented in that recovery project. It cannot, by itself, establish the exact hardware protocol, cryptographic implementation, anti-hammering behavior, persistence model, timing, or internal state machine of the shipping Titan M2.
+
+Unknown or proprietary behavior must remain explicitly marked as unknown, inferred, or modeled.
+
+### Required future evidence
+
+The Titan M2 workstream should seek:
+
+1. A verified Husky kernel interface or driver path.
+2. A verified device-node and ioctl relationship, where applicable.
+3. Protocol framing and request/response validation evidence.
+4. Reset, timeout, concurrency and error behavior.
+5. Android service registration and lifecycle evidence.
+6. The relationship between Weaver operations and the device's actual storage/decryption path.
+7. Physical-device observations where they can be collected safely.
+8. A clear distinction between transport success and successful completion of a security operation.
+
+## 5. Weaver provenance milestone artifacts
+
+The initial Weaver/Titan M2 provenance milestone report is recorded under:
+
+`manifests/weaver-titan-m2-provenance-v1/`
+
+Key artifacts:
+
+- `REPORT.md`
+- `provenance-ledger.csv`
+- `source-baseline.txt`
+
+The associated investigation plan is:
+
+`docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md`
+
+The milestone report records source references and provenance. It does not establish a completed Titan M2 implementation or physical-device validation.
+
+The corresponding execution log is retained under:
+
+`cli/log/`
+
+The milestone-recording activity was intended to document and inventory existing evidence, not to modify imported source implementations.
+
+## 6. Repository integration and architecture documentation
+
+The laboratory's repository integration work preserves the distinction between the laboratory's own integration layer and the independent source projects.
+
+The four principal source repositories remain independent Git submodules:
+
+- `resources/omarchy`
+- `resources/omamobile`
+- `resources/linux-omamobile`
+- `resources/opentitan-earlgrey`
+
+The Google Husky integration target remains separately maintained under:
+
+`resources/opentitan-google-husky`
+
+The Titan M2 Weaver endpoint architecture was documented in:
+
+`docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md`
+
+That architecture document was introduced through the Weaver endpoint architecture change merged into the repository's GitHub `main` branch on 2026-11-30.
+
+The architecture document is a proposed integration and modeling boundary. It must not be read as proof that the proposed transport adapter or a complete Titan M2 hardware model has already been implemented.
+
+## 7. Virtual hardware implementation boundaries
+
+The intended laboratory is broader than a device-tree or kernel build workspace. Its long-term objective is a traceable, testable virtual hardware environment for the Husky / Zuma platform.
+
+The implementation should progressively model and connect:
+
+- SoC-level topology and address spaces.
+- CPU and subsystem boundaries.
+- Interconnects and register interfaces.
+- Interrupt routing and DMA.
+- Reset, clock and power sequencing.
+- Device-tree-described hardware.
+- Firmware and bootloader interactions.
+- Linux drivers and userspace services.
+- Storage and UFS behavior.
+- GPU and display interfaces.
+- Wireless and connectivity subsystems.
+- Security boundaries and hardware-backed services.
+- Timing, error handling and state transitions.
+
+Each modeled component should identify its source of truth, interface assumptions, known unknowns, validation method and current implementation status.
+
+A software model must not claim cycle accuracy, electrical fidelity, cryptographic equivalence or undocumented proprietary behavior unless those properties have actually been implemented and validated.
+
+## 8. Evidence and implementation status vocabulary
+
+Use explicit status labels in audit reports, architecture documents and manifests.
+
+| Status | Meaning |
+|---|---|
+| `SOURCE_OBSERVED` | The behavior or interface is present in an identified source. |
+| `DOCUMENTED_REFERENCE` | A document describes the behavior, but implementation has not necessarily been verified. |
+| `PROPOSED_ARCHITECTURE` | A design or interface is proposed for the laboratory. |
+| `IMPLEMENTED` | The laboratory contains an implementation of the described component. |
+| `BUILD_VERIFIED` | The relevant implementation successfully compiled or built. |
+| `ARTIFACT_VERIFIED` | The generated artifact was inspected and passed the stated checks. |
+| `SIMULATION_VERIFIED` | The modeled behavior passed the stated virtual test. |
+| `FORMALLY_VERIFIED` | The stated properties passed the identified formal verification process. |
+| `DEVICE_OBSERVED` | The behavior was observed on a physical device. |
+| `PHYSICAL_BOOT_VERIFIED` | The specified image completed the defined physical boot and initialization checks. |
+| `UNKNOWN` | Available evidence does not establish the behavior. |
+
+A status applies only to the specific component, configuration, revision and test described in its evidence record. It must not be generalized to the whole platform.
+
+## 9. Continuing engineering priorities
+
+The following work remains necessary:
+
+1. Complete the configuration-aware kernel and device-tree dependency closure.
+2. Verify actual Husky DTB and DTBO compilation, selection and packaging.
+3. Verify boot-image assembly and AVB metadata against the intended partition chain.
+4. Establish reproducible kernel and userspace build provenance.
+5. Inspect the Bezel project before deciding whether it provides useful emulator infrastructure.
+6. Evaluate QEMU extension points for a Zuma-specific machine model.
+7. Separate verified GSA/AoC support from unverified GSC/Weaver support.
+8. Find and verify the actual Husky GSC kernel and userspace interface, if publicly available.
+9. Implement the Weaver adapter and serialized transport model only with clearly labeled assumptions.
+10. Develop Earlgrey-derived verification patterns without importing EDN semantics into unrelated subsystems.
+11. Implement and validate the UFS/pinctrl proof of concept.
+12. Establish physical-device reference measurements and boot evidence.
+13. Maintain provenance, hashes, source revisions and reproducible test records for each milestone.
+
+<!-- END ZHVL_TITAN_M2_WEAVER_GSC_BASELINE_2026_11_30 -->
