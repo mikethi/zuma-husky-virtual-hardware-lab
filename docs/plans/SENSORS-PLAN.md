@@ -377,3 +377,9 @@ The V7 audit was read-only and reported that no imported source files
 were modified during that inspection. This documentation append is a
 separate, intentional documentation-only change.
 
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing evidence boundary
+
+See [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and upstream [Omamobile sensors plan](https://github.com/derekross/omamobile/blob/main/device/husky/SENSORS-PLAN.md). Stage 0 and one read-only sysfs observation do not demonstrate an operational AoC/USF sensor service. Model AoC firmware, mailbox/IPC, USF interface, memory protection, sensor HAL and userspace service as separate dependencies. Keep ST FTM5 touch evidence separate from the motion/environmental sensor stack.

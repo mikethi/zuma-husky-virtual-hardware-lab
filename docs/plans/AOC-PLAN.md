@@ -277,3 +277,11 @@ The V7 audit was read-only and reported that no imported source files
 were modified during that inspection. This documentation append is a
 separate, intentional documentation-only change.
 
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Virtual-hardware evidence boundary
+
+See [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and upstream [Omamobile AoC plan](https://github.com/derekross/omamobile/blob/main/device/husky/AOC-PLAN.md). Retain the AoC block at `0x17000000`, request block `0x154B0000`, AoC S2MPU `0x190C0000`, SSMT `0x19060000`, reserved memory `0x94000000`, mailbox blocks `0x15200000`, `0x15220000`, `0x15240000`, and ACPM IPC channel 13 as source-derived topology.
+
+The source records a Husky System MMU v9 path; GS201/v8 offsets caused a reset. AoC/GSA/Trusty and speaker playback were demonstrated on a test branch and one phone, not as complete published-kernel audio support. EP1 UltraLL stalled firmware while EP6 deep-buffer played. Mic, earpiece, headset and calibration remain incomplete.
+
+Safety: this import authorizes no register access. Preserve upstream restrictions against casual reads of AoC internal, PCU and S2MPU regions.

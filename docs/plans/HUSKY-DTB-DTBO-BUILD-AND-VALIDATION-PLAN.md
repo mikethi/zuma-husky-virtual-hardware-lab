@@ -267,3 +267,9 @@ inspection or historical test notes alone:
 - Reproduction of the historical physical-device results from the
   identified current revisions.
 
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Evidence scope and device-tree interpretation
+
+Use [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) alongside upstream [Omamobile device status](https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md). Keep these states separate: DT node exists; DTB/DTBO compiles; overlay applies; driver probes; a physical operation is observed; subsystem survives reset/suspend/recovery. Compiled GNSS overlays do not prove receiver operation; modem source/overlay stages did not bring the modem online; AoC SMMU generation mismatches have caused resets. Record unit, kernel, overlay, source revision, IRQ, clock, reset, IOMMU and memory-region provenance for each extracted relationship.

@@ -548,3 +548,11 @@ The V7 audit was read-only and reported that no imported source files
 were modified during that inspection. This documentation append is a
 separate, intentional documentation-only change.
 
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing suspend evidence boundary
+
+See [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and upstream [Omamobile suspend plan](https://github.com/derekross/omamobile/blob/main/device/husky/SUSPEND-PLAN.md). Local-kernel direct-freeze and systemctl-suspend observations are distinct from published-kernel pre-sleep checks; do not merge them into one successful published-kernel suspend result. UFS hibern8 and full system-suspend UFS behavior are not established.
+
+A virtual suspend model must track CPU, ACPM/PMU, clock/power domains, wake IRQs, AoC, Wi-Fi, USB, display, touch and UFS quiesce/retention/wake/restore independently.

@@ -639,3 +639,11 @@ The V7 audit was read-only and reported that no imported source files
 were modified during that inspection. This documentation append is a
 separate, intentional documentation-only change.
 
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Evidence boundary for virtual modem work
+
+See [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and upstream [Omamobile modem plan](https://github.com/derekross/omamobile/blob/main/device/husky/MODEM-PLAN.md). The modem remains on hold and offline. AP PCIe PHY initialization/calibration did not reach LTSSM L0 or enumerate an endpoint; the link attempt timed out. CPIF and shared-memory work was staged control-path work, not CP boot. The additional 51–56 mA around GPIO power-on was explicitly not proven to be modem current.
+
+Keep AP PCIe/PHY, endpoint enumeration, CP power/reset, shared memory/S2MPU, CP firmware and modem service as independent states. Do not mark the modem operational.

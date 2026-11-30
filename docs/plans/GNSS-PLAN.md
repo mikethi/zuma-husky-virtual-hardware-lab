@@ -420,3 +420,9 @@ The V7 audit was read-only and reported that no imported source files
 were modified during that inspection. This documentation append is a
 separate, intentional documentation-only change.
 
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing evidence boundary
+
+See [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and upstream [Omamobile GNSS plan](https://github.com/derekross/omamobile/blob/main/device/husky/GNSS-PLAN.md). Overlay compile/apply checks are not evidence that the GNSS chip is powered or that receiver operation works. Keep receiver power, bus access, firmware, antenna/RF and userspace location service as separate states. Current physical receiver operation remains unconfirmed.

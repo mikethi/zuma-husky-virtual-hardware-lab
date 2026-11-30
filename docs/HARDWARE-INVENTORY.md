@@ -69,3 +69,11 @@ For each component, record:
 - `Validated`: model passes defined tests.
 - `Physically compared`: compared against actual hardware.
 - `Equivalent within scope`: evidence supports a clearly bounded equivalence claim.
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing physical evidence status
+
+Consult [the Husky physical evidence catalog](hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and the upstream [Omamobile device matrix](https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md). Existing bounded physical observations include display, GPU, touch, keys, Bluetooth A2DP, haptics, torch, UFS and AoC speaker playback. Partial areas include Wi-Fi, USB recovery, charging modes, NFC and suspend. Modem remains offline/on hold; GNSS and AoC/USF sensors are not functionally demonstrated; camera and fingerprint lack working evidence in the cited matrix.
+
+Do not classify all subsystems as simply unknown when bounded observations exist. Conversely, do not mark a complete subsystem validated merely because one operation worked. Record exact unit, kernel, firmware, date, operation and limitations.

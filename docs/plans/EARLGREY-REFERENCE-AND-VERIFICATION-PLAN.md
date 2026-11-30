@@ -79,3 +79,11 @@ presented as Titan M2 behavior.
 - Weaver/Titan M2 comparison: [provenance report](../../manifests/weaver-titan-m2-provenance-v1/REPORT.md).
 - Evidence classification: source-tree provenance and source-analysis documentation. These references do not prove runtime endpoint behavior, Titan M2 hardware equivalence, physical Weaver operation, Husky hardware initialization, or a successful physical boot.
 
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Husky evidence-driven reuse targets
+
+[The physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) defines target-side interfaces and evidence boundaries. Earlgrey can provide reusable patterns for TL-UL decode/handshake/backpressure, register packages, reset/clock sequencing, alert handling, IRQ aggregation, DMA-window checks, assertions, scoreboards and formal verification.
+
+For each reused block, record the Earlgrey source commit and exact RTL/testbench paths, generic behavior reused, Zuma target interface, protocol/register/reset/security differences and independent adaptation evidence. Do not reuse Earlgrey addresses or call Earlgrey Titan M2, Weaver, AoC or a Google security processor. EDN/CSRNG is an architectural reference, not proof of Husky entropy-source equivalence.

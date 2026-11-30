@@ -115,3 +115,13 @@ boots or accepts commands.
 - Virtual time coordinator.
 - Snapshot protocol.
 - Firmware execution boundaries.
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Husky evidence-backed topology
+
+Use [the physical evidence catalog](hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) as the source index for recorded Husky behavior and unit variants. Model the platform as connected paths: CPU/memory and MMIO/IRQ fabric; ACPM/PMU clock, reset and power; AP-to-AoC mailboxes and ACPM IPC; AoC-to-GSA/Trusty and SMMU/S2MPU; UFS host/UniPro/PHY/media; PCIe controller/PHY/endpoints; serial buses and pinctrl; USB controller/PHY/Type-C; DECON/DSIM/panel; and AoC/audio/TDM/amplifiers.
+
+Each interconnect edge must record initiator, target, bridge, address window, access/security attributes, IRQ route, DMA/IOMMU domain, clock/reset/power dependencies, firmware endpoint and evidence provenance. Device-tree presence is not proof of physical operation.
+
+Keep Earlgrey a reference for reusable RTL and verification patterns. It is not Titan M2, Weaver, AoC or a drop-in Zuma security block.

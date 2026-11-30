@@ -769,3 +769,11 @@ The following work remains necessary:
 13. Maintain provenance, hashes, source revisions and reproducible test records for each milestone.
 
 <!-- END ZHVL_TITAN_M2_WEAVER_GSC_BASELINE_2026_11_30 -->
+
+## Husky physical evidence
+
+The existing physical bring-up results, unit variants, subsystem limitations
+and Zuma emulation implications are indexed in
+[the Husky physical evidence catalog](docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md).
+The catalog distinguishes physical observations from source facts, build
+artifacts, partial results and untested functionality.

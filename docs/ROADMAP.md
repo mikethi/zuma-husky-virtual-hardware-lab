@@ -98,3 +98,11 @@ hardware evidence. No speculative implementation dependencies remain hidden.
 - Do not claim physical equivalence without evidence.
 - Do not modify existing Omamobile repositories without authorization.
 - Do not flash or reboot the physical device without explicit approval.
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing physical evidence baseline
+
+Before adding new device models, use [the Husky physical evidence catalog](hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md). It consolidates existing Omamobile results and known non-results; it does not mark virtual models implemented or validated.
+
+Prioritize source-backed interconnect and observed paths: UFS host/UniPro/PHY/media; DECON/DSIM/panel and Panthor/Mali-G715; SPI touch, GPIO keys, I²C battery gauge, haptics and torch; BCM4398 Wi-Fi and Bluetooth; USB; AoC mailbox/ACPM IPC/GSA/Trusty/SMMU/audio; and the incomplete modem PCIe/control path. Keep GNSS, USF sensors, camera and fingerprint unknown where physical operation is not recorded.

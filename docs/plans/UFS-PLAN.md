@@ -369,3 +369,9 @@ The V7 audit was read-only and reported that no imported source files
 were modified during that inspection. This documentation append is a
 separate, intentional documentation-only change.
 
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing physical evidence for virtual UFS
+
+See [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and upstream [Omamobile UFS plan](https://github.com/derekross/omamobile/blob/main/device/husky/UFS-PLAN.md). The recorded host is `ufs@13200000`, SPI 466, two lanes at HS-G4, with HCI, vendor HCI, UniPro, UFSP, PHY and CPort regions modeled separately. The evidence spans Samsung 128 GB UFS 3.1 and Kioxia 256 GB UFS 4.0 variants.
+
+Successful link operation and userdata root use do not establish hibern8, runtime power transitions or complete system suspend. Keep link startup, active transfer, error recovery, hibern8 and suspend as distinct states. Storage-guard write policy is software policy, not a UFS hardware feature.

@@ -57,3 +57,11 @@ These are investigation targets, not claims of completed virtual models.
 
 Each subsystem must have an identified source revision, interface description,
 known limitations, implementation status and repeatable test procedure.
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing Husky evidence baseline
+
+Use [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) and the upstream [Omamobile device matrix](https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md). Prioritize complete connected paths rather than isolated peripherals: UFS host/UniPro/PHY/media; AP-to-AoC mailbox/ACPM IPC/GSA/Trusty/SMMU; AP PCIe/PHY/Wi-Fi endpoint; USI/I²C gauge; SPI touch/amplifiers; GPIO/pinctrl; USB PHY; DECON/DSIM/panel; GPU/ACPM clock and thermal dependencies.
+
+Record the full initiator-to-target path, address window, IRQ, DMA/IOMMU stream, clock/reset/power dependencies, firmware endpoint and evidence scope. Do not infer connectivity from device-tree co-presence.

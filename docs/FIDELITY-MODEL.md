@@ -66,3 +66,13 @@ Each component must record:
 The platform must report the fidelity of each subsystem participating in
 every test. A test result must never be described as more faithful than its
 least-capable critical dependency.
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Physical provenance and fidelity scope
+
+Apply fidelity levels per operation and dependency, not as one label for an entire subsystem. [The evidence catalog](hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) records unit variants, observed operations and non-results.
+
+A result on a Samsung UFS 3.1 unit does not automatically validate Kioxia UFS 4.0. AoC/audio operation on a test branch does not prove published-kernel support. PCIe PHY initialization without L0 or an endpoint is not a working modem. A compiled GNSS overlay is not a powered receiver. A sysfs read is not a functioning sensor service.
+
+For every fidelity claim, record exact operation, physical unit, kernel/commit, firmware/overlay, date, conditions, evidence class and unsupported behavior. Earlgrey RTL fidelity applies to Earlgrey itself; it does not transfer to Zuma or Titan M2 by analogy.

@@ -75,3 +75,11 @@ The laboratory must identify the evidence and abstraction level for each
 modeled component. It must not claim cycle accuracy, electrical fidelity,
 cryptographic equivalence or complete platform emulation without specific
 implementation and validation evidence.
+
+
+<!-- HUSKY-PHYSICAL-EVIDENCE-20261130 -->
+## Existing physical evidence as architecture baseline
+
+Use [the Husky physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) before designing new models. The most useful connected paths are UFS host/UniPro/PHY/media; DECON/DSIM/HK3 and Panthor/Mali-G715; SPI FTM5 touch, GPIO keys and I²C battery gauge; BCM4398 Wi-Fi and Bluetooth; USB controller/PHY/Type-C; AoC mailboxes, ACPM IPC, GSA/Trusty, SMMU/S2MPU and audio; and the still-incomplete modem PCIe/control path.
+
+Implementation order: preserve variant/provenance data; define address spaces and interconnect; implement common clock/reset/power/IRQ/DMA services; model buses and mailboxes; then model UFS, USB, AoC and observed peripherals. Keep unproven GNSS, sensors, modem, camera and fingerprint unknown or stubbed. This evidence import does not validate any virtual model.
