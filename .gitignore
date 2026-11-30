@@ -1,4 +1,50 @@
-
+# Combined local lab and GitHub project exclusions
+# Local .gitignore entries
 # Local execution logs
 /cli/log/*
 !/cli/log/.gitkeep
+
+# GitHub main .gitignore entries
+# Build outputs
+build/
+out/
+output/
+dist/
+target/
+# QEMU and simulator runtime
+*.qcow2
+*.raw
+*.img
+*.bin
+*.elf
+*.dtb
+*.dts.tmp
+*.log
+*.trace
+*.pid
+*.sock
+# Verilator generated output
+obj_dir/
+verilator_obj/
+*.vcd
+*.fst
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# IDE and local configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+# Secrets and local credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
