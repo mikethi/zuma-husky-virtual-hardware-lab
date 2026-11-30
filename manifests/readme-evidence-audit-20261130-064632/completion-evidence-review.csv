@@ -1,0 +1,72 @@
+document,line,section,item,reference_found,review,nearby_existing_references
+README.md,47,Engineering progress dashboard,Completed activity with supporting evidence.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+README.md,57,Repository foundation and provenance,Establish the laboratory repository and source-project structure.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md
+README.md,58,Repository foundation and provenance,Preserve the four principal source projects as independent submodules.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md
+README.md,59,Repository foundation and provenance,Maintain the separate Google Husky integration target.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md
+README.md,60,Repository foundation and provenance,Preserve imported snapshots and source provenance.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md
+README.md,61,Repository foundation and provenance,Create a history-preserving local/GitHub integration commit.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md
+README.md,62,Repository foundation and provenance,Add the Weaver endpoint architecture document to the project.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md
+README.md,71,Husky DTB/DTBO and boot-image pipeline,Identify the Husky kernel DTB build target.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+README.md,72,Husky DTB/DTBO and boot-image pipeline,Identify the Omamobile Husky device configuration.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md
+README.md,73,Husky DTB/DTBO and boot-image pipeline,Identify the Husky M1 overlay and board identifiers.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md
+README.md,74,Husky DTB/DTBO and boot-image pipeline,Trace the source-declared DTB and DTBO build/package implementation.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md
+README.md,75,Husky DTB/DTBO and boot-image pipeline,Complete the V8 source-level execution-path audit.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md; resources/opentitan-google-husky/manifests/husky-dtb-build-rules-v7-20261130-025501/REPORT.md
+README.md,92,Kernel and Linux integration,Identify the Husky device and kernel configuration.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md
+README.md,93,Kernel and Linux integration,Identify the Omamobile kernel build workflow.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md
+README.md,94,Kernel and Linux integration,Produce the Husky kernel/modules build archive.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md
+README.md,95,Kernel and Linux integration,Verify the modules archive's Zstandard integrity.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md
+README.md,96,Kernel and Linux integration,Record the archive hash and module count.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md
+README.md,113,"Titan M2, GSC and Weaver",Separate the GSA/AoC and GSC/Weaver investigations.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+README.md,114,"Titan M2, GSC and Weaver",Examine recovery-derived Weaver service and transport references.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md
+README.md,115,"Titan M2, GSC and Weaver",Record the referenced `/dev/gsc0` and `GSC_IOC_GSA_NOS_CALL` path.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md
+README.md,116,"Titan M2, GSC and Weaver",Identify the Android-facing Weaver operations.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md; docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md
+README.md,117,"Titan M2, GSC and Weaver",Separate Weaver transport from recovery storage-proxy/RPMB.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md; docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md
+README.md,118,"Titan M2, GSC and Weaver",Document the proposed serialized GSC transport architecture.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md; docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md
+README.md,119,"Titan M2, GSC and Weaver",Record the initial Titan M2 provenance milestone.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md; docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md; manifests/weaver-titan-m2-provenance-v1/REPORT.md
+README.md,137,OpenTitan Earlgrey reference,Import and preserve the Earlgrey reference source.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+README.md,138,OpenTitan Earlgrey reference,Inspect EDN source and state-machine components.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+README.md,139,OpenTitan Earlgrey reference,Identify the two top-level EDN instances and endpoint structure.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+README.md,140,OpenTitan Earlgrey reference,Establish the boundary between reusable verification patterns and,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+README.md,150,Virtual Zuma hardware environment,Establish the virtual-hardware objective and evidence policy.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md
+README.md,151,Virtual Zuma hardware environment,Inventory the initial source foundation.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md
+README.md,152,Virtual Zuma hardware environment,Identify major subsystem integration targets.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md
+README.md,166,"Storage, GPU and connectivity","Identify UFS, GPU, wireless and graphics-proxy investigation targets.",True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md
+README.md,179,Verification and evidence infrastructure,Establish source-inspection and provenance-reporting conventions.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md
+README.md,180,Verification and evidence infrastructure,Establish audit manifest and log locations.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md
+README.md,181,Verification and evidence infrastructure,"Establish distinct source, build, artifact, simulation and physical",True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,26,Completed work,Imported and preserved the Earlgrey source tree.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,27,Completed work,Identified the EDN subsystem source files.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,28,Completed work,Inspected the EDN state-machine and register implementation areas.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,29,Completed work,Identified two top-level EDN instances.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,30,Completed work,Recorded endpoint and consumer relationships.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,31,Completed work,Established that EDN is not Weaver or Titan M2.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,33,Completed work,V7 inspected kernel DTS Makefiles and identified the Husky DTB target.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,34,Completed work,Identified the Husky device configuration and M1 overlay.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,35,Completed work,Identified the DTB and DTBO build/package implementation.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,36,Completed work,V8 traced the source-declared Husky DTB/DTBO execution path.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,37,Completed work,Recorded the distinction between `/soc_compatible` and `/soc_id`,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,39,Completed work,Recorded the configured board ID and board revision.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,40,Completed work,Recorded the historical AVB footer requirements for `boot` and,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,28,Completed work,Identified the Husky device configuration and kernel configuration.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,29,Completed work,Identified the Omamobile build entry point.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,30,Completed work,Executed a Husky kernel/modules build.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,31,Completed work,Produced a compressed modules archive.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,32,Completed work,Verified the archive with the Zstandard integrity test.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,33,Completed work,Recorded the archive hash and module count.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,31,Completed work,Established the laboratory repository.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,resources/opentitan-google-husky
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,32,Completed work,Retained the four principal source projects as independent submodules.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,resources/opentitan-google-husky
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,33,Completed work,Maintained the separate `resources/opentitan-google-husky` integration,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,resources/opentitan-google-husky
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,35,Completed work,Created a history-preserving local/GitHub integration commit.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,resources/opentitan-google-husky
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,36,Completed work,Added the Weaver endpoint architecture documentation to the project.,True,HAS_NEARBY_REFERENCE_CHECK_CONTENT,resources/opentitan-google-husky
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,39,Completed work,Established source-provenance and hash-recording conventions.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,40,Completed work,Established audit manifest and log locations.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,41,Completed work,"Established the distinction between source, build, artifact, simulation",False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,43,Completed work,"Recorded initial DTB/DTBO, kernel build and Weaver provenance findings.",False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,38,Completed work,Established the Husky/Zuma virtual-hardware objective.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,39,Completed work,Established source-provenance requirements.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,40,Completed work,Identified the principal imported source foundations.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,41,Completed work,Established DTB/DTBO and kernel build investigation baselines.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,42,Completed work,Established initial Titan M2/Weaver architecture boundaries.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,43,Completed work,Identified Earlgrey as a reference rather than a platform substitute.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,40,Completed work,Identified the major subsystem investigation targets.,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,41,Completed work,Established the requirement to separate source evidence from,False,MANUAL_EVIDENCE_REVIEW_REQUIRED,

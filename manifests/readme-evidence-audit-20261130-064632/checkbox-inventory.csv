@@ -1,0 +1,176 @@
+document,line,status,section,item
+README.md,47,COMPLETED,Engineering progress dashboard,Completed activity with supporting evidence.
+README.md,48,PLANNED,Engineering progress dashboard,Planned activity.
+README.md,49,IN_PROGRESS,Engineering progress dashboard,Partially completed or awaiting verification.
+README.md,50,BLOCKED,Engineering progress dashboard,"Blocked by missing source, access or evidence."
+README.md,57,COMPLETED,Repository foundation and provenance,Establish the laboratory repository and source-project structure.
+README.md,58,COMPLETED,Repository foundation and provenance,Preserve the four principal source projects as independent submodules.
+README.md,59,COMPLETED,Repository foundation and provenance,Maintain the separate Google Husky integration target.
+README.md,60,COMPLETED,Repository foundation and provenance,Preserve imported snapshots and source provenance.
+README.md,61,COMPLETED,Repository foundation and provenance,Create a history-preserving local/GitHub integration commit.
+README.md,62,COMPLETED,Repository foundation and provenance,Add the Weaver endpoint architecture document to the project.
+README.md,63,PLANNED,Repository foundation and provenance,Complete the local/GitHub integration pull-request lifecycle.
+README.md,64,PLANNED,Repository foundation and provenance,Automate source revision and submodule consistency checks.
+README.md,65,PLANNED,Repository foundation and provenance,Document repeatable source-update procedures.
+README.md,71,COMPLETED,Husky DTB/DTBO and boot-image pipeline,Identify the Husky kernel DTB build target.
+README.md,72,COMPLETED,Husky DTB/DTBO and boot-image pipeline,Identify the Omamobile Husky device configuration.
+README.md,73,COMPLETED,Husky DTB/DTBO and boot-image pipeline,Identify the Husky M1 overlay and board identifiers.
+README.md,74,COMPLETED,Husky DTB/DTBO and boot-image pipeline,Trace the source-declared DTB and DTBO build/package implementation.
+README.md,75,COMPLETED,Husky DTB/DTBO and boot-image pipeline,Complete the V8 source-level execution-path audit.
+README.md,76,PLANNED,Husky DTB/DTBO and boot-image pipeline,Rebuild and verify the DTB from recorded inputs.
+README.md,77,PLANNED,Husky DTB/DTBO and boot-image pipeline,Compile and inspect the intended overlays.
+README.md,78,PLANNED,Husky DTB/DTBO and boot-image pipeline,Verify packaged DTBO board identifiers and revisions.
+README.md,79,PLANNED,Husky DTB/DTBO and boot-image pipeline,Verify boot-image assembly and DTB/DTBO inclusion.
+README.md,80,PLANNED,Husky DTB/DTBO and boot-image pipeline,Verify AVB footer and vbmeta-chain consistency.
+README.md,81,PLANNED,Husky DTB/DTBO and boot-image pipeline,Verify bootloader acceptance.
+README.md,82,PLANNED,Husky DTB/DTBO and boot-image pipeline,Verify physical boot and hardware initialization.
+README.md,92,COMPLETED,Kernel and Linux integration,Identify the Husky device and kernel configuration.
+README.md,93,COMPLETED,Kernel and Linux integration,Identify the Omamobile kernel build workflow.
+README.md,94,COMPLETED,Kernel and Linux integration,Produce the Husky kernel/modules build archive.
+README.md,95,COMPLETED,Kernel and Linux integration,Verify the modules archive's Zstandard integrity.
+README.md,96,COMPLETED,Kernel and Linux integration,Record the archive hash and module count.
+README.md,97,PLANNED,Kernel and Linux integration,Reproduce the build from recorded source and toolchain revisions.
+README.md,98,PLANNED,Kernel and Linux integration,Verify kernel image and configuration hashes.
+README.md,99,PLANNED,Kernel and Linux integration,Verify module dependency and installation metadata.
+README.md,100,PLANNED,Kernel and Linux integration,Validate boot-image compatibility.
+README.md,101,PLANNED,Kernel and Linux integration,Verify physical driver initialization.
+README.md,113,COMPLETED,"Titan M2, GSC and Weaver",Separate the GSA/AoC and GSC/Weaver investigations.
+README.md,114,COMPLETED,"Titan M2, GSC and Weaver",Examine recovery-derived Weaver service and transport references.
+README.md,115,COMPLETED,"Titan M2, GSC and Weaver",Record the referenced `/dev/gsc0` and `GSC_IOC_GSA_NOS_CALL` path.
+README.md,116,COMPLETED,"Titan M2, GSC and Weaver",Identify the Android-facing Weaver operations.
+README.md,117,COMPLETED,"Titan M2, GSC and Weaver",Separate Weaver transport from recovery storage-proxy/RPMB.
+README.md,118,COMPLETED,"Titan M2, GSC and Weaver",Document the proposed serialized GSC transport architecture.
+README.md,119,COMPLETED,"Titan M2, GSC and Weaver",Record the initial Titan M2 provenance milestone.
+README.md,120,PLANNED,"Titan M2, GSC and Weaver",Verify the actual Husky kernel GSC interface.
+README.md,121,PLANNED,"Titan M2, GSC and Weaver",Verify the shipping service-to-transport relationship.
+README.md,122,PLANNED,"Titan M2, GSC and Weaver",Implement a bounded virtual Weaver model.
+README.md,123,PLANNED,"Titan M2, GSC and Weaver","Test reset, timeout, concurrency and uncertain-write behavior."
+README.md,124,PLANNED,"Titan M2, GSC and Weaver",Obtain physical-device evidence.
+README.md,137,COMPLETED,OpenTitan Earlgrey reference,Import and preserve the Earlgrey reference source.
+README.md,138,COMPLETED,OpenTitan Earlgrey reference,Inspect EDN source and state-machine components.
+README.md,139,COMPLETED,OpenTitan Earlgrey reference,Identify the two top-level EDN instances and endpoint structure.
+README.md,140,COMPLETED,OpenTitan Earlgrey reference,Establish the boundary between reusable verification patterns and
+README.md,142,PLANNED,OpenTitan Earlgrey reference,"Extract reusable handshake, reset and backpressure test patterns."
+README.md,143,PLANNED,OpenTitan Earlgrey reference,Create laboratory-owned verification components.
+README.md,144,PLANNED,OpenTitan Earlgrey reference,Validate adapted components independently.
+README.md,150,COMPLETED,Virtual Zuma hardware environment,Establish the virtual-hardware objective and evidence policy.
+README.md,151,COMPLETED,Virtual Zuma hardware environment,Inventory the initial source foundation.
+README.md,152,COMPLETED,Virtual Zuma hardware environment,Identify major subsystem integration targets.
+README.md,153,PLANNED,Virtual Zuma hardware environment,Define the Zuma machine topology and address-space model.
+README.md,154,PLANNED,Virtual Zuma hardware environment,Evaluate QEMU machine and device-model extension points.
+README.md,155,PLANNED,Virtual Zuma hardware environment,"Define CPU, interconnect, interrupt and DMA models."
+README.md,156,PLANNED,Virtual Zuma hardware environment,"Define clock, reset and power-state models."
+README.md,157,PLANNED,Virtual Zuma hardware environment,Integrate device-tree-derived hardware descriptions.
+README.md,158,PLANNED,Virtual Zuma hardware environment,Model firmware and Linux-driver interfaces.
+README.md,159,PLANNED,Virtual Zuma hardware environment,Build subsystem simulation and regression tests.
+README.md,160,PLANNED,Virtual Zuma hardware environment,Compare virtual behavior against physical Husky measurements.
+README.md,166,COMPLETED,"Storage, GPU and connectivity","Identify UFS, GPU, wireless and graphics-proxy investigation targets."
+README.md,167,PLANNED,"Storage, GPU and connectivity",Validate the UFS/pinctrl proof of concept.
+README.md,168,PLANNED,"Storage, GPU and connectivity",Establish the storage-controller model.
+README.md,169,PLANNED,"Storage, GPU and connectivity",Investigate Mali-G715 and `1f000000.mali`.
+README.md,170,PLANNED,"Storage, GPU and connectivity",Investigate BCM4389/bcmdhd.
+README.md,171,PLANNED,"Storage, GPU and connectivity",Investigate HuskyFE and glproxy/vkproxy.
+README.md,172,PLANNED,"Storage, GPU and connectivity","Establish display, wireless and peripheral models."
+README.md,173,PLANNED,"Storage, GPU and connectivity",Compare modeled behavior with physical observations.
+README.md,179,COMPLETED,Verification and evidence infrastructure,Establish source-inspection and provenance-reporting conventions.
+README.md,180,COMPLETED,Verification and evidence infrastructure,Establish audit manifest and log locations.
+README.md,181,COMPLETED,Verification and evidence infrastructure,"Establish distinct source, build, artifact, simulation and physical"
+README.md,183,PLANNED,Verification and evidence infrastructure,Standardize manifest schemas.
+README.md,184,PLANNED,Verification and evidence infrastructure,Automate report and artifact hash recording.
+README.md,185,PLANNED,Verification and evidence infrastructure,Add repeatable build and artifact verification.
+README.md,186,PLANNED,Verification and evidence infrastructure,Add subsystem simulation regression tests.
+README.md,187,PLANNED,Verification and evidence infrastructure,Add formal verification where appropriate.
+README.md,188,PLANNED,Verification and evidence infrastructure,Establish physical-device reference procedures.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,26,COMPLETED,Completed work,Imported and preserved the Earlgrey source tree.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,27,COMPLETED,Completed work,Identified the EDN subsystem source files.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,28,COMPLETED,Completed work,Inspected the EDN state-machine and register implementation areas.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,29,COMPLETED,Completed work,Identified two top-level EDN instances.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,30,COMPLETED,Completed work,Recorded endpoint and consumer relationships.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,31,COMPLETED,Completed work,Established that EDN is not Weaver or Titan M2.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,51,PLANNED,Remaining work,Extract reusable handshake patterns.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,52,PLANNED,Remaining work,Extract reset and backpressure test patterns.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,53,PLANNED,Remaining work,Identify reusable assertions and formal properties.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,54,PLANNED,Remaining work,Build laboratory-owned test components.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,55,PLANNED,Remaining work,Validate adapted components independently.
+docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md,56,PLANNED,Remaining work,Document every divergence from Earlgrey behavior.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,33,COMPLETED,Completed work,V7 inspected kernel DTS Makefiles and identified the Husky DTB target.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,34,COMPLETED,Completed work,Identified the Husky device configuration and M1 overlay.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,35,COMPLETED,Completed work,Identified the DTB and DTBO build/package implementation.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,36,COMPLETED,Completed work,V8 traced the source-declared Husky DTB/DTBO execution path.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,37,COMPLETED,Completed work,Recorded the distinction between `/soc_compatible` and `/soc_id`
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,39,COMPLETED,Completed work,Recorded the configured board ID and board revision.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,40,COMPLETED,Completed work,Recorded the historical AVB footer requirements for `boot` and
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,57,PLANNED,Remaining work,Re-run the DTB build from a recorded clean output directory.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,58,PLANNED,Remaining work,Inspect the generated DTB and verify its identity.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,59,PLANNED,Remaining work,Compile and inspect each intended overlay.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,60,PLANNED,Remaining work,Verify the DTBO entry board ID and revision in the artifact.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,61,PLANNED,Remaining work,Inspect boot-image assembly and verify the intended DTB/DTBO inclusion.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,62,PLANNED,Remaining work,Verify AVB footer creation and vbmeta-chain consistency.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,63,PLANNED,Remaining work,Compare release and device-package artifacts.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,64,PLANNED,Remaining work,Verify bootloader acceptance.
+docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md,65,PLANNED,Remaining work,Verify physical boot and hardware initialization.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,28,COMPLETED,Completed work,Identified the Husky device configuration and kernel configuration.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,29,COMPLETED,Completed work,Identified the Omamobile build entry point.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,30,COMPLETED,Completed work,Executed a Husky kernel/modules build.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,31,COMPLETED,Completed work,Produced a compressed modules archive.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,32,COMPLETED,Completed work,Verified the archive with the Zstandard integrity test.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,33,COMPLETED,Completed work,Recorded the archive hash and module count.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,62,PLANNED,Remaining work,Reproduce the build from recorded source revisions.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,63,PLANNED,Remaining work,Record the final kernel image hash and configuration hash.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,64,PLANNED,Remaining work,Verify module dependency metadata and installation layout.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,65,PLANNED,Remaining work,Verify kernel and module compatibility.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,66,PLANNED,Remaining work,Inspect boot image headers and partition packaging.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,67,PLANNED,Remaining work,Validate AVB metadata.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,68,PLANNED,Remaining work,Validate bootloader acceptance.
+docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md,69,PLANNED,Remaining work,Validate physical boot and driver initialization.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,31,COMPLETED,Completed work,Established the laboratory repository.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,32,COMPLETED,Completed work,Retained the four principal source projects as independent submodules.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,33,COMPLETED,Completed work,Maintained the separate `resources/opentitan-google-husky` integration
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,35,COMPLETED,Completed work,Created a history-preserving local/GitHub integration commit.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,36,COMPLETED,Completed work,Added the Weaver endpoint architecture documentation to the project.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,59,PLANNED,Future work,Record the exact source commit for every imported revision.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,60,PLANNED,Future work,Automate submodule URL and gitlink consistency checks.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,61,PLANNED,Future work,Document safe source-update and snapshot-refresh procedures.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,62,PLANNED,Future work,Verify that generated artifacts are not accidentally committed.
+docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md,63,PLANNED,Future work,Document the final GitHub pull-request URL and merge commit for the
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,39,COMPLETED,Completed work,Established source-provenance and hash-recording conventions.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,40,COMPLETED,Completed work,Established audit manifest and log locations.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,41,COMPLETED,Completed work,"Established the distinction between source, build, artifact, simulation"
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,43,COMPLETED,Completed work,"Recorded initial DTB/DTBO, kernel build and Weaver provenance findings."
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,58,PLANNED,Remaining work,Standardize manifest schemas.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,59,PLANNED,Remaining work,Record source revisions in every relevant report.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,60,PLANNED,Remaining work,Automate report hashes and artifact inventories.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,61,PLANNED,Remaining work,Add repeatable build verification.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,62,PLANNED,Remaining work,Add artifact inspection tests.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,63,PLANNED,Remaining work,Add subsystem simulation regression tests.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,64,PLANNED,Remaining work,Add formal verification where appropriate.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,65,PLANNED,Remaining work,Define safe physical-device test procedures.
+docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md,66,PLANNED,Remaining work,Link every README completion checkbox to supporting evidence.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,38,COMPLETED,Completed work,Established the Husky/Zuma virtual-hardware objective.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,39,COMPLETED,Completed work,Established source-provenance requirements.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,40,COMPLETED,Completed work,Identified the principal imported source foundations.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,41,COMPLETED,Completed work,Established DTB/DTBO and kernel build investigation baselines.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,42,COMPLETED,Completed work,Established initial Titan M2/Weaver architecture boundaries.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,43,COMPLETED,Completed work,Identified Earlgrey as a reference rather than a platform substitute.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,47,PLANNED,Planned architecture,Define SoC topology and address spaces.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,48,PLANNED,Planned architecture,Define CPU and subsystem boundaries.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,49,PLANNED,Planned architecture,Define interconnect and register-access models.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,50,PLANNED,Planned architecture,Define interrupt and DMA behavior.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,51,PLANNED,Planned architecture,"Define clock, reset and power sequencing."
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,52,PLANNED,Planned architecture,Integrate device-tree-derived descriptions.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,53,PLANNED,Planned architecture,Model bootloader and firmware interfaces.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,54,PLANNED,Planned architecture,Model Linux driver interactions.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,55,PLANNED,Planned architecture,"Integrate storage, GPU, wireless and security subsystems."
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,56,PLANNED,Planned architecture,Establish subsystem-level regression tests.
+docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md,57,PLANNED,Planned architecture,Compare virtual behavior with physical measurements.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,40,COMPLETED,Completed work,Identified the major subsystem investigation targets.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,41,COMPLETED,Completed work,Established the requirement to separate source evidence from
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,46,PLANNED,Remaining work,Validate the UFS/pinctrl proof of concept.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,47,PLANNED,Remaining work,Identify the exact UFS controller and platform integration path.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,48,PLANNED,Remaining work,Inventory Mali-G715 source and driver interfaces.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,49,PLANNED,Remaining work,Investigate BCM4389/bcmdhd integration.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,50,PLANNED,Remaining work,Trace HuskyFE and graphics proxy interfaces.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,51,PLANNED,Remaining work,"Identify power, thermal and clock dependencies."
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,52,PLANNED,Remaining work,Inventory sensor and GNSS interfaces.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,53,PLANNED,Remaining work,Establish subsystem-specific test fixtures.
+docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md,54,PLANNED,Remaining work,Compare model behavior with physical-device observations.

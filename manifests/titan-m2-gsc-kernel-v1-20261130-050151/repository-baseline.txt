@@ -1,0 +1,104 @@
+TITAN_M2_GSC_KERNEL_REPOSITORY_BASELINE_V1
+
+[linux-omamobile-submodule]
+path: /home/builder/zuma-husky-virtual-hardware-lab/resources/linux-omamobile
+exists: YES
+git_root: /home/builder/zuma-husky-virtual-hardware-lab/resources/linux-omamobile
+head: 9450a2f14af3178b0ff65ff5e1117bf9696dea58
+branch: omamobile
+status: CLEAN
+
+[linux-omamobile-import]
+path: /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile
+exists: YES
+git_root: /home/builder/zuma-husky-virtual-hardware-lab
+head: c5270ec13ac64a93f57e819f5212cd1ce776f40f
+branch: main
+status: M ../../../../README.md
+ M ../../../../cli/scripts/audit-imported-device-trees.sh
+ m ../../../omamobile
+?? ../../../../ROADMAP.md
+?? ../../../../cli/scripts/append-v7-husky-dtb-findings-to-docs.sh
+?? ../../../../cli/scripts/audit-earlgrey-existing-capabilities-v1.sh
+?? ../../../../cli/scripts/audit-earlgrey-existing-capabilities-v2.sh
+?? ../../../../cli/scripts/audit-husky-dtb-execution-path-v8.sh
+?? ../../../../cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+?? ../../../../cli/scripts/audit-titan-m2-gsc-kernel-path-v1.sh
+?? ../../../../cli/scripts/audit-v7-keep-classifications.sh
+?? ../../../../cli/scripts/audit-v7-keep-path-distribution.sh
+?? ../../../../cli/scripts/correct-v7-documentation-scope.sh
+?? ../../../../cli/scripts/create-titan-m2-provenance-plan.sh
+?? ../../../../cli/scripts/diagnose-github-history-v1.sh
+?? ../../../../cli/scripts/fix-and-rerun-device-tree-audit.sh
+?? ../../../../cli/scripts/inspect-earlgrey-edn-functional-rtl.sh
+?? ../../../../cli/scripts/inspect-husky-candidates-v5.sh
+?? ../../../../cli/scripts/inspect-husky-dtb-build-rules-v7.sh
+?? ../../../../cli/scripts/inspect-include-investigation.sh
+?? ../../../../cli/scripts/inspect-submodule-conversion.sh
+?? ../../../../cli/scripts/investigate-device-tree-includes.sh
+?? ../../../../cli/scripts/isolate-husky-dependencies-v4.sh
+?? ../../../../cli/scripts/publish-husky-lab-to-github.sh
+?? ../../../../cli/scripts/publish-local-lab-to-github-v1.sh
+?? ../../../../cli/scripts/record-weaver-titan-m2-milestones-v1.sh
+?? ../../../../cli/scripts/repair-v7-documentation-scope-v2.sh
+?? ../../../../cli/scripts/resolve-device-tree-includes-v2.sh
+?? ../../../../cli/scripts/review-earlgrey-capability-v2.sh
+?? ../../../../cli/scripts/run-v7-doc-scope-dry-run.sh
+?? ../../../../cli/scripts/trace-earlgrey-edn-integration-v3.sh
+?? ../../../../cli/scripts/trace-husky-dtb-dependencies-v6.sh
+?? ../../../../cli/scripts/update-project-roadmap-and-docs.sh
+?? ../../../../cli/scripts/verify-device-tree-includes-v3.sh
+?? ../../../../cli/scripts/verify-v7-documentation-repair.sh
+?? ../../../../docs/
+?? ../../../../manifests/
+?? ../../../../project/
+?? ../../manifests/device-tree-audit-20261130-021704/
+?? ../../manifests/earlgrey-capability-v1-20261130-041434/
+?? ../../manifests/earlgrey-capability-v2-20261130-041717/
+?? ../../manifests/earlgrey-capability-v2-20261130-041845/
+?? ../../manifests/husky-dependency-v4-20261130-025010/
+?? ../../manifests/husky-dependency-v4-20261130-025059/
+?? ../../manifests/husky-dtb-build-rules-v7-20261130-025501/
+?? ../../manifests/husky-dtb-dependencies-v6-20261130-025403/
+?? ../../manifests/include-investigation-20261130-023128/
+?? ../../manifests/include-investigation-20261130-023209/
+?? ../../manifests/include-resolution-v2-20261130-023447/
+?? ../../manifests/include-resolution-v2-20261130-023831/
+?? ../../manifests/include-resolution-v3-20261130-024832/
+
+[omamobile-submodule]
+path: /home/builder/zuma-husky-virtual-hardware-lab/resources/omamobile
+exists: YES
+git_root: /home/builder/zuma-husky-virtual-hardware-lab/resources/omamobile
+head: df29cf4fa587993f760448e08ed6eb44a16f30d0
+branch: main
+status: M device/husky/AOC-PLAN.md
+ M device/husky/GNSS-PLAN.md
+ M device/husky/MODEM-PLAN.md
+ M device/husky/SENSORS-PLAN.md
+ M device/husky/SUSPEND-PLAN.md
+ M device/husky/UFS-PLAN.md
+
+[omamobile-import]
+path: /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile
+exists: YES
+git_root: /home/builder/zuma-husky-virtual-hardware-lab
+head: 04f582e0a9b774d244916fcb397a47245cfe8609
+branch: integration/local-and-github-20261130-051355
+status: M  ../../../../.gitignore
+A  ../../../../CONTRIBUTING.md
+A  ../../../../cli/scripts/resume-local-github-merge-v2.sh
+A  ../../../../docs/ARCHITECTURE.md
+A  ../../../../docs/FIDELITY-MODEL.md
+A  ../../../../docs/HARDWARE-INVENTORY.md
+A  ../../../../docs/ROADMAP.md
+A  ../../../../docs/VALIDATION.md
+A  ../../../../docs/decisions/0001-modular-virtual-platform.md
+A  ../../../../docs/decisions/0002-hardware-fidelity.md
+A  ../../../../docs/specifications/BEZEL-INVESTIGATION.md
+A  ../../../../docs/specifications/TITAN-OPENTITAN-INVESTIGATION.md
+A  ../../../../docs/specifications/UFS-PINCTRL-POC.md
+A  ../../../../project/STATUS.md
+ m ../../../omamobile
+?? ../../../../cli/scripts/finish-local-github-merge-v3.sh
+

@@ -38,6 +38,179 @@ identify which category supports each claim.
 - Do not treat an unlocked bootloader or successful image flash as proof of
   successful hardware initialization or complete device operation.
 
+
+<!-- BEGIN ZHVL_ENGINEERING_PROGRESS_DASHBOARD -->
+## Engineering progress dashboard
+
+Legend:
+
+- [x] Completed activity with supporting evidence.
+- [ ] Planned activity.
+- [~] Partially completed or awaiting verification.
+- [!] Blocked by missing source, access or evidence.
+
+A completed investigation does not mean that the corresponding hardware
+subsystem is fully implemented or physically verified.
+
+### Repository foundation and provenance
+
+- [x] Establish the laboratory repository and source-project structure.
+- [x] Preserve the four principal source projects as independent submodules.
+- [x] Maintain the separate Google Husky integration target.
+- [x] Preserve imported snapshots and source provenance.
+- [x] Create a history-preserving local/GitHub integration commit.
+- [x] Add the Weaver endpoint architecture document to the project.
+- [ ] Complete the local/GitHub integration pull-request lifecycle.
+- [ ] Automate source revision and submodule consistency checks.
+- [ ] Document repeatable source-update procedures.
+
+Plan: [Repository integration and provenance](docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md)
+
+### Husky DTB/DTBO and boot-image pipeline
+
+- [x] Identify the Husky kernel DTB build target.
+- [x] Identify the Omamobile Husky device configuration.
+- [x] Identify the Husky M1 overlay and board identifiers.
+- [x] Trace the source-declared DTB and DTBO build/package implementation.
+- [x] Complete the V8 source-level execution-path audit.
+- [ ] Rebuild and verify the DTB from recorded inputs.
+- [ ] Compile and inspect the intended overlays.
+- [ ] Verify packaged DTBO board identifiers and revisions.
+- [ ] Verify boot-image assembly and DTB/DTBO inclusion.
+- [ ] Verify AVB footer and vbmeta-chain consistency.
+- [ ] Verify bootloader acceptance.
+- [ ] Verify physical boot and hardware initialization.
+
+Plan: [Husky DTB/DTBO build and validation](docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md)
+
+Evidence:
+- [V7 DTB/DTBO audit](resources/opentitan-google-husky/manifests/husky-dtb-build-rules-v7-20261130-025501/REPORT.md)
+- `cli/log/husky-dtb-execution-path-v8-20261130-040128.log`
+
+### Kernel and Linux integration
+
+- [x] Identify the Husky device and kernel configuration.
+- [x] Identify the Omamobile kernel build workflow.
+- [x] Produce the Husky kernel/modules build archive.
+- [x] Verify the modules archive's Zstandard integrity.
+- [x] Record the archive hash and module count.
+- [ ] Reproduce the build from recorded source and toolchain revisions.
+- [ ] Verify kernel image and configuration hashes.
+- [ ] Verify module dependency and installation metadata.
+- [ ] Validate boot-image compatibility.
+- [ ] Verify physical driver initialization.
+
+Plan: [Husky kernel integration and validation](docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md)
+
+Recorded archive:
+`modules-7.3.0-rc6-omamobile-push1-gc143303b9e9c.tar.zst`
+
+SHA-256:
+`6efc40bc6924d4e43b985da5e643460dd3e19d8b96644ad56740465602442816`
+
+### Titan M2, GSC and Weaver
+
+- [x] Separate the GSA/AoC and GSC/Weaver investigations.
+- [x] Examine recovery-derived Weaver service and transport references.
+- [x] Record the referenced `/dev/gsc0` and `GSC_IOC_GSA_NOS_CALL` path.
+- [x] Identify the Android-facing Weaver operations.
+- [x] Separate Weaver transport from recovery storage-proxy/RPMB.
+- [x] Document the proposed serialized GSC transport architecture.
+- [x] Record the initial Titan M2 provenance milestone.
+- [ ] Verify the actual Husky kernel GSC interface.
+- [ ] Verify the shipping service-to-transport relationship.
+- [ ] Implement a bounded virtual Weaver model.
+- [ ] Test reset, timeout, concurrency and uncertain-write behavior.
+- [ ] Obtain physical-device evidence.
+
+Plan: [Titan M2 provenance investigation](docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md)
+
+Architecture: [Titan M2 Weaver endpoint architecture](docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md)
+
+Evidence:
+- `manifests/weaver-titan-m2-provenance-v1/REPORT.md`
+- `manifests/weaver-titan-m2-provenance-v1/provenance-ledger.csv`
+- `manifests/weaver-titan-m2-provenance-v1/source-baseline.txt`
+
+### OpenTitan Earlgrey reference
+
+- [x] Import and preserve the Earlgrey reference source.
+- [x] Inspect EDN source and state-machine components.
+- [x] Identify the two top-level EDN instances and endpoint structure.
+- [x] Establish the boundary between reusable verification patterns and
+  Titan M2-specific behavior.
+- [ ] Extract reusable handshake, reset and backpressure test patterns.
+- [ ] Create laboratory-owned verification components.
+- [ ] Validate adapted components independently.
+
+Plan: [Earlgrey reference and verification](docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md)
+
+### Virtual Zuma hardware environment
+
+- [x] Establish the virtual-hardware objective and evidence policy.
+- [x] Inventory the initial source foundation.
+- [x] Identify major subsystem integration targets.
+- [ ] Define the Zuma machine topology and address-space model.
+- [ ] Evaluate QEMU machine and device-model extension points.
+- [ ] Define CPU, interconnect, interrupt and DMA models.
+- [ ] Define clock, reset and power-state models.
+- [ ] Integrate device-tree-derived hardware descriptions.
+- [ ] Model firmware and Linux-driver interfaces.
+- [ ] Build subsystem simulation and regression tests.
+- [ ] Compare virtual behavior against physical Husky measurements.
+
+Plan: [Virtual Zuma architecture and implementation roadmap](docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md)
+
+### Storage, GPU and connectivity
+
+- [x] Identify UFS, GPU, wireless and graphics-proxy investigation targets.
+- [ ] Validate the UFS/pinctrl proof of concept.
+- [ ] Establish the storage-controller model.
+- [ ] Investigate Mali-G715 and `1f000000.mali`.
+- [ ] Investigate BCM4389/bcmdhd.
+- [ ] Investigate HuskyFE and glproxy/vkproxy.
+- [ ] Establish display, wireless and peripheral models.
+- [ ] Compare modeled behavior with physical observations.
+
+Plan: [Zuma peripheral and subsystem integration](docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md)
+
+### Verification and evidence infrastructure
+
+- [x] Establish source-inspection and provenance-reporting conventions.
+- [x] Establish audit manifest and log locations.
+- [x] Establish distinct source, build, artifact, simulation and physical
+  evidence categories.
+- [ ] Standardize manifest schemas.
+- [ ] Automate report and artifact hash recording.
+- [ ] Add repeatable build and artifact verification.
+- [ ] Add subsystem simulation regression tests.
+- [ ] Add formal verification where appropriate.
+- [ ] Establish physical-device reference procedures.
+
+Plan: [Verification and evidence management](docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md)
+
+### Evidence status rules
+
+A checkbox records completion of the stated activity only. Use explicit
+evidence labels in reports:
+
+- `SOURCE_OBSERVED`
+- `DOCUMENTED_REFERENCE`
+- `PROPOSED_ARCHITECTURE`
+- `IMPLEMENTED`
+- `BUILD_VERIFIED`
+- `ARTIFACT_VERIFIED`
+- `SIMULATION_VERIFIED`
+- `FORMALLY_VERIFIED`
+- `DEVICE_OBSERVED`
+- `PHYSICAL_BOOT_VERIFIED`
+- `UNKNOWN`
+
+Do not promote a source inspection to build evidence, a successful build to
+artifact evidence, or a successful flash to physical-boot evidence.
+
+<!-- END ZHVL_ENGINEERING_PROGRESS_DASHBOARD -->
+
 ---
 
 # Husky DTB/DTBO Build-Path Audit — 2026-11-30
