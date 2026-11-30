@@ -71,7 +71,7 @@ presented as Titan M2 behavior.
 ## Hardware-first Earlgrey architecture reference
 
 The hardware investigation is being consolidated in the
-[ E A R L G R E Y hardware architecture reference ](../hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md).
+[Earlgrey hardware architecture reference](../hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md).
 That document is the source-traced companion to this plan. It separates
 pinned-source facts, source analysis, verification collateral, run evidence,
 implementation evidence and silicon evidence.
