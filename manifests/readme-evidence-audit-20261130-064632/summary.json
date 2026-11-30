@@ -1,0 +1,135 @@
+{
+  "timestamp": "20261130-064632",
+  "repository": "/home/builder/zuma-husky-virtual-hardware-lab",
+  "documents_scanned": [
+    "README.md",
+    "docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md",
+    "docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md",
+    "docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md",
+    "docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md",
+    "docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md",
+    "docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md",
+    "docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md",
+    "docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md"
+  ],
+  "checkbox_counts": {
+    "COMPLETED": 71,
+    "PLANNED": 102,
+    "IN_PROGRESS": 1,
+    "BLOCKED": 1
+  },
+  "total_checkboxes": 175,
+  "local_links_checked": 10,
+  "broken_local_links": 0,
+  "links_outside_repository": 0,
+  "inline_paths_checked": 69,
+  "missing_inline_paths": 20,
+  "completed_items": 71,
+  "completed_items_without_nearby_reference": 34,
+  "plans_found": 8,
+  "plans_missing_recommended_sections": 2,
+  "plan_inventory": [
+    {
+      "path": "docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md",
+      "bytes": 2237,
+      "completed_checkboxes": 6,
+      "planned_checkboxes": 6,
+      "has_objective": true,
+      "has_selected_approach": true,
+      "has_completed_work": true,
+      "has_files_section": true,
+      "has_remaining_work": true,
+      "has_acceptance_criteria": true
+    },
+    {
+      "path": "docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md",
+      "bytes": 3449,
+      "completed_checkboxes": 7,
+      "planned_checkboxes": 9,
+      "has_objective": true,
+      "has_selected_approach": true,
+      "has_completed_work": true,
+      "has_files_section": true,
+      "has_remaining_work": true,
+      "has_acceptance_criteria": true
+    },
+    {
+      "path": "docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md",
+      "bytes": 3139,
+      "completed_checkboxes": 6,
+      "planned_checkboxes": 8,
+      "has_objective": true,
+      "has_selected_approach": true,
+      "has_completed_work": true,
+      "has_files_section": true,
+      "has_remaining_work": true,
+      "has_acceptance_criteria": true
+    },
+    {
+      "path": "docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md",
+      "bytes": 2842,
+      "completed_checkboxes": 5,
+      "planned_checkboxes": 5,
+      "has_objective": true,
+      "has_selected_approach": true,
+      "has_completed_work": true,
+      "has_files_section": true,
+      "has_remaining_work": true,
+      "has_acceptance_criteria": true
+    },
+    {
+      "path": "docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md",
+      "bytes": 22811,
+      "completed_checkboxes": 0,
+      "planned_checkboxes": 0,
+      "has_objective": false,
+      "has_selected_approach": false,
+      "has_completed_work": false,
+      "has_files_section": false,
+      "has_remaining_work": false,
+      "has_acceptance_criteria": false
+    },
+    {
+      "path": "docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md",
+      "bytes": 2399,
+      "completed_checkboxes": 4,
+      "planned_checkboxes": 9,
+      "has_objective": true,
+      "has_selected_approach": true,
+      "has_completed_work": true,
+      "has_files_section": true,
+      "has_remaining_work": true,
+      "has_acceptance_criteria": true
+    },
+    {
+      "path": "docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md",
+      "bytes": 2913,
+      "completed_checkboxes": 6,
+      "planned_checkboxes": 11,
+      "has_objective": true,
+      "has_selected_approach": true,
+      "has_completed_work": true,
+      "has_files_section": false,
+      "has_remaining_work": false,
+      "has_acceptance_criteria": true
+    },
+    {
+      "path": "docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md",
+      "bytes": 2153,
+      "completed_checkboxes": 2,
+      "planned_checkboxes": 9,
+      "has_objective": true,
+      "has_selected_approach": true,
+      "has_completed_work": true,
+      "has_files_section": false,
+      "has_remaining_work": true,
+      "has_acceptance_criteria": true
+    }
+  ],
+  "limitations": [
+    "A nearby link or file path is not proof that the checkbox is factually complete.",
+    "This audit does not execute build scripts or inspect hardware.",
+    "Completion claims require human review of the referenced evidence.",
+    "External URLs are recorded but not fetched or validated."
+  ]
+}
