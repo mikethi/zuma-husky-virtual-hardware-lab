@@ -1,6 +1,6 @@
 # Project Status
 
-**Status:** Initial repository bootstrap  
+**Status:** Initial repository bootstrap
 **Date:** 2026-11-28
 
 ## Current state

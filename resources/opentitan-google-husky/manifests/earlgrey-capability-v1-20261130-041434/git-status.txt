@@ -1,0 +1,42 @@
+## main
+ M ../../../../README.md
+ M ../../../../cli/scripts/audit-imported-device-trees.sh
+ m ../../../omamobile
+?? ../../../../ROADMAP.md
+?? ../../../../cli/scripts/append-v7-husky-dtb-findings-to-docs.sh
+?? ../../../../cli/scripts/audit-earlgrey-existing-capabilities-v1.sh
+?? ../../../../cli/scripts/audit-earlgrey-existing-capabilities-v2.sh
+?? ../../../../cli/scripts/audit-husky-dtb-execution-path-v8.sh
+?? ../../../../cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+?? ../../../../cli/scripts/audit-v7-keep-classifications.sh
+?? ../../../../cli/scripts/audit-v7-keep-path-distribution.sh
+?? ../../../../cli/scripts/correct-v7-documentation-scope.sh
+?? ../../../../cli/scripts/fix-and-rerun-device-tree-audit.sh
+?? ../../../../cli/scripts/inspect-husky-candidates-v5.sh
+?? ../../../../cli/scripts/inspect-husky-dtb-build-rules-v7.sh
+?? ../../../../cli/scripts/inspect-include-investigation.sh
+?? ../../../../cli/scripts/inspect-submodule-conversion.sh
+?? ../../../../cli/scripts/investigate-device-tree-includes.sh
+?? ../../../../cli/scripts/isolate-husky-dependencies-v4.sh
+?? ../../../../cli/scripts/publish-husky-lab-to-github.sh
+?? ../../../../cli/scripts/repair-v7-documentation-scope-v2.sh
+?? ../../../../cli/scripts/resolve-device-tree-includes-v2.sh
+?? ../../../../cli/scripts/run-v7-doc-scope-dry-run.sh
+?? ../../../../cli/scripts/trace-husky-dtb-dependencies-v6.sh
+?? ../../../../cli/scripts/update-project-roadmap-and-docs.sh
+?? ../../../../cli/scripts/verify-device-tree-includes-v3.sh
+?? ../../../../cli/scripts/verify-v7-documentation-repair.sh
+?? ../../../../docs/
+?? ../../../../project/
+?? ../../manifests/device-tree-audit-20261130-021704/
+?? ../../manifests/earlgrey-capability-v1-20261130-041434/
+?? ../../manifests/earlgrey-capability-v2-20261130-041717/
+?? ../../manifests/husky-dependency-v4-20261130-025010/
+?? ../../manifests/husky-dependency-v4-20261130-025059/
+?? ../../manifests/husky-dtb-build-rules-v7-20261130-025501/
+?? ../../manifests/husky-dtb-dependencies-v6-20261130-025403/
+?? ../../manifests/include-investigation-20261130-023128/
+?? ../../manifests/include-investigation-20261130-023209/
+?? ../../manifests/include-resolution-v2-20261130-023447/
+?? ../../manifests/include-resolution-v2-20261130-023831/
+?? ../../manifests/include-resolution-v3-20261130-024832/

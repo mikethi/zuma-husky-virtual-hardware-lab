@@ -1,0 +1,9 @@
+PRESENT    hw/top_earlgrey
+PRESENT    hw/top_earlgrey/data
+PRESENT    hw/top_earlgrey/rtl
+PRESENT    hw/top_earlgrey/rtl/autogen
+PRESENT    hw/top_earlgrey/dv
+MISSING    hw/top_earlgrey/fpv
+PRESENT    hw/top_earlgrey/data/top_earlgrey.hjson
+PRESENT    hw/top_earlgrey/data/xbar_main.hjson
+PRESENT    hw/top_earlgrey/data/xbar_peri.hjson

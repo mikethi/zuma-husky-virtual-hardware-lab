@@ -1,0 +1,46 @@
+[
+  {
+    "name": "omarchy",
+    "origin": "https://github.com/mikethi/omarchy.git",
+    "branch": "quattro",
+    "commit": "9480d1b6a98156314dbabe6bfef08f39f8b9cd07",
+    "describe": "9480d1b6",
+    "working_tree_status_porcelain": [],
+    "submodule_status": [],
+    "copied_to": "imports/omarchy",
+    "git_metadata_copied": false
+  },
+  {
+    "name": "omamobile",
+    "origin": "https://github.com/mikethi/omamobile.git",
+    "branch": "main",
+    "commit": "df29cf4fa587993f760448e08ed6eb44a16f30d0",
+    "describe": "df29cf4",
+    "working_tree_status_porcelain": [],
+    "submodule_status": [],
+    "copied_to": "imports/omamobile",
+    "git_metadata_copied": false
+  },
+  {
+    "name": "linux-omamobile",
+    "origin": "https://github.com/mikethi/linux-omamobile.git",
+    "branch": "omamobile",
+    "commit": "9450a2f14af3178b0ff65ff5e1117bf9696dea58",
+    "describe": "9450a2f14",
+    "working_tree_status_porcelain": [],
+    "submodule_status": [],
+    "copied_to": "imports/linux-omamobile",
+    "git_metadata_copied": false
+  },
+  {
+    "name": "opentitan-earlgrey",
+    "origin": "https://github.com/lowRISC/opentitan.git",
+    "branch": "earlgrey_1.0.0",
+    "commit": "6f750628a46e35e52c9bbe0d275e4073fbde7d10",
+    "describe": "Earlgrey-A2-Provisioning-RC20-14-g6f750628a",
+    "working_tree_status_porcelain": [],
+    "submodule_status": [],
+    "copied_to": "imports/opentitan-earlgrey",
+    "git_metadata_copied": false
+  }
+]

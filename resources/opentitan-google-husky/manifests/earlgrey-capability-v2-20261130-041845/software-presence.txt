@@ -1,0 +1,8 @@
+MISSING    sw/device/boot_rom
+PRESENT    sw/device/silicon_creator
+PRESENT    sw/device/silicon_creator/rom
+PRESENT    sw/device/silicon_creator/rom_ext
+PRESENT    sw/device/lib
+PRESENT    sw/device/tests
+PRESENT    sw/host
+PRESENT    sw/device/silicon_creator/README.md

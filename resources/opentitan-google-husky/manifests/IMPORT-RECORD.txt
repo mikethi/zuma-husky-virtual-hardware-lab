@@ -1,0 +1,11 @@
+Import timestamp: 2026-11-29T10:32:13-05:00
+Target: /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky
+
+Source commits:
+omarchy: 9480d1b6a98156314dbabe6bfef08f39f8b9cd07
+omamobile: df29cf4fa587993f760448e08ed6eb44a16f30d0
+linux-omamobile: 9450a2f14af3178b0ff65ff5e1117bf9696dea58
+opentitan-earlgrey: 6f750628a46e35e52c9bbe0d275e4073fbde7d10
+
+Original source repositories were not modified.
+No builds, commits, pushes, flashes, or reboots were performed.

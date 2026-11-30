@@ -1,0 +1,96 @@
+LOCAL_HEAD=c5270ec13ac64a93f57e819f5212cd1ce776f40f
+REMOTE_MAIN=afe7b5d8827bfbe617c81e342eda01ae548d0d47
+MERGE_BASE=NONE
+
+LOCAL_BRANCH=main
+
+WORKTREE_STATUS
+ M README.md
+ M cli/scripts/audit-imported-device-trees.sh
+ m resources/omamobile
+?? ROADMAP.md
+?? cli/scripts/append-v7-husky-dtb-findings-to-docs.sh
+?? cli/scripts/audit-earlgrey-existing-capabilities-v1.sh
+?? cli/scripts/audit-earlgrey-existing-capabilities-v2.sh
+?? cli/scripts/audit-husky-dtb-execution-path-v8.sh
+?? cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+?? cli/scripts/audit-titan-m2-gsc-kernel-path-v1.sh
+?? cli/scripts/audit-v7-keep-classifications.sh
+?? cli/scripts/audit-v7-keep-path-distribution.sh
+?? cli/scripts/correct-v7-documentation-scope.sh
+?? cli/scripts/create-titan-m2-provenance-plan.sh
+?? cli/scripts/diagnose-github-history-v1.sh
+?? cli/scripts/fix-and-rerun-device-tree-audit.sh
+?? cli/scripts/inspect-earlgrey-edn-functional-rtl.sh
+?? cli/scripts/inspect-husky-candidates-v5.sh
+?? cli/scripts/inspect-husky-dtb-build-rules-v7.sh
+?? cli/scripts/inspect-include-investigation.sh
+?? cli/scripts/inspect-submodule-conversion.sh
+?? cli/scripts/investigate-device-tree-includes.sh
+?? cli/scripts/isolate-husky-dependencies-v4.sh
+?? cli/scripts/publish-husky-lab-to-github.sh
+?? cli/scripts/publish-local-lab-to-github-v1.sh
+?? cli/scripts/record-weaver-titan-m2-milestones-v1.sh
+?? cli/scripts/repair-v7-documentation-scope-v2.sh
+?? cli/scripts/resolve-device-tree-includes-v2.sh
+?? cli/scripts/review-earlgrey-capability-v2.sh
+?? cli/scripts/run-v7-doc-scope-dry-run.sh
+?? cli/scripts/trace-earlgrey-edn-integration-v3.sh
+?? cli/scripts/trace-husky-dtb-dependencies-v6.sh
+?? cli/scripts/update-project-roadmap-and-docs.sh
+?? cli/scripts/verify-device-tree-includes-v3.sh
+?? cli/scripts/verify-v7-documentation-repair.sh
+?? docs/
+?? manifests/
+?? project/
+?? resources/opentitan-google-husky/manifests/device-tree-audit-20261130-021704/
+?? resources/opentitan-google-husky/manifests/earlgrey-capability-v1-20261130-041434/
+?? resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041717/
+?? resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041845/
+?? resources/opentitan-google-husky/manifests/husky-dependency-v4-20261130-025010/
+?? resources/opentitan-google-husky/manifests/husky-dependency-v4-20261130-025059/
+?? resources/opentitan-google-husky/manifests/husky-dtb-build-rules-v7-20261130-025501/
+?? resources/opentitan-google-husky/manifests/husky-dtb-dependencies-v6-20261130-025403/
+?? resources/opentitan-google-husky/manifests/include-investigation-20261130-023128/
+?? resources/opentitan-google-husky/manifests/include-investigation-20261130-023209/
+?? resources/opentitan-google-husky/manifests/include-resolution-v2-20261130-023447/
+?? resources/opentitan-google-husky/manifests/include-resolution-v2-20261130-023831/
+?? resources/opentitan-google-husky/manifests/include-resolution-v3-20261130-024832/
+
+LOCAL_COMMITS_NOT_ON_REMOTE
+c5270ec13 (HEAD -> main) Initialize Zuma-Husky virtual hardware lab
+
+REMOTE_COMMITS_NOT_LOCAL
+afe7b5d88 (origin/main, origin/HEAD) Initial project charter and virtual hardware architecture
+
+LOCAL_RECENT_HISTORY
+c5270ec13 (HEAD -> main) Initialize Zuma-Husky virtual hardware lab
+
+REMOTE_RECENT_HISTORY
+afe7b5d88 (origin/main, origin/HEAD) Initial project charter and virtual hardware architecture
+
+LOCAL_ROOT_TREE
+100644 blob 940e20a2abe132c373966892d9db28b1c4389fa0	.gitignore
+100644 blob eac3772f4e117effc0fc05d6dc83ddafe439d3fd	.gitmodules
+100644 blob 6f8490902832e2257629df944d2925b12d41e85a	README.md
+040000 tree d2540f3a5ff4518ceed394d7f0d481895c996ff4	cli
+040000 tree cb808e6d67bbdf96592af1ff6b4125bddc0980b0	resources
+
+REMOTE_ROOT_TREE
+100644 blob fd730fe865943010c8cf0032ba7af3c1bcd81ea2	.gitignore
+100644 blob 2e929b82d02aaaa2744610d644945d7881b83036	CONTRIBUTING.md
+100644 blob e8e89d83d69f3b85431261ce9a2951f4b5d6788b	README.md
+040000 tree 78ecedcbc322473f20bac8d32b75bf2293f4b2f3	docs
+040000 tree a243d66b92b347b56fba39a3f2d748bd3e320b6c	project
+
+LOCAL_SUBMODULE_GITLINKS
+160000 commit 9450a2f14af3178b0ff65ff5e1117bf9696dea58	resources/linux-omamobile
+160000 commit df29cf4fa587993f760448e08ed6eb44a16f30d0	resources/omamobile
+160000 commit 9480d1b6a98156314dbabe6bfef08f39f8b9cd07	resources/omarchy
+160000 commit 6f750628a46e35e52c9bbe0d275e4073fbde7d10	resources/opentitan-earlgrey
+
+REMOTE_SUBMODULE_GITLINKS
+
+GIT CONFIG
+origin	https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git (fetch)
+origin	https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git (push)

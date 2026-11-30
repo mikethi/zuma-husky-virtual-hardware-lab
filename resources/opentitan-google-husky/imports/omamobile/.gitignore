@@ -1,0 +1,10 @@
+omamobile.local.conf
+out/
+*.zip
+*.img
+keys/
+logs/
+
+# Python bytecode from running package code in place
+__pycache__/
+*.pyc

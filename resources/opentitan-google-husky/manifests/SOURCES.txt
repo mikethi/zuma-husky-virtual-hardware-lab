@@ -1,0 +1,56 @@
+
+=== omarchy ===
+URL: https://github.com/mikethi/omarchy.git
+Branch: quattro
+Commit: 9480d1b6a98156314dbabe6bfef08f39f8b9cd07
+Tracked Git entries: 2332
+Copied filesystem entries recorded: 2332
+
+=== omamobile ===
+URL: https://github.com/mikethi/omamobile.git
+Branch: main
+Commit: df29cf4fa587993f760448e08ed6eb44a16f30d0
+Tracked Git entries: 2344
+Copied filesystem entries recorded: 2344
+
+=== linux-omamobile ===
+URL: https://github.com/mikethi/linux-omamobile.git
+Branch: omamobile
+Commit: 9450a2f14af3178b0ff65ff5e1117bf9696dea58
+Tracked Git entries: 96332
+Copied filesystem entries recorded: 96332
+
+=== opentitan-earlgrey ===
+URL: https://github.com/lowRISC/opentitan.git
+Branch: earlgrey_1.0.0
+Commit: 6f750628a46e35e52c9bbe0d275e4073fbde7d10
+Tracked Git entries: 11095
+Copied filesystem entries recorded: 11095
+
+=== omarchy ===
+HEAD: 9480d1b6a98156314dbabe6bfef08f39f8b9cd07
+Branch: quattro
+Origin: https://github.com/mikethi/omarchy.git
+
+Submodule status:
+
+=== omamobile ===
+HEAD: df29cf4fa587993f760448e08ed6eb44a16f30d0
+Branch: main
+Origin: https://github.com/mikethi/omamobile.git
+
+Submodule status:
+
+=== linux-omamobile ===
+HEAD: 9450a2f14af3178b0ff65ff5e1117bf9696dea58
+Branch: omamobile
+Origin: https://github.com/mikethi/linux-omamobile.git
+
+Submodule status:
+
+=== opentitan-earlgrey ===
+HEAD: 6f750628a46e35e52c9bbe0d275e4073fbde7d10
+Branch: earlgrey_1.0.0
+Origin: https://github.com/lowRISC/opentitan.git
+
+Submodule status:

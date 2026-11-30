@@ -1,0 +1,8 @@
+PRESENT  hw/top_earlgrey/dv/chip_sim_cfg.hjson
+PRESENT  hw/top_earlgrey/dv/tb
+PRESENT  hw/top_earlgrey/dv/env
+PRESENT  hw/top_earlgrey/dv/tests
+MISSING  hw/top_earlgrey/fpv
+PRESENT  hw/top_earlgrey/lint
+PRESENT  hw/top_earlgrey/rtl/autogen
+PRESENT  hw/top_earlgrey/rtl

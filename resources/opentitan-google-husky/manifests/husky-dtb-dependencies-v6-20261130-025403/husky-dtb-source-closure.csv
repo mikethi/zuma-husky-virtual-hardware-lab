@@ -1,0 +1,16 @@
+tree,source_file,exists
+BASE_DTB,arch/arm64/boot/dts/exynos/google/gs101-pinctrl.h,True
+BASE_DTB,arch/arm64/boot/dts/exynos/google/zuma-husky.dts,True
+BASE_DTB,arch/arm64/boot/dts/exynos/google/zuma-pinctrl.dtsi,True
+BASE_DTB,arch/arm64/boot/dts/exynos/google/zuma.dtsi,True
+BASE_DTB,"include/dt-bindings/clock/google,zuma-acpm.h",True
+BASE_DTB,"include/dt-bindings/clock/google,zuma.h",True
+BASE_DTB,include/dt-bindings/gpio/gpio.h,True
+BASE_DTB,include/dt-bindings/input/input.h,True
+BASE_DTB,include/dt-bindings/interrupt-controller/arm-gic.h,True
+BASE_DTB,include/dt-bindings/interrupt-controller/irq.h,True
+BASE_DTB,include/dt-bindings/leds/common.h,True
+BASE_DTB,"include/dt-bindings/soc/samsung,exynos-usi.h",True
+BASE_DTB,include/dt-bindings/usb/pd.h,True
+BASE_DTB,include/uapi/linux/input-event-codes.h,True
+HUSKY_M1_OVERLAY,device/husky/husky-m1-overlay.dts,True
