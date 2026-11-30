@@ -1,0 +1,37 @@
+=== hw/ip ===
+adc_ctrl
+aes
+aon_timer
+ascon
+csrng
+edn
+entropy_src
+gpio
+hmac
+i2c
+keymgr
+kmac
+lc_ctrl
+otbn
+otp_ctrl
+pattgen
+pinmux
+prim
+prim_generic
+prim_xilinx
+prim_xilinx_ultrascale
+pwm
+rom_ctrl
+rv_core_ibex
+rv_dm
+rv_timer
+spi_device
+spi_host
+sram_ctrl
+sysrst_ctrl
+tlul
+trial1
+uart
+usbdev
+=== hw/ip_autogen ===
+NOT PRESENT

@@ -1,0 +1,12 @@
+submodule.resources/omarchy.path=resources/omarchy
+submodule.resources/omarchy.url=https://github.com/mikethi/omarchy.git
+submodule.resources/omarchy.branch=quattro
+submodule.resources/omamobile.path=resources/omamobile
+submodule.resources/omamobile.url=https://github.com/mikethi/omamobile.git
+submodule.resources/omamobile.branch=main
+submodule.resources/linux-omamobile.path=resources/linux-omamobile
+submodule.resources/linux-omamobile.url=https://github.com/mikethi/linux-omamobile.git
+submodule.resources/linux-omamobile.branch=omamobile
+submodule.resources/opentitan-earlgrey.path=resources/opentitan-earlgrey
+submodule.resources/opentitan-earlgrey.url=https://github.com/lowRISC/opentitan.git
+submodule.resources/opentitan-earlgrey.branch=earlgrey_1.0.0

@@ -1,0 +1,61 @@
+file,line,text
+device/husky/device.conf,2,# Device descriptor: Google Pixel 8 Pro (husky). Community port; zuma is
+device/husky/device.conf,10,"# Needs the zuma kernel (derekross/linux-omamobile#13, with the PMU,"
+device/husky/device.conf,15,# can build husky's Omarchy image. Until then install-phone installs only
+device/husky/device.conf,16,"# the U3 test image (UFS-PLAN.md), built by device/husky/build-u3-root."
+device/husky/device.conf,19,CODENAME=husky
+device/husky/device.conf,21,SOC=zuma
+device/husky/device.conf,22,"# Stock's root compatible is ""google,ZUMA HUSKY"", ""google,ZUMA""; ours"
+device/husky/device.conf,25,"COMPATIBLE=""google,zuma-husky"""
+device/husky/device.conf,26,PACKAGE=omamobile-device-husky
+device/husky/device.conf,29,DTB=exynos/google/zuma-husky.dtb
+device/husky/device.conf,30,# zuma's ABL does not match base DTBs on /soc_id: stock's four base DTBs
+device/husky/device.conf,37,"# zuma's vbmeta chains boot and init_boot, and ABL, even unlocked, refuses"
+device/husky/device.conf,46,"# Stock dtbo.img has 19 entries; a retail MP1.0 husky boots entry 8,"
+device/husky/device.conf,47,# 0x40206/0x10000 (androidboot.dtbo_idx = 8 on Android 16 and 17).
+device/husky/device.conf,48,DTBO_SOURCE=husky-m1-overlay.dts
+device/husky/device.conf,49,DTBO_BOARD_ID=0x40206
+device/husky/device.conf,50,DTBO_BOARD_REV=0x10000
+device/husky/device.conf,65,"BOOT_IMAGES=""boot init_boot vendor_boot vendor_kernel_boot dtbo"""
+device/husky/device.conf,66,"UFS_RW=""boot_b init_boot_b vendor_boot_b vendor_kernel_boot_b dtbo_b userdata"""
+device/husky/kernel.config,2,"# husky's kernel options, merged by bin/omamobile kernel on top of"
+device/husky/kernel.config,5,# zuma's eUSB2 PHY (Exynos 2200's Synopsys IP): defconfig builds it as a
+device/husky/kernel.config,7,CONFIG_PHY_SNPS_EUSB2=y
+device/husky/kernel.config,12,# and panic=10's reset. zuma-husky.dts's bootargs
+device/husky/kernel.config,18,"# zuma's PCIe Gen3 PHY, for the Wi-Fi chip on pcie_1 (kernel #156; until it"
+device/husky/kernel.config,20,CONFIG_PHY_ZUMA_PCIE=m
+kernel/configs/omamobile.config,12,CONFIG_USB_GADGET=y
+kernel/configs/omamobile.config,13,CONFIG_USB_CONFIGFS=y
+kernel/configs/omamobile.config,14,CONFIG_USB_CONFIGFS_NCM=y
+kernel/configs/omamobile.config,15,CONFIG_USB_CONFIGFS_ACM=y
+kernel/configs/omamobile.config,16,CONFIG_USB_DWC3=y
+kernel/configs/omamobile.config,17,CONFIG_USB_DWC3_DUAL_ROLE=y
+kernel/configs/omamobile.config,37,CONFIG_ARCH_EXYNOS=y
+kernel/configs/omamobile.config,38,CONFIG_EXYNOS_PMU=y
+kernel/configs/omamobile.config,39,CONFIG_PHY_EXYNOS5_USBDRD=y
+kernel/configs/omamobile.config,40,# The Pixel 9a's (zumapro) USB 2.0 runs through a Synopsys eUSB2 PHY; as a
+kernel/configs/omamobile.config,42,CONFIG_PHY_SNPS_EUSB2=y
+kernel/configs/omamobile.config,45,CONFIG_EXYNOS_MBOX=y
+kernel/configs/omamobile.config,46,CONFIG_EXYNOS_ACPM_PROTOCOL=y
+kernel/configs/omamobile.config,51,CONFIG_PHY_TI_TUSB2E11=y
+kernel/configs/omamobile.config,53,CONFIG_USB_LIBCOMPOSITE=y
+kernel/configs/omamobile.config,66,CONFIG_USB=y
+kernel/configs/omamobile.config,67,CONFIG_USB_DWC3_EXYNOS=y
+kernel/configs/omamobile.config,68,CONFIG_USB_ROLE_SWITCH=y
+kernel/configs/omamobile.config,69,CONFIG_PHY_EXYNOS5_USBDRD=y
+kernel/configs/omamobile.config,83,CONFIG_SCSI_UFS_EXYNOS=y
+kernel/configs/omamobile.config,86,CONFIG_PHY_SAMSUNG_UFS=y
+kernel/configs/omamobile.config,109,CONFIG_PINCTRL_EXYNOS=y
+kernel/configs/omamobile.config,110,CONFIG_EXYNOS_USI=y
+kernel/configs/omamobile.config,119,"# Module. The node stays disabled; cover-touch.dtso enables it, and"
+kernel/configs/omamobile.config,128,CONFIG_BRCMFMAC_PCIE=y
+kernel/configs/omamobile.config,136,CONFIG_PCIE_GS201=m
+kernel/configs/omamobile.config,139,CONFIG_PCIE_GS201_SYSMMU=m
+kernel/configs/omamobile.config,140,CONFIG_PHY_GS201_PCIE=m
+kernel/configs/omamobile.config,141,# The zuma-family PCIe PHY (linux-omamobile#187): the Pixel 9a's
+kernel/configs/omamobile.config,144,CONFIG_PHY_ZUMA_PCIE=m
+kernel/configs/omamobile.config,202,"# The Pixel 9a's panel (TG4C) and the ACPM thermal zones (gs101 and zumapro),"
+kernel/configs/omamobile.config,301,CONFIG_PCIE_GS201_CP=m
+kernel/configs/omamobile.config,308,CONFIG_EXYNOS_MODEM_IF=m
+kernel/configs/omamobile.config,315,CONFIG_EXYNOS_GNSS_IF_SPI=m
+kernel/configs/omamobile.config,361,CONFIG_PHY_GS201_MIPI_DCPHY=m

@@ -1,0 +1,16 @@
+{
+  "input_report": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/manifests/device-tree-audit-20261130-021704/include-references.json",
+  "import_roots": {
+    "omarchy": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omarchy",
+    "omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile",
+    "linux-omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile"
+  },
+  "indexed_imported_files": 100995,
+  "include_candidates_extracted": 21702,
+  "classification_counts": {
+    "AMBIGUOUS_BASENAME_MATCH": 5030,
+    "NOT_FOUND_IN_IMPORTED_TREES": 5716,
+    "POSSIBLE_BASENAME_MATCH": 10956
+  },
+  "interpretation": "Basename matches are candidates only. They do not prove that a compiler or device-tree preprocessor resolves the include."
+}

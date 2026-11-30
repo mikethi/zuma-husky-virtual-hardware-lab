@@ -1,0 +1,23 @@
+{
+  "input": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/manifests/device-tree-audit-20261130-021704/include-references.json",
+  "import_roots": {
+    "omarchy": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omarchy",
+    "omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile",
+    "linux-omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile"
+  },
+  "total_reference_records": 16014,
+  "originally_resolved": 8163,
+  "originally_unresolved": 7851,
+  "classification_counts": {
+    "ORIGINAL_AUDIT_RESOLVED": 8163,
+    "RESOLVED_EXACT_SAME_REPOSITORY": 7851
+  },
+  "limitations": [
+    "Exact path candidates are checked within the source repository.",
+    "Only the listed common include paths are tested.",
+    "Cross-repository matches do not prove build-time resolution.",
+    "Basename matches are not treated as resolved dependencies.",
+    "Build-system include flags and generated files may add further paths.",
+    "No imported source files were modified."
+  ]
+}

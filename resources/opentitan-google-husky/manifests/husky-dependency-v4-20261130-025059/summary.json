@@ -1,0 +1,40 @@
+{
+  "input": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/manifests/include-resolution-v3-20261130-024832/include-resolution-v3.csv",
+  "total_candidate_edges": 8984,
+  "candidate_counts_by_repository": {
+    "linux-omamobile": 8984
+  },
+  "candidate_counts_by_category": {
+    "PIXEL_ARM64": 8887,
+    "GOOGLE_TENSOR": 66,
+    "DIRECT_HUSKY_ZUMA": 31
+  },
+  "candidate_counts_by_resolution_method": {
+    "dtc-include-prefixes": 59,
+    "Original audit": 4027,
+    "kernel-include": 4898
+  },
+  "device_tree_inventory_count": 3284,
+  "inventory_counts_by_repository": {
+    "omamobile": 14,
+    "linux-omamobile": 3270
+  },
+  "inventory_counts_by_category": {
+    "DIRECT_HUSKY_ZUMA": 21,
+    "GOOGLE_TENSOR": 21,
+    "PIXEL_ARM64": 3242
+  },
+  "import_roots": {
+    "omarchy": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omarchy",
+    "omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile",
+    "linux-omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile"
+  },
+  "limitations": [
+    "Lexical matches are candidates, not confirmed dependencies.",
+    "Google and Tensor matches may include unrelated devices.",
+    "DTS/DTSI inventory does not establish build selection.",
+    "Conditional includes require preprocessing analysis.",
+    "No device-tree compilation was performed.",
+    "Imported source files were not modified."
+  ]
+}

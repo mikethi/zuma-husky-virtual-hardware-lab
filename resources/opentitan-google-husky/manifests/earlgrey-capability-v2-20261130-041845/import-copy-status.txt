@@ -1,0 +1,10 @@
+Imported copy exists: /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/opentitan-earlgrey
+Canonical revision: 6f750628a46e35e52c9bbe0d275e4073fbde7d10
+Imported copy Git HEAD: c5270ec13ac64a93f57e819f5212cd1ce776f40f
+Imported Git root: /home/builder/zuma-husky-virtual-hardware-lab
+Canonical files: 11092
+Imported files: 11092
+Canonical only: 0
+Imported only: 0
+Different content: 0
+

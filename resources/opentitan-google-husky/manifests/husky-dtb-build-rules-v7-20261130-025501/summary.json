@@ -1,0 +1,30 @@
+{
+  "mode": "READ-ONLY",
+  "kernel_dts_makefile_count": 48,
+  "kernel_dts_build_rule_hit_count": 786,
+  "omamobile_build_config_hit_count": 187,
+  "kernel_exact_husky_dtb_hits": 2,
+  "omamobile_overlay_hits": 7,
+  "overlay_source": {
+    "path": "device/husky/husky-m1-overlay.dts",
+    "exists": true,
+    "size_bytes": 586,
+    "sha256": "67ff87dade6474f8deb8e359db6011a0cbabbceefdfd1964bb22b118528167d3"
+  },
+  "search_roots": {
+    "kernel": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile/arch/arm64/boot/dts",
+    "omamobile": [
+      "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/device/husky",
+      "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/bin",
+      "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/tools",
+      "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/packages/omamobile-device-husky",
+      "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/kernel"
+    ]
+  },
+  "limitations": [
+    "Text search identifies candidate build rules, not executed build commands.",
+    "Shell variables and sourced helper scripts may determine the final paths.",
+    "A Makefile match does not prove that the target was selected in a particular build.",
+    "No device-tree compilation or overlay application is performed."
+  ]
+}

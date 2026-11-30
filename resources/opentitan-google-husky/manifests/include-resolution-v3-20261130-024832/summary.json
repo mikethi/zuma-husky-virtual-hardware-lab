@@ -1,0 +1,37 @@
+{
+  "input": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/manifests/include-resolution-v2-20261130-023831/include-resolution-v2.csv",
+  "total_records": 16014,
+  "source_files_physically_present": 16014,
+  "matched_targets_physically_present": 16014,
+  "source_and_target_both_present": 16014,
+  "missing_source_files": 0,
+  "missing_matched_targets": 0,
+  "husky_candidate_records": 75,
+  "classification_counts": {
+    "RESOLVED_EXACT_SAME_REPOSITORY": 7851,
+    "ORIGINAL_AUDIT_RESOLVED": 8163
+  },
+  "repository_counts": {
+    "linux-omamobile": 16014
+  },
+  "reference_type_counts": {
+    "include": 16014
+  },
+  "resolution_method_counts": {
+    "kernel-include": 7784,
+    "Original audit": 8163,
+    "dtc-include-prefixes": 67
+  },
+  "import_roots": {
+    "omarchy": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omarchy",
+    "omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile",
+    "linux-omamobile": "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile"
+  },
+  "limitations": [
+    "Physical existence does not prove compiler compatibility.",
+    "Husky candidate classification is lexical triage only.",
+    "Conditional and generated dependencies require build-system analysis.",
+    "No device-tree compilation was performed.",
+    "No imported source files were modified."
+  ]
+}

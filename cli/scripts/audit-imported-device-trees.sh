@@ -288,8 +288,7 @@ with (out / "device-tree-inventory.csv").open("w", newline="") as stream:
         stream,
         fieldnames=[
             "repository", "path", "basename", "extension",
-            "size_bytes", "sha256", "includes", "compatible",
-        ],
+            "size_bytes", "sha256", "includes", "compatible", 'read_error'],
     )
     writer.writeheader()
     for record in records:

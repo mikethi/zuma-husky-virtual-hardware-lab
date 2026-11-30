@@ -1,0 +1,30 @@
+WEAVER_TITAN_M2_SOURCE_BASELINE_V1
+
+Repository: leegarchat/twrp_device_google_pixels
+Branch: R12_16
+Pinned revision: 274afbe5b6273e99e370b3745dd14446e24e629d
+Inspection type: remote source inspection at pinned Git revision
+Branch verification: inspected branch blob IDs matched the pinned-revision blob IDs.
+
+Inspected source blob IDs:
+include/recovery-tensor-daemon/src/main.rs
+  c7df2e640a31148e839a75f4862fd8966be8b1ba
+include/recovery-tensor-daemon/src/weaver/service.rs
+  a391612fe58e504c1f3bceca556c1ec4dfd80b77
+include/recovery-tensor-daemon/src/weaver/gsc.rs
+  8c8df8f3794d261e39b809467d1bda237d56db7c
+include/recovery-tensor-daemon/src/weaver/proto.rs
+  2276779d9a938ee59a1fcfa1f90714a50e754c4e
+include/recovery-tensor-daemon/Android.bp
+  6e467980429c51c4dc03fc764dbd313be6a30ea1
+recovery/root/init.recovery.pixel_common.rc
+  b4ba05f6f37f55695d168661c826b1a1c2ec8972
+patches/files/modified/system/vold/Weaver1.cpp
+  574ce14cbd15fe1629197a3221132d35fb894f0c
+patches/files/modified/system/vold/Decrypt.cpp
+  1f75e95ebcdbee940745c6b5ebd4a9363afd06b6
+docs/decrypt.md
+  c06ab0f59c3fb9f03792252bc11b220d0312cc9a
+
+Important scope note:
+The source baseline is a recovery implementation reference. It is not a stock Titan M2 firmware dump, a complete AOSP framework baseline, a kernel-driver baseline, or a physical hardware trace.

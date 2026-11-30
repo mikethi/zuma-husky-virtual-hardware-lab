@@ -1,0 +1,1 @@
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/opentitan-earlgrey

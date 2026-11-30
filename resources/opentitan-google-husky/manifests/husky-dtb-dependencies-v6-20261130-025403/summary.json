@@ -1,0 +1,39 @@
+{
+  "mode": "READ-ONLY SOURCE-LEVEL INCLUDE TRACE",
+  "base_dts": "arch/arm64/boot/dts/exynos/google/zuma-husky.dts",
+  "overlay_dts": "device/husky/husky-m1-overlay.dts",
+  "include_roots": [
+    "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile/arch/arm64/boot/dts/exynos/google",
+    "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile/arch/arm64/boot/dts",
+    "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile/arch/arm64/boot/dts/exynos",
+    "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile/include",
+    "/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/linux-omamobile/arch/arm64/include"
+  ],
+  "trees": {
+    "BASE_DTB": {
+      "root": "arch/arm64/boot/dts/exynos/google/zuma-husky.dts",
+      "source_files_reached": 14,
+      "include_edges": 16,
+      "resolved_edges": 16,
+      "unresolved_edges": 0,
+      "ambiguous_edges": 0
+    },
+    "HUSKY_M1_OVERLAY": {
+      "root": "device/husky/husky-m1-overlay.dts",
+      "source_files_reached": 1,
+      "include_edges": 0,
+      "resolved_edges": 0,
+      "unresolved_edges": 0,
+      "ambiguous_edges": 0
+    }
+  },
+  "build_selection_evidence_count": 0,
+  "configuration_evidence_count": 60,
+  "limitations": [
+    "This is a lexical include traversal, not a device-tree compilation.",
+    "Conditional preprocessor branches are not evaluated.",
+    "Generated headers, generated DTS fragments, compiler -I flags, and build-time symlinks may change effective resolution.",
+    "The overlay is traced independently and is not merged into the base DTB closure.",
+    "A resolved path proves file existence, not semantic correctness or hardware operation."
+  ]
+}

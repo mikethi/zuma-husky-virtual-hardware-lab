@@ -1,0 +1,6 @@
+PRESENT  hw/top_earlgrey/data/top_earlgrey.hjson
+PRESENT  hw/top_earlgrey/data/xbar_main.hjson
+PRESENT  hw/top_earlgrey/data/xbar_peri.hjson
+PRESENT  hw/top_earlgrey/rtl
+PRESENT  hw/top_earlgrey/dv
+MISSING  hw/ip/top_earlgrey

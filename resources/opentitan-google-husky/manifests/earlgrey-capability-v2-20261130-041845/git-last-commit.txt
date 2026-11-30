@@ -1,0 +1,18 @@
+commit 6f750628a46e35e52c9bbe0d275e4073fbde7d10
+Author:     Siemen Dhooghe <sdhooghe@google.com>
+AuthorDate: Fri Nov 27 21:13:41 2026 +0000
+Commit:     Siemen Dhooghe <Siemen.d@hotmail.com>
+CommitDate: Sun Nov 29 10:43:12 2026 +0100
+
+    [crypto/ecc] Fix reverse check in p384_verify
+    
+    In p384_verify, the FI redundant reverse check verifying (u2 * s) mod n
+    == r used bn.cmp followed by bn.cmpb and only inspected FG0.Z. Because
+    FG0.Z reflects only the upper-limb subtraction result from bn.cmpb, a
+    faulted value with 0 <= (u2 * s mod n) - r < 2^256 passed the check.
+    
+    Compare each 256-bit limb independently with bn.cmp and call
+    trigger_fault_if_fg0_z after each comparison, matching p256_verify.
+    
+    Reported-by: Yanju Chen (@chyanju)
+    Signed-off-by: Siemen Dhooghe <sdhooghe@google.com>
