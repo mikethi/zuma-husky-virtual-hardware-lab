@@ -777,3 +777,38 @@ and Zuma emulation implications are indexed in
 [the Husky physical evidence catalog](docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md).
 The catalog distinguishes physical observations from source facts, build
 artifacts, partial results and untested functionality.
+
+<!-- BEGIN LWIZ DEVICE TREE LAB -->
+
+## LWIZ Device-Tree and Virtual Hardware Lab
+
+A dedicated workstream tracks the Pixel 8 Pro Husky / Tensor G3 device-tree dependency pipeline, runtime module reconciliation, and virtual hardware implementation plan.
+
+**Project documentation:** [LWIZ Device-Tree Lab](./projects/lwiz-device-tree-lab/README.md)
+
+Key documents:
+
+- [Architecture and evidence model](./projects/lwiz-device-tree-lab/ARCHITECTURE.md)
+- [Device-tree parsing pipeline](./projects/lwiz-device-tree-lab/DEVICE-TREE-PIPELINE.md)
+- [Runtime module inventory](./projects/lwiz-device-tree-lab/RUNTIME-MODULE-INVENTORY.md)
+- [Build and implementation plan](./projects/lwiz-device-tree-lab/BUILD-AND-IMPLEMENTATION-PLAN.md)
+- [Integration checklist](./projects/lwiz-device-tree-lab/INTEGRATION-CHECKLIST.md)
+- [Evidence register](./projects/lwiz-device-tree-lab/EVIDENCE-REGISTER.md)
+
+### Integration tasks
+
+- [ ] Resolve the exact D: path for the LWIZ expanded-region inventory.
+- [ ] Fingerprint source inputs and runtime module files.
+- [ ] Implement structured DTS/DTB parsing and phandle resolution.
+- [ ] Build resource and provider/consumer dependency graphs.
+- [ ] Match device-tree compatibles to drivers and probe dependencies.
+- [ ] Map driver sources through Kbuild and Kconfig dependency closure.
+- [ ] Reconcile runtime modules, vermagic, dependencies, aliases, and symbols.
+- [ ] Generate and validate a proposed Husky kernel configuration.
+- [ ] Implement virtual hardware models in dependency order.
+- [ ] Run parser, graph, build, artifact, and virtual-device tests.
+- [ ] Update the evidence register with independently verified results.
+
+**Evidence boundary:** source presence, module-file presence, successful builds, and successful flashing are not equivalent to driver initialization or physical boot.
+
+<!-- END LWIZ DEVICE TREE LAB -->
