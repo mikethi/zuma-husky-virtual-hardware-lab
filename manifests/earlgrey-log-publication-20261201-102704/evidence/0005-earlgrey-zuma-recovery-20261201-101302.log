@@ -1,0 +1,60 @@
+===== RECOVER EARLGREY / ZUMA PUBLICATION =====
+Started: 2026-12-01T10:13:02-05:00
+Recovery log: /home/builder/logs/earlgrey-zuma-recovery-20261201-101302.log
+
+===== CHECK REPOSITORY STATE =====
+ M docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+?? README.md.bak-20261130-064310
+?? docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md.bak-20261201-075925
+?? main
+?? manifests/earlgrey-edn-zuma-comparison-20261201-101142/
+?? "n' '=== SUBMODULE PLAN FILE HASHES ==='"
+From https://github.com/mikethi/zuma-husky-virtual-hardware-lab
+ * branch                integration/local-and-github-20261130-051355 -> FETCH_HEAD
+Local HEAD:  424af6131307ae681c058e1f2366a0ec46468c64
+Remote HEAD: 424af6131307ae681c058e1f2366a0ec46468c64
+
+===== NORMALIZE PLAN EOF ONLY =====
+Normalized trailing EOF whitespace: docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+
+===== STAGE EXACT DELIVERABLES =====
+ .../EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md    |  155 +
+ .../README.md                                      |   13 +
+ .../earlgrey-edn-protocol-20261201-095849.log      | 8029 ++++++++++++++++++++
+ 3 files changed, 8197 insertions(+)
+M	docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+A	manifests/earlgrey-edn-zuma-comparison-20261201-101142/README.md
+A	manifests/earlgrey-edn-zuma-comparison-20261201-101142/earlgrey-edn-protocol-20261201-095849.log
+
+===== COMMIT =====
+[integration/local-and-github-20261130-051355 0e64210c9] docs: integrate Earlgrey reference findings into Zuma plan
+ 3 files changed, 8197 insertions(+)
+ create mode 100644 manifests/earlgrey-edn-zuma-comparison-20261201-101142/README.md
+ create mode 100644 manifests/earlgrey-edn-zuma-comparison-20261201-101142/earlgrey-edn-protocol-20261201-095849.log
+Commit: 0e64210c95372c1f982c965a6d3ae3ce6c855e44
+
+===== VERIFY COMMIT FILES =====
+0e64210c9 docs: integrate Earlgrey reference findings into Zuma plan
+ .../EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md    |  155 +
+ .../README.md                                      |   13 +
+ .../earlgrey-edn-protocol-20261201-095849.log      | 8029 ++++++++++++++++++++
+ 3 files changed, 8197 insertions(+)
+
+===== PUSH =====
+To https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git
+   424af6131..0e64210c9  integration/local-and-github-20261130-051355 -> integration/local-and-github-20261130-051355
+
+===== VERIFY REMOTE =====
+From https://github.com/mikethi/zuma-husky-virtual-hardware-lab
+ * branch                integration/local-and-github-20261130-051355 -> FETCH_HEAD
+
+===== SUCCESS =====
+Commit: 0e64210c95372c1f982c965a6d3ae3ce6c855e44
+Branch: integration/local-and-github-20261130-051355
+Remote HEAD: 0e64210c95372c1f982c965a6d3ae3ce6c855e44
+Plan: docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md
+Evidence log: manifests/earlgrey-edn-zuma-comparison-20261201-101142/earlgrey-edn-protocol-20261201-095849.log
+Evidence SHA256: f4c125edad00dd5a9ebd74e355b6f9eb60ba3eb3f86a95d191389c3a831a3e05
+Recovery log: /home/builder/logs/earlgrey-zuma-recovery-20261201-101302.log
+Only the plan and evidence files were committed.
+No force-push, reset, build, flash or reboot.

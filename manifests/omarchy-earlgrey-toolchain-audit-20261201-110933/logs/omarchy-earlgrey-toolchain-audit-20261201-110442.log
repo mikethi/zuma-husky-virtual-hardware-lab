@@ -1,0 +1,1673 @@
+
+===== OMARCHY / EARLGREY TOOLCHAIN DISCOVERY =====
+2026-12-01T11:04:42-05:00
+Repository: /home/builder/zuma-husky-virtual-hardware-lab
+Log: /home/builder/logs/omarchy-earlgrey-toolchain-audit-20261201-110442.log
+MODE: READ-ONLY
+No package installation, source edits, builds, simulations, commits, pushes or device operations.
+
+===== 1. HOST ENVIRONMENT =====
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Linux herenow 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+
+User: uid=1000(builder) gid=1000(builder) groups=1000(builder),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),105(netdev)
+
+Memory:
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       436Mi       3.4Gi       4.1Mi        99Mi       3.4Gi
+Swap:          1.0Gi        16Mi       1.0Gi
+
+Filesystem:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  312G  645G  33% /
+/dev/sdd       1007G  312G  645G  33% /
+
+CPU:
+4
+
+===== 2. REPOSITORY AND SUBMODULE PINS =====
+## integration/local-and-github-20261130-051355...origin/integration/local-and-github-20261130-051355
+?? README.md.bak-20261130-064310
+?? docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md.bak-20261201-075925
+?? docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md
+?? docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544
+?? main
+?? "n' '=== SUBMODULE PLAN FILE HASHES ==='"
+80c2ecbab977eb3c71d5e2e39d89df1a05142d05
+origin	https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git (fetch)
+origin	https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git (push)
+ 9450a2f14af3178b0ff65ff5e1117bf9696dea58 resources/linux-omamobile (heads/omamobile)
+ af1fce7d3fd938291ef3efd9987e09711f7b3048 resources/omamobile (heads/main)
+ 9480d1b6a98156314dbabe6bfef08f39f8b9cd07 resources/omarchy (heads/quattro)
+ 6f750628a46e35e52c9bbe0d275e4073fbde7d10 resources/opentitan-earlgrey (Earlgrey-PROD-A2-M6-RC0-3046-g6f750628a)
+
+--- Omarchy ---
+9480d1b6a98156314dbabe6bfef08f39f8b9cd07
+quattro
+
+--- Canonical Earlgrey ---
+6f750628a46e35e52c9bbe0d275e4073fbde7d10
+earlgrey_1.0.0
+
+===== 3. OMARCHY TOOLCHAIN / PACKAGE DEFINITIONS =====
+Omarchy top-level:
+.editorconfig
+.github/SECURITY.md
+.gitignore
+.luarc.json
+AGENTS.md
+CLAUDE.md
+LICENSE
+README.md
+applications/Basecamp.desktop
+applications/Discord.desktop
+applications/Google Contacts.desktop
+applications/Google Maps.desktop
+applications/Google Messages.desktop
+applications/Google Photos.desktop
+applications/HEY.desktop
+applications/WhatsApp.desktop
+applications/X.desktop
+applications/YouTube.desktop
+applications/Zoom.desktop
+applications/foot.desktop
+applications/imv.desktop
+applications/mpv.desktop
+bin/omarchy
+bin/omarchy-agent
+bin/omarchy-agent-account-add
+bin/omarchy-agent-account-exec
+bin/omarchy-agent-account-home
+bin/omarchy-agent-account-list
+bin/omarchy-agent-account-mode
+bin/omarchy-agent-account-remove
+bin/omarchy-agent-account-rename
+bin/omarchy-agent-account-state
+bin/omarchy-agent-account-use
+bin/omarchy-agent-crash
+bin/omarchy-agent-prompt
+bin/omarchy-agent-usage-claude
+bin/omarchy-agent-usage-codex
+bin/omarchy-agent-usage-fireworks
+bin/omarchy-agent-usage-grok
+bin/omarchy-agent-usage-update
+bin/omarchy-apply-hardware
+bin/omarchy-apply-lock
+bin/omarchy-apply-system
+bin/omarchy-ascii
+bin/omarchy-audio-input-mute
+bin/omarchy-audio-input-set-default
+bin/omarchy-audio-output-set-default
+bin/omarchy-audio-output-sink
+bin/omarchy-audio-output-switch
+bin/omarchy-audio-output-volume
+bin/omarchy-audio-sink-availability
+bin/omarchy-audio-source-switch
+bin/omarchy-audio-tuning
+bin/omarchy-bar
+bin/omarchy-bar-text-color
+bin/omarchy-battery-low
+bin/omarchy-battery-present
+bin/omarchy-battery-status
+bin/omarchy-bluetooth-device
+bin/omarchy-bluetooth-power
+bin/omarchy-branding-about
+bin/omarchy-branding-about-animation
+bin/omarchy-branding-screensaver
+bin/omarchy-brightness-display
+bin/omarchy-brightness-display-apple
+bin/omarchy-brightness-display-ddc
+bin/omarchy-brightness-keyboard
+bin/omarchy-brightness-keyboard-mute
+bin/omarchy-capture-qr
+bin/omarchy-capture-region
+bin/omarchy-capture-screenrecording
+bin/omarchy-capture-screenrecording-process
+bin/omarchy-capture-screenrecording-with-webcam
+bin/omarchy-capture-screenshot
+bin/omarchy-capture-text
+bin/omarchy-capture-webcam-list
+bin/omarchy-capture-webcam-resize
+bin/omarchy-channel-current
+bin/omarchy-channel-set
+bin/omarchy-chromium-copy-url-host
+bin/omarchy-chromium-ytdlp-host
+bin/omarchy-clipboard-open
+bin/omarchy-clipboard-paste-file
+bin/omarchy-clipboard-paste-text
+bin/omarchy-cmd-browser-handoff
+bin/omarchy-cmd-default-browser
+bin/omarchy-cmd-missing
+bin/omarchy-cmd-present
+bin/omarchy-cmd-terminal-cwd
+bin/omarchy-crash-mute
+bin/omarchy-crash-watch
+bin/omarchy-debug
+bin/omarchy-debug-idle
+bin/omarchy-default-agent
+bin/omarchy-default-browser
+bin/omarchy-default-dictation
+bin/omarchy-default-editor
+bin/omarchy-default-terminal
+bin/omarchy-dev-add-migration
+bin/omarchy-dev-benchmark-cli
+bin/omarchy-dev-benchmark-theme-switcher
+bin/omarchy-dev-font
+bin/omarchy-dev-install-ydoo
+bin/omarchy-dev-link
+bin/omarchy-dev-pkg-test
+bin/omarchy-dev-status
+bin/omarchy-dev-theme-preview
+bin/omarchy-dev-ui-preview
+bin/omarchy-dev-unlink
+bin/omarchy-dictation
+bin/omarchy-dictation-superwhisper
+bin/omarchy-dictation-use
+bin/omarchy-dictation-voxtype
+bin/omarchy-disk-speedtest
+bin/omarchy-display-text-size
+bin/omarchy-dns
+bin/omarchy-done
+bin/omarchy-drive-info
+bin/omarchy-drive-password
+bin/omarchy-drive-select
+bin/omarchy-file-select
+bin/omarchy-font-current
+bin/omarchy-font-list
+bin/omarchy-font-set
+bin/omarchy-games-retro-cores
+bin/omarchy-games-retro-install
+bin/omarchy-git-url-check
+bin/omarchy-hibernation-available
+bin/omarchy-hibernation-remove
+bin/omarchy-hibernation-setup
+bin/omarchy-hook
+bin/omarchy-hook-install
+bin/omarchy-hw-aarch64
+bin/omarchy-hw-aarch64-apple
+bin/omarchy-hw-apple-silicon
+bin/omarchy-hw-asus-expertbook-b9406
+bin/omarchy-hw-asus-rog
+bin/omarchy-hw-asus-zenbook-ux5406aa
+bin/omarchy-hw-clamshell
+bin/omarchy-hw-dell-xps-haptic-touchpad
+bin/omarchy-hw-dell-xps-oled
+bin/omarchy-hw-dell-xps13-dx13260-ptl
+bin/omarchy-hw-dell-xps13-sidecar-amps
+bin/omarchy-hw-display
+bin/omarchy-hw-elgato-camlink-4k
+bin/omarchy-hw-external-monitors
+bin/omarchy-hw-fingerprint
+bin/omarchy-hw-framework16
+bin/omarchy-hw-hybrid-gpu
+bin/omarchy-hw-intel
+bin/omarchy-hw-intel-ptl
+bin/omarchy-hw-intel-sof
+bin/omarchy-hw-laptop
+bin/omarchy-hw-laptop-closed
+bin/omarchy-hw-match
+bin/omarchy-hw-nvidia
+bin/omarchy-hw-nvidia-display
+bin/omarchy-hw-nvidia-gsp
+bin/omarchy-hw-nvidia-without-gsp
+bin/omarchy-hw-platform
+bin/omarchy-hw-recover-internal-monitor
+bin/omarchy-hw-surface
+bin/omarchy-hw-touchpad
+bin/omarchy-hw-touchscreen
+bin/omarchy-hw-vm
+bin/omarchy-hw-vulkan
+bin/omarchy-hw-webcam
+bin/omarchy-hw-x86
+bin/omarchy-hyprland-corners
+bin/omarchy-hyprland-focus-app
+bin/omarchy-hyprland-monitor-clamshell
+bin/omarchy-hyprland-monitor-external-active
+bin/omarchy-hyprland-monitor-focused
+bin/omarchy-hyprland-monitor-focused-apple
+bin/omarchy-hyprland-monitor-internal
+bin/omarchy-hyprland-monitor-internal-mirror
+bin/omarchy-hyprland-monitor-laptop
+bin/omarchy-hyprland-monitor-modeless
+bin/omarchy-hyprland-monitor-scaling
+bin/omarchy-hyprland-monitor-watch
+
+Potential package, runtime and container manifests:
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/applications/icons/Docker.png
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-docker-dbs
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-security-sudoless-docker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/default/applications/Docker.desktop
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/etc/systemd/resolved.conf.d/20-docker-dns.conf
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/install/config/docker.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/manual/18-development-tools.md
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/docker-group-migration-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/fixtures/privileged-heredoc/route-install-hop-alias.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/fixtures/privileged-heredoc/route-install-hop-braced.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/fixtures/privileged-heredoc/route-install-hop-literal.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/fixtures/privileged-heredoc/route-install-hop.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/hermes-desktop-install-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/installed-service-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/mise-install-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/preinstalls-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/retired-installer-artifacts-migration-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/sudo-docker-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/sudoless-docker-posture-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/sudoless-docker-toggle-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/t3code-install-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/theme-install-guards-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/voxtype-install-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/webapp-install-escaping-test.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/test/shell.d/webapp-install-test.sh
+
+Relevant Omarchy references:
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-dev-font:1:#!/usr/bin/python3
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-reinstall-configs:17:# nautilus-python extensions, branding, hypr toggles, and migration markers.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:1:#!/usr/bin/python3
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:41:# refreshIntervalSec is set. --limits-only promises only fresh limits, so it
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:91:    f"{home}/.local/share/mise/shims",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:105:def mise_shims_dir():
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:107:    ENV.get("XDG_DATA_HOME") or os.path.join(str(Path.home()), ".local", "share"), "mise")
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:112:  # omarchy-mise-install writes a regular file whose first step is `mise use
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:113:  # -g`, and mise's shims exec `mise x`; running either installs the tool it
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:114:  # wraps. A shim is a symlink to the mise binary itself, so the symlink
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:117:  if os.path.dirname(os.path.abspath(path)) == mise_shims_dir():
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:120:    mise = find_command("mise")
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:121:    return bool(mise) and os.path.realpath(path) == os.path.realpath(mise)
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:125:    return b"mise use" in head or b"mise x " in head
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:135:  # `mise which` only prints a binary that is already installed, so it is the
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:136:  # safe way to resolve a codex managed by mise without running the launcher.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:137:  # `mise which` can resolve a configured `latest` over the network; the usage
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:139:  mise = find_command("mise")
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:140:  if mise:
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:142:      out = subprocess.run([mise, "which", "codex"], capture_output=True, text=True, env=dict(ENV, MISE_OFFLINE="1"), timeout=10)
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-codex:389:    #     otherwise abort the whole scan. SQLite does not promise that AND
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:3:# omarchy:summary=Enable sudoless Docker by adding your user to the docker group (root-equivalent!)
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:10:if ! omarchy-sudo-docker --configured; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:11:  echo "Sudoless Docker is already enabled: $USER is in the docker group."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:12:  echo "To disable it again, run: omarchy-remove-security-sudoless-docker"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:17:echo "⚠️  WARNING: Enabling sudoless Docker adds you to the 'docker' group."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:19:echo "The Docker daemon runs as root, so membership in the docker group is"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:23:echo "    docker run -v /:/host alpine   # full read/write of the host, as root"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:32:  sudo usermod -aG docker "$USER"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-security-sudoless-docker:33:  # A new docker group membership is only picked up by a fresh session, and in
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy:68:GROUP_DESCRIPTIONS[mise]="Mise tool wrappers"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-account-state:1:#!/usr/bin/python3
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-claude:1:#!/usr/bin/python3
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-claude:648:  # Same freshness contract as the transcript scan: --limits-only promises to
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-claude:650:  # open would break that promise.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:5:# omarchy:args=<ruby|node|bun|deno|go|laravel|symfony|php|python|elixir|phoenix|rust|java|zig|ocaml|dotnet|clojure|scala>
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:10:  echo "Usage: omarchy-install-dev-env <ruby|node|bun|deno|go|laravel|symfony|php|python|elixir|phoenix|rust|java|zig|ocaml|dotnet|clojure|scala>" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:15:  mise tool-alias set php github:nunomaduro/static-php-builds
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:16:  mise use --global php@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:18:  mise x php -- composer global config bin-dir "$HOME/.local/bin"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:23:  mise use --global node
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:30:  mise settings add ruby.compile false
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:31:  mise settings add idiomatic_version_file_enable_tools ruby
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:32:  mise use --global ruby@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:34:  mise x ruby -- gem install rails --no-document
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:42:  mise use -g bun@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:46:  mise use -g deno@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:50:  mise use --global go@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:60:  mise x php -- composer global require laravel/installer
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:69:python)
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:71:  mise use --global python@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:77:  mise use --global erlang@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:78:  mise use --global elixir@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:79:  mise x elixir -- mix local.hex --force
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:84:  mise use --global erlang@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:85:  mise use --global elixir@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:87:  mise x elixir -- mix local.hex --force
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:88:  mise x elixir -- mix local.rebar --force
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:90:  mise x elixir -- mix archive.install hex phx_new --force
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:96:  # with rb-sys, load libclang from clang.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:97:  omarchy-pkg-add clang
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:102:  mise use --global java@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:106:  mise use --global zig@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:107:  mise use -g zls@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:118:  mise use --global dotnet@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:123:  mise use --global clojure@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:127:  mise use --global java@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:128:  mise use --global scala@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-dev-env:129:  mise use --global scala-cli@latest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:770:migrate_lazydocker_package() {
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:771:  if package_installed_exact lazydocker-bin; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:772:    log "Replacing existing Lazydocker with the repo package"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:773:    if as_root pacman -S --needed --noconfirm --ask 4 lazydocker; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:774:      mark_packages_explicit lazydocker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:776:      warn "Could not replace lazydocker-bin; leaving existing Lazydocker installed."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:887:    gcc14
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1280:    --overwrite '/etc/docker/daemon.json' \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1294:    --overwrite '/etc/systemd/resolved.conf.d/20-docker-dns.conf' \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1297:    --overwrite '/etc/systemd/system/docker.service.d/no-block-boot.conf' \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1316:  if PATH="$package_path" command -v omarchy-update-mise >/dev/null 2>&1; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1317:    if ! run_as_user_omarchy omarchy-update-mise; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1318:      warn "Could not update mise tools; running omarchy-update after reboot may still update mise-managed tools."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1342:  # copy this replaces had drifted: it never installed the ufw-docker rules, so
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1413:  # Deliberately do NOT add the user to the docker group. That group is
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1418:    as_root sed -i '/env python3/ c\#!/bin/python3' /usr/bin/powerprofilesctl || true
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1421:  as_root install -d -m 0755 /etc/systemd/resolved.conf.d /etc/docker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1427:  cat <<'EOF' | as_root tee /etc/systemd/resolved.conf.d/20-docker-dns.conf >/dev/null
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1431:  cat <<'EOF' | as_root tee /etc/docker/daemon.json >/dev/null
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1443:  as_root systemctl disable docker.service >/dev/null 2>&1 || true
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1448:  enable_system_service docker.socket
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1755:    /^[[:space:]]*omarchy-cmd-present[[:space:]]+mise && eval "\$\(mise activate bash --shims\)"[[:space:]]*$/ { omitted("mise activation") }
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1873:    python3 - "$file" <<'CHROMIUM_FLAGS_PATCH_PY'
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:1938:    python3 - "$bashrc" <<'BASHRC_PATCH_PY'
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:2060:mkdir -p "$HOME/.local/share/nautilus-python/extensions"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:2062:  if [[ -f $root/default/nautilus-python/extensions/$extension ]]; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:2063:    cp "$root/default/nautilus-python/extensions/$extension" "$HOME/.local/share/nautilus-python/extensions/"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:2121:  python3 - "$file" "$HOME" <<'PY'
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-upgrade-to-quattro:2438:migrate_lazydocker_package
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:4:# omarchy:args=<--check|--now|--retire-mise>
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:11:# ~/.hermes with its own venv, which `hermes update` fast-forwards. The mise
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:20:# The wrapper the retired installer wrote, and the mise environment it built,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:21:# are known here and nowhere else: --retire-mise is what the migration runs,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:25:# arguments to reconcile a mise copy, and a default of --now would turn every
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:44:# The wrapper the retired mise-backed installer wrote, matched whole so a
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:46:# built. Running the wrapper built Hermes through mise, so it is never run to
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:79:# `mise up` would build it again. `mise rm -g` exits 0 whether or not it removed
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:81:# -- mise broken, or not there to read it -- is not an answer. The key carries
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:83:mise_retired() {
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:85:  requested=$(mise ls -g --json 2>/dev/null) || return 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:86:  ! mise where "$legacy_tool" >/dev/null 2>&1 && ! grep -qE '"pipx:hermes-agent(\[|")' <<<"$requested"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:92:retire_mise() {
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:93:  if mise_retired; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:96:  mise rm -g "$legacy_tool" >/dev/null 2>&1 || true
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:97:  mise uninstall --all "$legacy_tool" >/dev/null 2>&1 || true
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:98:  if mise_retired; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:101:  echo "Could not remove the Hermes that mise built. Finish by hand:" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:102:  if omarchy-cmd-missing mise; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:103:    echo "  omarchy pkg add mise" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:105:  echo "  mise rm -g '$legacy_tool'" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:106:  echo "  mise uninstall --all '$legacy_tool'" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:168:# mise's shims ahead of ~/.local/bin. So the command the probe vets has to be
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:187:  [[ -f $runtime/.hermes-bootstrap-complete && -f $runtime/venv/bin/hermes && -x $runtime/venv/bin/hermes && -f $runtime/venv/bin/python && -x $runtime/venv/bin/python ]] &&
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:214:# agree with the probe: a mise shim, or anything else ahead of ~/.local/bin, is
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:218:    echo "Removing the Hermes that mise built; Hermes now updates itself..."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:219:    retire_mise || return 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:329:--retire-mise)
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:334:    retire_mise || exit 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:341:  echo "Usage: omarchy-install-hermes-cli <--check|--now|--retire-mise>" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-hermes-cli:513:  env -u PYTHONPATH -u PYTHONHOME "$runtime/venv/bin/python" - "$runtime" <<'PY'
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-input-method:21:  /usr/bin/python3 "$OMARCHY_PATH/default/input-methods/configure.py" "$@"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-mise-install:3:# omarchy:summary=Install a small mise-backed wrapper for a given tool.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-mise-install:7:  echo "Usage: omarchy-mise-install <package> [command-name [bin-name]]"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-mise-install:23:    echo "omarchy-mise-install: '$command' is not usable as a command name" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-mise-install:37:# recognize, including mise backend options that %q would unnecessarily escape.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-mise-install:47:# These tools install and upgrade on first run, so mise's release cooldown would
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-mise-install:55:mise use -g --quiet $package_arg || exit 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-mise-install:56:exec mise x $package_arg -- $bin_arg "\$@"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-update-aur-pkgs:15:    yay "${sudo_options[@]}" -Sua --noconfirm --cleanafter --ignore gcc14,gcc14-libs || exit 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-openclaw-cli:54:# first on PATH, and Omarchy puts /usr/bin and the mise shims ahead of
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker:5:# omarchy:examples=omarchy-sudo-docker && echo "needs sudo" | omarchy-sudo-docker --configured
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker:8:# The docker group is root-equivalent, so Omarchy leaves users out of it by
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker:24:# Succeeds (exit 0) when sudo is needed, so it reads as `if omarchy-sudo-docker`.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker:26:DOCKER_SOCKET="${OMARCHY_DOCKER_SOCKET:-/var/run/docker.sock}"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker:30:  # An account in the docker group will not need sudo after the next login.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker:31:  id -nG "$USER" 2>/dev/null | grep -qw docker && exit 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-sudo-docker:41:  echo "Usage: omarchy-sudo-docker [--configured]" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-usage-fireworks:1:#!/usr/bin/python3
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-setup-keyboard:7:/usr/bin/python3 "$OMARCHY_PATH/default/input-methods/typing_setup.py" keyboard
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-ai-hermes:25:# started by hand as `python .../hermes` or `python -m hermes_cli.main` is
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-ai-hermes:34:  python3 - "$1" "$HOME" <<'PY'
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-ai-hermes:80:            interpreter = bool(started_as) and re.fullmatch(r'(python[0-9.]*|node|bash|sh)', os.path.basename(started_as[0]))
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-theme-set-keyboard-f16:15:  read -r h s <<< $(python3 -c "
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-gaming-lutris:8:omarchy-pkg-drop lutris wine-staging wine-mono wine-gecko winetricks python-protobuf umu-launcher
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-update:21:# Preserve the caller's path only for the later hook/mise phases.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-update:41:# downloads, migrations, hooks, and mise never outlast it and prompt again.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-update:139:  # Hooks and mise run with the caller's PATH so user-installed tools resolve.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-update:141:  PATH="$user_path" "$OMARCHY_PATH/bin/omarchy-update-mise"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-update:160:  # The sleep inhibitor covers AUR builds, hooks and mise as well; releasing it
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-install-service-dropbox:7:omarchy-pkg-add dropbox dropbox-cli libappindicator-gtk3 python-gpgme nautilus-dropbox
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-service-dropbox:8:omarchy-pkg-drop dropbox dropbox-cli libappindicator-gtk3 python-gpgme nautilus-dropbox
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:4:# omarchy:args=<ruby|node|bun|deno|go|php|laravel|symfony|python|elixir|phoenix|zig|rust|java|dotnet|ocaml|clojure|scala>
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:8:  echo "Usage: omarchy-remove-dev-env <ruby|node|bun|deno|go|php|laravel|symfony|python|elixir|phoenix|zig|rust|java|dotnet|ocaml|clojure|scala>" >&2
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:42:  mise uninstall php --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:43:  mise rm -g php
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:44:  mise tool-alias unset php
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:46:  # PHP from before it moved to mise
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:53:  mise uninstall ruby --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:54:  mise rm -g ruby
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:59:  mise uninstall node --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:60:  mise rm -g node
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:64:  mise uninstall bun --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:65:  mise rm -g bun
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:69:  mise uninstall deno --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:70:  mise rm -g deno
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:74:  mise uninstall go --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:75:  mise rm -g go
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:83:  mise x php -- composer global remove laravel/installer 2>/dev/null || true
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:91:python)
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:93:  mise uninstall python --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:94:  mise rm -g python
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:99:  mise uninstall elixir --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:100:  mise uninstall erlang --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:101:  mise rm -g elixir
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:102:  mise rm -g erlang
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:106:  mise uninstall zig --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:107:  mise uninstall zls --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:108:  mise rm -g zig
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:109:  mise rm -g zls
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:117:  mise uninstall java --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:118:  mise rm -g java
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:122:  mise uninstall dotnet --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:123:  mise rm -g dotnet
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:138:  mise uninstall clojure --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:139:  mise rm -g clojure
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:143:  mise uninstall scala --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:144:  mise uninstall scala-cli --all
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:145:  mise rm -g scala
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-dev-env:146:  mise rm -g scala-cli
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-account-exec:22:# mise removes its wrapper dispatch directories before calling us, so exec
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-account-exec:34:# Resolve before restoring dispatch on PATH: mise removes the wrapper paths to
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-account-exec:37:  # A mise dispatcher can exist before its CLI or first-run installer does.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-account-exec:39:  mise use -g --quiet "$provider"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-account-exec:40:  agent_binary=$(mise which "$provider")
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-agent-account-exec:42:export PATH="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/command-wrappers/bin:$PATH"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-file-select:1:#!/usr/bin/python3
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-security-sudoless-docker:3:# omarchy:summary=Disable sudoless Docker by removing your user from the docker group
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-security-sudoless-docker:11:if omarchy-sudo-docker --configured; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-security-sudoless-docker:12:  echo "Sudoless Docker is not enabled: $USER is not in the docker group."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-security-sudoless-docker:16:echo "Removing $USER from the docker group..."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-security-sudoless-docker:17:sudo gpasswd -d "$USER" docker >/dev/null
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-remove-security-sudoless-docker:28:echo "need it, and the plain 'docker' CLI runs under sudo. It takes effect after a reboot."
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-update-system-pkgs-when-conflicted:70:  # -y promised not to ask anything, and without a terminal there is nowhere to
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:3:# omarchy:summary=Open the Docker TUI (lazydocker) with access to the Docker daemon
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:6:# By default the install user is NOT in the docker group: membership is
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:9:# no prompt. lazydocker needs the root-owned Docker socket, so when the group is
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:11:# sudoless Docker (omarchy-setup-security-sudoless-docker), the socket is already
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:12:# reachable, so run lazydocker directly — omarchy-sudo-docker answers that for
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:15:# and run lazydocker from root's PATH.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:16:if omarchy-sudo-docker; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:17:  exec pkexec /usr/bin/env TERM="${TERM:-xterm-256color}" lazydocker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-launch-docker-tui:19:  exec lazydocker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:14:# it needs the root-owned Docker daemon. By default the user is NOT in the docker
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:17:# (omarchy-setup-security-sudoless-docker), the socket is reachable directly and
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:22:# point: a root-invoked `docker compose up` must never consume a file that a
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:29:COMPOSE_FILE="$RUNTIME_DIR/docker-compose.yml"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:30:LEGACY_COMPOSE_FILE="$HOME/.config/windows/docker-compose.yml"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:32:# docker group), but RDP needs it as the user. Keep a private copy here, 0600 in
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:61:docker_needs_sudo() { omarchy-sudo-docker; }
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:95:  if [[ $action != write_compose && $action != remove ]] && ! docker_needs_sudo; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:96:    # Bring-up normally runs directly for a docker-group user, but recreating
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:116:dc() { docker-compose -f "$COMPOSE_FILE" "$@"; }
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:122:    if getent group docker >/dev/null 2>&1; then
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:123:      install -d -o root -g docker -m 0750 -- "$VM_LOCK_DIR" || return 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:241:  # Production boundaries remain root-owned even when a docker-group user runs
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:692:  # is parsed. Two layers apply, in this order at parse time: docker compose
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:739:    chown root:docker "$tmp" 2>/dev/null || chown root:root "$tmp" || exit 1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:772:  # Readable by root and the docker group only. Any failure after mounting rolls
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:831:    chown root:docker "$tmp" 2>/dev/null || chown root:root "$tmp" || {
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:894:  # caller-owned sources; a docker-group invocation may proceed directly only
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy/bin/omarchy-windows-vm:914:  status=$(docker inspect --format='{{.State.Status}}' "$CONTAINER" 2>/dev/null)
+
+===== 4. EARLGREY SIMULATION ENTRY POINTS =====
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/README.md ---
+# OpenTitan
+
+![OpenTitan logo](https://docs.opentitan.org/doc/opentitan-logo.png)
+
+## About the project
+
+[OpenTitan](https://opentitan.org) is an open source silicon Root of Trust
+(RoT) project.  OpenTitan will make the silicon RoT design and implementation
+more transparent, trustworthy, and secure for enterprises, platform providers,
+and chip manufacturers.  OpenTitan is administered by [lowRISC
+CIC](https://www.lowrisc.org) as a collaborative project to produce high
+quality, open IP for instantiation as a full-featured product. See the
+[OpenTitan site](https://opentitan.org/) and [OpenTitan
+docs](https://opentitan.org/book) for more information about the project.
+
+## About this repository
+
+This repository contains hardware, software and utilities written as part of the
+OpenTitan project. It is structured as monolithic repository, or "monorepo",
+where all components live in one repository. It exists to enable collaboration
+across partners participating in the OpenTitan project.
+
+## Documentation
+
+The project contains comprehensive documentation of all IPs and tools. You can
+access it [online at docs.opentitan.org](https://docs.opentitan.org/).
+
+## How to contribute
+
+Have a look at [CONTRIBUTING](CONTRIBUTING.md) and our [documentation on
+project organization and processes](./doc/project_governance/README.md)
+for guidelines on how to contribute code to this repository.
+
+## Licensing
+
+Unless otherwise noted, everything in this repository is covered by the Apache
+License, Version 2.0 (see [LICENSE](https://github.com/lowRISC/opentitan/blob/master/LICENSE) for full text).
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/apt-requirements.txt ---
+# Copyright lowRISC contributors (OpenTitan project).
+# Licensed under the Apache License, Version 2.0, see LICENSE for details.
+# SPDX-License-Identifier: Apache-2.0
+
+# List of packages installed with apt on our reference Ubuntu platform.
+#
+# When updating this list, please keep the yum package requirements for
+# RHEL/CentOS 7 in sync. These were derived from the Ubuntu requirements
+# and are maintained in yum-requirements.txt.
+#
+# Keep it sorted.
+autoconf
+bison
+brotli
+bsdextrautils
+build-essential
+clang
+clang-format
+cmake
+curl
+dfu-util
+doxygen
+file
+flex
+g++
+git
+golang
+lcov
+libelf1
+libelf-dev
+libftdi1-2
+libftdi1-dev
+# A requirement of the prebuilt clang toolchain.
+libncursesw5
+libpcsclite-dev
+libssl-dev
+libtool
+libudev-dev
+libusb-1.0-0
+lld
+llvm
+lrzsz
+lsb-release
+make
+ninja-build
+openssl
+perl
+pkgconf
+python3
+python3-pip
+python3-setuptools
+python3-urllib3
+python3-wheel
+rsync
+srecord
+texlive-latex-base
+texlive-latex-extra
+tree
+xmlstarlet
+xsltproc
+xxd
+xz-utils
+zip
+zlib1g-dev
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/python-requirements.txt ---
+# Copyright lowRISC contributors (OpenTitan project).
+# Licensed under the Apache License, Version 2.0, see LICENSE for details.
+# SPDX-License-Identifier: Apache-2.0
+#
+# THIS FILE HAS BEEN GENERATED, DO NOT EDIT MANUALLY. COMMAND:
+# ./util/sh/scripts/gen-python-requirements.sh
+
+absl-py==2.0.0 \
+    --hash=sha256:9a28abb62774ae4e8edbe2dd4c49ffcd45a6a848952a5eccc6a49f3f0fc1e2f3 \
+    --hash=sha256:d9690211c5fcfefcdd1a45470ac2b5c5acd45241c3af71eed96bc5441746c0d5
+anytree==2.8.0 \
+    --hash=sha256:14c55ac77492b11532395049a03b773d14c7e30b22aa012e337b1e983de31521 \
+    --hash=sha256:3f0f93f355a91bc3e6245319bf4c1d50e3416cc7a35cc1133c1ff38306bbccab
+argcomplete==3.6.2 \
+    --hash=sha256:65b3133a29ad53fb42c48cf5114752c7ab66c1c38544fdf6460f450c09b42591 \
+    --hash=sha256:d0519b1bc867f5f4f4713c41ad0aba73a4a5f007449716b16f385f2166dc6adf
+attrs==25.3.0 \
+    --hash=sha256:427318ce031701fea540783410126f03899a97ffc6f61596ad581ac2e40e3bc3 \
+    --hash=sha256:75d7cefc7fb576747b2c81b4442d4d4a1ce0900973527c011d1030fd3bf4af1b
+beautifulsoup4==4.12.2 \
+    --hash=sha256:492bbc69dca35d12daac71c4db1bfff0c876c00ef4a2ffacce226d4638eb72da \
+    --hash=sha256:bd2520ca0d9d7d12694a53d44ac482d181b4ec1888909b035a3dbf40d0f57d4a
+blessed==1.21.0 \
+    --hash=sha256:ece8bbc4758ab9176452f4e3a719d70088eb5739798cd5582c9e05f2a28337ec \
+    --hash=sha256:f831e847396f5a2eac6c106f4dfadedf46c4f804733574b15fe86d2ed45a9588
+cachetools==5.5.2 \
+    --hash=sha256:1a661caa9175d26759571b2e19580f9d6393969e5dfca11fdb1f947a23e640d4 \
+    --hash=sha256:d26a22bcc62eb95c3beabd9f1ee5e820d3d2704fe2967cbe350e20c8ffcd3f0a
+certifi==2025.4.26 \
+    --hash=sha256:0a816057ea3cdefcef70270d2c515e4506bbc954f417fa5ade2021213bb8f0c6 \
+    --hash=sha256:30350364dfe371162649852c63336a15c70c6510c2ad5015b21c2345311805f3
+charset-normalizer==3.4.1 \
+    --hash=sha256:0167ddc8ab6508fe81860a57dd472b2ef4060e8d378f0cc555707126830f2537 \
+    --hash=sha256:01732659ba9b5b873fc117534143e4feefecf3b2078b0a6a2e925271bb6f4cfa \
+    --hash=sha256:01ad647cdd609225c5350561d084b42ddf732f4eeefe6e678765636791e78b9a \
+    --hash=sha256:04432ad9479fa40ec0f387795ddad4437a2b50417c69fa275e212933519ff294 \
+    --hash=sha256:0907f11d019260cdc3f94fbdb23ff9125f6b5d1039b76003b5b0ac9d6a6c9d5b \
+    --hash=sha256:0924e81d3d5e70f8126529951dac65c1010cdf117bb75eb02dd12339b57749dd \
+    --hash=sha256:09b26ae6b1abf0d27570633b2b078a2a20419c99d66fb2823173d73f188ce601 \
+    --hash=sha256:09b5e6733cbd160dcc09589227187e242a30a49ca5cefa5a7edd3f9d19ed53fd \
+    --hash=sha256:0af291f4fe114be0280cdd29d533696a77b5b49cfde5467176ecab32353395c4 \
+    --hash=sha256:0f55e69f030f7163dffe9fd0752b32f070566451afe180f99dbeeb81f511ad8d \
+    --hash=sha256:1a2bc9f351a75ef49d664206d51f8e5ede9da246602dc2d2726837620ea034b2 \
+    --hash=sha256:22e14b5d70560b8dd51ec22863f370d1e595ac3d024cb8ad7d308b4cd95f8313 \
+    --hash=sha256:234ac59ea147c59ee4da87a0c0f098e9c8d169f4dc2a159ef720f1a61bbe27cd \
+    --hash=sha256:2369eea1ee4a7610a860d88f268eb39b95cb588acd7235e02fd5a5601773d4fa \
+    --hash=sha256:237bdbe6159cff53b4f24f397d43c6336c6b0b42affbe857970cefbb620911c8 \
+    --hash=sha256:28bf57629c75e810b6ae989f03c0828d64d6b26a5e205535585f96093e405ed1 \
+    --hash=sha256:2967f74ad52c3b98de4c3b32e1a44e32975e008a9cd2a8cc8966d6a5218c5cb2 \
+    --hash=sha256:2a75d49014d118e4198bcee5ee0a6f25856b29b12dbf7cd012791f8a6cc5c496 \
+    --hash=sha256:2bdfe3ac2e1bbe5b59a1a63721eb3b95fc9b6817ae4a46debbb4e11f6232428d \
+    --hash=sha256:2d074908e1aecee37a7635990b2c6d504cd4766c7bc9fc86d63f9c09af3fa11b \
+    --hash=sha256:2fb9bd477fdea8684f78791a6de97a953c51831ee2981f8e4f583ff3b9d9687e \
+    --hash=sha256:311f30128d7d333eebd7896965bfcfbd0065f1716ec92bd5638d7748eb6f936a \
+    --hash=sha256:329ce159e82018d646c7ac45b01a430369d526569ec08516081727a20e9e4af4 \
+    --hash=sha256:345b0426edd4e18138d6528aed636de7a9ed169b4aaf9d61a8c19e39d26838ca \
+    --hash=sha256:363e2f92b0f0174b2f8238240a1a30142e3db7b957a5dd5689b0e75fb717cc78 \
+    --hash=sha256:3a3bd0dcd373514dcec91c411ddb9632c0d7d92aed7093b8c3bbb6d69ca74408 \
+    --hash=sha256:3bed14e9c89dcb10e8f3a29f9ccac4955aebe93c71ae803af79265c9ca5644c5 \
+    --hash=sha256:44251f18cd68a75b56585dd00dae26183e102cd5e0f9f1466e6df5da2ed64ea3 \
+    --hash=sha256:44ecbf16649486d4aebafeaa7ec4c9fed8b88101f4dd612dcaf65d5e815f837f \
+    --hash=sha256:4532bff1b8421fd0a320463030c7520f56a79c9024a4e88f01c537316019005a \
+    --hash=sha256:49402233c892a461407c512a19435d1ce275543138294f7ef013f0b63d5d3765 \
+    --hash=sha256:4c0907b1928a36d5a998d72d64d8eaa7244989f7aaaf947500d3a800c83a3fd6 \
+    --hash=sha256:4d86f7aff21ee58f26dcf5ae81a9addbd914115cdebcbb2217e4f0ed8982e146 \
+    --hash=sha256:5777ee0881f9499ed0f71cc82cf873d9a0ca8af166dfa0af8ec4e675b7df48e6 \
+    --hash=sha256:5df196eb874dae23dcfb968c83d4f8fdccb333330fe1fc278ac5ceeb101003a9 \
+    --hash=sha256:619a609aa74ae43d90ed2e89bdd784765de0a25ca761b93e196d938b8fd1dbbd \
+    --hash=sha256:6e27f48bcd0957c6d4cb9d6fa6b61d192d0b13d5ef563e5f2ae35feafc0d179c \
+    --hash=sha256:6ff8a4a60c227ad87030d76e99cd1698345d4491638dfa6673027c48b3cd395f \
+    --hash=sha256:73d94b58ec7fecbc7366247d3b0b10a21681004153238750bb67bd9012414545 \
+    --hash=sha256:7461baadb4dc00fd9e0acbe254e3d7d2112e7f92ced2adc96e54ef6501c5f176 \
+    --hash=sha256:75832c08354f595c760a804588b9357d34ec00ba1c940c15e31e96d902093770 \
+    --hash=sha256:7709f51f5f7c853f0fb938bcd3bc59cdfdc5203635ffd18bf354f6967ea0f824 \
+    --hash=sha256:78baa6d91634dfb69ec52a463534bc0df05dbd546209b79a3880a34487f4b84f \
+    --hash=sha256:7974a0b5ecd505609e3b19742b60cee7aa2aa2fb3151bc917e6e2646d7667dcf \
+    --hash=sha256:7a4f97a081603d2050bfaffdefa5b02a9ec823f8348a572e39032caa8404a487 \
+    --hash=sha256:7b1bef6280950ee6c177b326508f86cad7ad4dff12454483b51d8b7d673a2c5d \
+    --hash=sha256:7d053096f67cd1241601111b698f5cad775f97ab25d81567d3f59219b5f1adbd \
+    --hash=sha256:804a4d582ba6e5b747c625bf1255e6b1507465494a40a2130978bda7b932c90b \
+    --hash=sha256:807f52c1f798eef6cf26beb819eeb8819b1622ddfeef9d0977a8502d4db6d534 \
+    --hash=sha256:80ed5e856eb7f30115aaf94e4a08114ccc8813e6ed1b5efa74f9f82e8509858f \
+    --hash=sha256:8417cb1f36cc0bc7eaba8ccb0e04d55f0ee52df06df3ad55259b9a323555fc8b \
+    --hash=sha256:8436c508b408b82d87dc5f62496973a1805cd46727c34440b0d29d8a2f50a6c9 \
+    --hash=sha256:89149166622f4db9b4b6a449256291dc87a99ee53151c74cbd82a53c8c2f6ccd \
+    --hash=sha256:8bfa33f4f2672964266e940dd22a195989ba31669bd84629f05fab3ef4e2d125 \
+    --hash=sha256:8c60ca7339acd497a55b0ea5d506b2a2612afb2826560416f6894e8b5770d4a9 \
+    --hash=sha256:91b36a978b5ae0ee86c394f5a54d6ef44db1de0815eb43de826d41d21e4af3de \
+    --hash=sha256:955f8851919303c92343d2f66165294848d57e9bba6cf6e3625485a70a038d11 \
+    --hash=sha256:97f68b8d6831127e4787ad15e6757232e14e12060bec17091b85eb1486b91d8d \
+    --hash=sha256:9b23ca7ef998bc739bf6ffc077c2116917eabcc901f88da1b9856b210ef63f35 \
+    --hash=sha256:9f0b8b1c6d84c8034a44893aba5e767bf9c7a211e313a9605d9c617d7083829f \
+    --hash=sha256:aabfa34badd18f1da5ec1bc2715cadc8dca465868a4e73a0173466b688f29dda \
+    --hash=sha256:ab36c8eb7e454e34e60eb55ca5d241a5d18b2c6244f6827a30e451c42410b5f7 \
+    --hash=sha256:b010a7a4fd316c3c484d482922d13044979e78d1861f0e0650423144c616a46a \
+    --hash=sha256:b1ac5992a838106edb89654e0aebfc24f5848ae2547d22c2c3f66454daa11971 \
+    --hash=sha256:b7b2d86dd06bfc2ade3312a83a5c364c7ec2e3498f8734282c6c3d4b07b346b8 \
+    --hash=sha256:b97e690a2118911e39b4042088092771b4ae3fc3aa86518f84b8cf6888dbdb41 \
+    --hash=sha256:bc2722592d8998c870fa4e290c2eec2c1569b87fe58618e67d38b4665dfa680d \
+    --hash=sha256:c0429126cf75e16c4f0ad00ee0eae4242dc652290f940152ca8c75c3a4b6ee8f \
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/.bazelversion ---
+8.7.0
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/.bazelrc ---
+# Copyright lowRISC contributors (OpenTitan project).
+# Licensed under the Apache License, Version 2.0, see LICENSE for details.
+# SPDX-License-Identifier: Apache-2.0
+
+# Enable bzlmod with `MODULE.bazel` and disable the `WORKSPACE` system.
+common --enable_bzlmod
+common --enable_workspace=no
+
+# https://docs.opentitan.org/doc/rm/c_cpp_coding_style/#cxx-version specifies
+build --action_env=BAZEL_CXXOPTS="-std=gnu++17"
+build --cxxopt='-std=gnu++17'
+build --conlyopt='-std=gnu11'
+
+# Never strip debugging information so that we can produce annotated
+# disassemblies when compilation mode is fastbuild.
+build --strip='never'
+
+# Use --config=disable_hardening to disable hardening to measure the
+# impact of the hardened sequences on code size.
+build:disable_hardening --features=-guards --copt=-DOT_DISABLE_HARDENING=1
+
+# Use --config=disable_hardening to disable hardening to measure the
+# impact of the hardened sequences on code size.
+build:disable_hardening --features=-guards --copt=-DOT_DISABLE_HARDENING=1
+
+# Enable toolchain resolution with cc
+build --incompatible_enable_cc_toolchain_resolution
+
+# This lets us generate key/value pairs for the workspace which can be
+# accessed like we do in util/BUILD
+build --workspace_status_command=util/get_workspace_status.sh
+
+# This enables convenient building for opentitan targets with the argument
+# --config=riscv32
+build:riscv32 --platforms=@//toolchain:opentitan_platform
+
+# These options are required to build `cc_fuzz_test` targets. Enable with
+# --config=asan-libfuzzer
+build:asan-libfuzzer --action_env=CC=clang
+build:asan-libfuzzer --action_env=CXX=clang++
+build:asan-libfuzzer --@rules_fuzzing//fuzzing:cc_engine=@rules_fuzzing//fuzzing/engines:libfuzzer
+build:asan-libfuzzer --@rules_fuzzing//fuzzing:cc_engine_instrumentation=libfuzzer
+build:asan-libfuzzer --@rules_fuzzing//fuzzing:cc_engine_sanitizer=asan
+
+# Configuration for clang's source-based coverage instrumentation.
+build:ot_coverage --collect_code_coverage
+build:ot_coverage --java_runtime_version='remotejdk_11'
+build:ot_coverage --instrumentation_filter="^//sw/device,^//third_party/embedpqc"
+build:ot_coverage --repo_env='BAZEL_USE_LLVM_NATIVE_COVERAGE=1'
+build:ot_coverage --experimental_use_llvm_covmap
+build:ot_coverage --experimental_generate_llvm_lcov
+build:ot_coverage --combined_report=lcov
+
+# Aspect to collect all source files into the coverage_sources output group.
+build:ot_coverage --aspects=rules/coverage/info.bzl%coverage_sources_aspect
+
+# Set coverage mode indicators
+build:ot_coverage --define='ot_coverage_enabled=true'
+build:ot_coverage --@rules_rust//:extra_rustc_flag='--cfg=feature="ot_coverage_enabled"'
+build:ot_coverage --@rules_rust//:extra_exec_rustc_flag='--cfg=feature="ot_coverage_enabled"'
+build:ot_coverage --//rules/coverage:enabled_flag
+build:ot_coverage --copt='-DOT_COVERAGE_ENABLED=1'
+
+# Host-side toolchain flags for unit tests
+# https://github.com/bazelbuild/bazel/blob/release-8.0.1/src/test/shell/bazel/bazel_coverage_cc_test_llvm.sh#L59-L64
+build:ot_coverage --repo_env='BAZEL_LLVM_COV=llvm-cov'
+build:ot_coverage --repo_env='BAZEL_LLVM_PROFDATA=llvm-profdata'
+build:ot_coverage --repo_env='CC=clang'
+build:ot_coverage --repo_env='GCOV=llvm-profdata'
+
+# Disable ccache if it happens to be installed
+build --define=CCACHE_DISABLE=true
+
+# Configuration to override resource constrained test
+# scheduling. Enable with `--config=local_test_jobs_per_cpus`
+test:local_test_jobs_per_cpus --local_test_jobs=HOST_CPUS*0.22
+# Verilator is built for 4 cores, but requires a harness and additional overhead.
+# Empirically 72 cores can support 16 simultaneous tests, but not 17. Setting
+# this will ignore tags like "cpu:5"
+
+# We have verilator tests that take more than an hour to complete
+test --test_timeout=60,300,1500,7200
+
+# Configuration to run clang-tidy alongside build actions. This is a strict
+# analysis, which will fail the build when any of its checks fail. Enable with
+# `--config=clang_tidy_check`.
+build:clang_tidy_check --aspects rules/quality.bzl%clang_tidy_check_aspect
+build:clang_tidy_check --output_groups=clang_tidy
+
+# Configuration to run clang-tidy alongside build actions. In this mode, fixes
+# will be applied automatically when possible. This is not a strict analysis;
+# clang-tidy errors will not fail the build. Enable with
+# `--config=clang_tidy_check`.
+build:clang_tidy_fix --aspects rules/quality.bzl%clang_tidy_fix_aspect
+build:clang_tidy_fix --output_groups=clang_tidy
+build:clang_tidy_fix --spawn_strategy=local
+
+# The configuration of the crypto library.
+# The development is the default version which allows for static libraries.
+# The fips version is one which is a binary blob, calculating a hash across its boundary.
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/bazelisk.sh ---
+#!/usr/bin/env bash
+# Copyright lowRISC contributors (OpenTitan project).
+# Licensed under the Apache License, Version 2.0, see LICENSE for details.
+# SPDX-License-Identifier: Apache-2.0
+
+# This is a wrapper script for `bazelisk` that downloads and executes bazelisk.
+# Bazelisk is a wrapper for `bazel` that can download and execute the project's
+# required bazel version.
+
+set -eo pipefail
+
+# Change to this script's directory, as it is the location of the bazel workspace.
+cd "$(dirname "$0")"
+
+: "${CURL_FLAGS:=--silent}"
+: "${REPO_TOP:=$(git rev-parse --show-toplevel)}"
+: "${BINDIR:=.bin}"
+: "${BAZEL_BIN:=$(which bazel 2>/dev/null)}"
+
+# Bazelisk (not Bazel) release. Keep this in sync with `util/container/Dockerfile`.
+readonly release="v1.24.1"
+declare -A hashes=(
+    # sha256sums for v1.24.1.  Update this if you update the release.
+    [linux-amd64]="0aee09c71828b0012750cb9b689ce3575da8e230f265bf8d6dcd454eee6ea842"
+)
+
+declare -A architectures=(
+    # Map `uname -m -o` to bazelisk's precompiled binary target names.
+    [x86_64 GNU/Linux]="linux-amd64"
+)
+
+function os_arch() {
+    local arch
+    arch="$(uname -m -o)"
+    echo "${architectures[$arch]:-${arch}}"
+}
+
+function check_hash() {
+    local file target
+    file="$1"
+    target="$(os_arch)"
+    echo "${hashes[$target]}  $file" | sha256sum --check --quiet
+}
+
+function prepare() {
+    local target
+    target="$(os_arch)"
+    local bindir="${REPO_TOP}/${BINDIR}"
+    local file="${bindir}/bazelisk"
+    local url="https://github.com/bazelbuild/bazelisk/releases/download/${release}/bazelisk-${target}"
+
+    mkdir -p "$bindir"
+    echo "Downloading bazelisk ${release} (${url})." >> $bindir/bazelisk.log
+    curl ${CURL_FLAGS} --location "$url" --output "$file"
+    chmod +x "$file"
+}
+
+function up_to_date() {
+    local file="$1"
+    # We need an update if the file doesn't exist or it has the wrong hash
+    test -f "$file" || return 1
+    check_hash "$file" || return 1
+    return 0
+}
+
+function outquery_starlark_expr() {
+    local query="$1"
+    shift
+    if [[ ${query} == "outquery" ]]; then
+        q="-one"
+    else
+        q=${query#outquery}
+    fi
+
+    case "$q" in
+        -one)
+            echo "target.files.to_list()[0].path"
+            ;;
+        -all)
+            echo "\"\\n\".join([f.path for f in depset(transitive=[target.files, target.default_runfiles.files]).to_list()])"
+            ;;
+        -providers)
+            echo "providers(target)"
+            ;;
+        -*)
+            echo "\"\\n\".join([f.path for f in depset(transitive=[target.files, target.default_runfiles.files]).to_list() if \"$q\"[1:] in f.path])"
+            ;;
+        .*)
+            echo "\"\\n\".join([f.path for f in depset(transitive=[target.files, target.default_runfiles.files]).to_list() if f.path.endswith(\"$q\")])"
+            ;;
+    esac
+}
+
+# Arguments:
+# $qexpr: starlark expression - see `outquery_starlark_expr`
+# $name: name of an array containing Bazel arguments that should come _before_
+#        the subcommand (e.g. `--bazelrc=...`).
+function do_outquery() {
+    local qexpr="$1"
+    shift
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/util/dvsim/README.md ---
+## DVSim
+
+DVSim is a build and run system written in Python that runs a variety of EDA tool flows.
+There are multiple steps involved in running EDA tool flows.
+DVSim encapsulates them all to provide a single, standardized command-line interface to launch them.
+While DVSim was written to support OpenTitan, it can be used for any ASIC project.
+
+All EDA tool flows on OpenTitan are launched using the DVSim tool.
+The following flows are currently supported:
+
+* Simulations
+* Coverage Unreachability Analysis (UNR)
+* Formal (formal property verification (FPV), and connectivity)
+* Lint (semantic and stylistic)
+* Synthesis
+* CDC
+* RDC
+
+# Installation
+
+Clone the OpenTitan repository by following the [Getting Started](../../doc/getting_started/README.md) steps.
+The rest of the documentation will assume `$REPO_TOP` as the root of the local OpenTitan repository.
+DVSim is located at `$REPO_TOP/util/dvsim/dvsim.py`.
+
+DVSim relies on the following third-party Python libraries:
+* **[Hjson](https://hjson.github.io/)**: to parse the Hjson DUT configuration data.
+* **[Enlighten](https://python-enlighten.readthedocs.io/en/stable/)**: to track the progress of the EDA tool flows on the console in a readable way.
+* **[Mistletoe](https://pypi.org/project/mistletoe)**: to convert Markdown format to HTML, used for testplan descriptions and EDA tool flow reports.
+* **[Premailer](https://pypi.org/project/premailer/)**: to inline a block of CSS into the generated HTML report.
+* **[Tabulate](https://pypi.org/project/tabulate/)**: to pretty-print tabular data when displaying the report on the console.
+
+These dependencies are already listed in `$REPO_TOP/python_requirements.txt`, which can be installed by running:
+
+```console
+python3 -m pip install --user -r $REPO_TOP/python-requirements.txt
+```
+
+Note that you may have already done this if you followed the getting started steps.
+
+# Other related documents
+
+* [Testplanner tool](./doc/testplanner.md)
+* [Design document](./doc/design_doc.md)
+* [Glossary](./doc/glossary.md)
+
+# Bugs
+
+Please see [link](https://github.com/lowRISC/opentitan/issues?q=is%3Aopen+is%3Aissue+label%3ATool%3Advsim) for a list of open bugs and feature requests.
+--- /home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/top_earlgrey/dv/chip_sim_cfg.hjson ---
+// Copyright lowRISC contributors (OpenTitan project).
+// Licensed under the Apache License, Version 2.0, see LICENSE for details.
+// SPDX-License-Identifier: Apache-2.0
+{
+  // Name of the sim cfg - typically same as the name of the DUT.
+  name: chip
+
+  // Top level dut name (sv module).
+  dut: chip_earlgrey_asic
+
+  // Top level testbench name (sv module).
+  tb: tb
+
+  // Default simulator used to sign off.
+  tool: vcs
+
+  // Fusesoc core file used for building the file list.
+  fusesoc_core: lowrisc:dv:chip_sim:0.1
+
+  // Testplan hjson file, excluding the connectivity tests.
+  testplan: "{proj_root}/hw/top_earlgrey/data/chip_testplan.hjson:-conn:-no_dv"
+
+  // RAL spec - used to generate the RAL model.
+  ral_spec: "{proj_root}/hw/top_earlgrey/data/top_earlgrey.hjson"
+
+  // Add additional tops for simulation.
+  sim_tops: ["clkmgr_bind",
+             "pwrmgr_bind",
+             "rstmgr_bind",
+             "sec_cm_prim_onehot_check_bind",
+             "sec_cm_prim_sparse_fsm_flop_bind",
+             "spi_host_bind",
+             "top_earlgrey_error_injection_ifs_bind",
+             "top_earlgrey_bind",
+             "xbar_main_bind",
+             "xbar_peri_bind"]
+
+  top_dv_path: "{proj_root}/hw/top_earlgrey/dv"
+  top_autogen_path: "{proj_root}/hw/top_earlgrey/ip_autogen"
+
+  // Import additional common sim cfg files.
+  import_cfgs: [// Project wide common sim cfg file
+                "{proj_root}/hw/dv/tools/dvsim/common_sim_cfg.hjson",
+                // Common CIP test lists
+                // Enable C compilation of AES model for DPI-C
+                "{proj_root}/hw/ip/aes/model/aes_model_sim_opts.hjson",
+
+                "{proj_root}/hw/dv/tools/dvsim/tests/csr_tests.hjson",
+                // TODO #5484, comment these 2 lines out because spi host memory is dummy
+                // "{proj_root}/hw/dv/tools/dvsim/tests/mem_tests.hjson",
+                // xbar tests
+                "{proj_root}/hw/ip/tlul/generic_dv/xbar_tests.hjson",
+                // Config files to get the correct flags for otbn_memutil and otbn_tracer
+                "{proj_root}/hw/dv/verilator/memutil_dpi_scrambled_opts.hjson",
+                "{proj_root}/hw/ip/otbn/dv/memutil/otbn_memutil_sim_opts.hjson",
+                "{proj_root}/hw/ip/otbn/dv/tracer/otbn_tracer_sim_opts.hjson",
+                "{top_dv_path}/chip_smoketests.hjson",
+                "{top_dv_path}/chip_manuf_ate_tests.hjson",
+                "{top_dv_path}/chip_rom_tests.hjson",
+                // Enable C compilation of chip level dpi
+                "{proj_root}/hw/dv/dpi/dpi_sim_cfg.hjson",
+                ]
+
+  // Override existing project defaults to supply chip-specific values.
+  overrides: [
+    // Chip level design is markedly different from our Comportable IPs (and so
+    // is our coverage goals). The coverage goals also differ between 'default'
+    // and the 'cover_reg_top' (used by common tests) builds. We override the
+    // variables below to swap the coverage cfg files used for the Comportable
+    // IPs with chip-specific ones. See `doc/ug/dv_methodology.md` for more
+    // details.
+
+    // Used by all chip level functional test. Collects coverage on the IO
+    // boundary of all pre-verified IPs and full coverage on non-pre-verified
+    // IPs. See `hw/dv/tools/dvsim/common_sim_cfg.hjson` for the default value.
+    {
+      name: default_vcs_cov_cfg_file
+      value: "-cm_hier {top_dv_path}/cov/chip_cover.cfg+{top_dv_path}/autogen/xbar_tgl_excl.cfg+{top_autogen_path}/rstmgr/dv/cov/rstmgr_tgl_excl.cfg+{top_autogen_path}/clkmgr/dv/cov/clkmgr_tgl_excl.cfg+{top_autogen_path}/pwrmgr/dv/cov/pwrmgr_tgl_excl.cfg -cm_fsmcfg {top_dv_path}/cov/chip_fsm.cfg"
+    }
+    // Used by 'cover_reg_top' only builds - we only cover the *_reg_top of
+    // the non-pre-verified modules at the chip level. See
+    // `hw/dv/tools/dvsim/common_sim_cfg.hjson` for the default value.
+    {
+      name: cover_reg_top_vcs_cov_cfg_file
+      value: "-cm_hier {top_dv_path}/cov/chip_cover_reg_top.cfg+{top_dv_path}/autogen/xbar_tgl_excl.cfg"
+    }
+    {
+      name: xbar_build_mode_vcs_cov_cfg_file
+      value: "-cm_hier {top_dv_path}/cov/chip_cover_reg_top.cfg+{top_dv_path}/autogen/xbar_tgl_excl.cfg"
+    }
+    // Used by the UNR flow.
+    {
+      name: vcs_unr_cfg_file
+      value: "{top_dv_path}/cov/unr.cfg"
+    }
+
+    // Used for xprop config.
+    {
+      name: vcs_xprop_cfg_file
+      value: "{top_dv_path}/vcs_xprop.cfg"
+
+Simulation and toolchain files:
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/ci/scripts/build-chip-verilator.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/ci/scripts/run-english-breakfast-verilator-tests.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/ci/scripts/run-verilator-tests.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/doc/getting_started/setup_verilator.md
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/dv/tools/dvsim/verilator.hjson
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/dv/verilator/cpp/verilator_memutil.cc
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/dv/verilator/cpp/verilator_memutil.h
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/dv/verilator/memutil_verilator.core
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/dv/verilator/simutil_verilator/simutil_verilator.core
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/lint/tools/dvsim/verilator.hjson
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/top_earlgrey/chip_earlgrey_verilator.core
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/top_earlgrey/dv/verilator/verilator_sim_cfg.hjson
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/top_earlgrey/rtl/chip_earlgrey_verilator.sv
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/top_englishbreakfast/chip_englishbreakfast_verilator.cc
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/top_englishbreakfast/chip_englishbreakfast_verilator.core
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/top_englishbreakfast/rtl/chip_englishbreakfast_verilator.sv
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/vendor/lowrisc_ibex/lint/verilator_waiver.vlt
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/vendor/pulp_riscv_dbg/ci/install-verilator.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/vendor/pulp_riscv_dbg/tb/tb_top_verilator.cpp
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/hw/vendor/pulp_riscv_dbg/tb/tb_top_verilator.sv
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/rules/opentitan/sim_verilator.bzl
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/arch/device_sim_verilator.c
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/vendor/patches/riscv_compliance/0005-verilator-Rename-top_-chip_.patch
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/util/dvsim/verilator-report-parser.py
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/util/openocd/board/lowrisc-earlgrey-verilator.cfg
+
+Relevant Earlgrey build/test references:
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:41:    # Makes the standalone dvsim available, however this branch still contains
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:44:    dvsim.url = "github:lowRISC/dvsim/v1.52.0";
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:60:    dvsim,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:84:      dvsimBin = pkgs.runCommand "dvsim-bin" {} ''
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:86:        ln -s ${dvsim.packages.${system}.default}/bin/dvsim $out/bin/dvsim
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:89:      # Bazel is not provided: ./bazelisk.sh fetches the .bazelversion release.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:94:        extraDeps = [pythonEnv dvsimBin];
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/flake.nix:96:          lowrisc-nix.packages.${system}.verilator_ot # 4.210
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/.gitignore:12:# fusesoc result
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/.gitignore:57:# verilator/gtkwave waveforms and wave lists
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/BUILD.bazel:9:    "python-requirements.txt",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/python-requirements.txt:6:# ./util/sh/scripts/gen-python-requirements.sh
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/python-requirements.txt:217:fusesoc @ https://github.com/lowRISC/fusesoc/archive/refs/tags/ot-0.5.dev0.zip \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/arch/BUILD:97:    name = "sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/arch/BUILD:98:    srcs = ["device_sim_verilator.c"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/arch/device_sim_verilator.c:22:// `hw/top_earlgrey/rtl/chip_earlgrey_verilator.sv` and
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/arch/device_sim_verilator.c:23:// `test/systemtest/earlgrey/test_sim_verilator.py`.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/arch/device_sim_verilator.c:31:                "The verilator to_cpu_cycles function needs refactoring.");
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_framework/README.md:8:On the _host_ side, two main tools are used to initiate tests on the device. For the DV simulation target, the [dvsim.py](https://github.com/lowRISC/opentitan/blob/master/util/dvsim/dvsim.py) tool is used, while for Verilator and FPGA targets, Bazel (and `opentitantool`) is used.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_framework/BUILD:14:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_framework/BUILD:370:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_framework/chip_level_test_infra.svg:63:          <tspan font-family="Helvetica Neue" font-size="16" fill="black" x="47.438" y="15">dvsim.py</tspan>
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:37:        "//hw/top_earlgrey:sim_verilator_base",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:47:    # Generate targets with `sim_dv` and `sim_verilator` suffixes as expected
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:48:    # by dvsim.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:55:        "sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:78:        "sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:219:        "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:247:        "sim_verilator_elf",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:248:        "sim_verilator_rom",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/test_rom/BUILD:249:        "sim_verilator_mapfile",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/alert_handler_testutils.h:101: * time durations to avoid incomplete ISRs for fpga or verilator.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/testing/json/provisioning_data.h:20: * bazel test --test_output=streamed \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/base/memory_perftest.c:128://   $ ./bazelisk.sh test --copt -O2 --test_output=all \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/base/BUILD:13:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/base/BUILD:75:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/base/BUILD:248:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:26:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:78:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:116:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:156:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:200:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:269:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:314:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:360:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/drivers/BUILD:398:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/lib/crypto/impl/BUILD:17:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/examples/hello_usbdev/BUILD:23:        "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/examples/sram_program/BUILD:31:        "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/examples/hello_world/BUILD:22:        "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_owner/tock/kernel/src/io.rs:57:    #[cfg(feature = "sim_verilator")]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_owner/tock/kernel/src/io.rs:68:    #[cfg(not(feature = "sim_verilator"))]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_owner/tock/kernel/src/io.rs:86:    #[cfg(feature = "sim_verilator")]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_owner/tock/kernel/src/io.rs:88:    #[cfg(not(feature = "sim_verilator"))]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/manuf/extensions/README.md:35:bazelisk test ${BAZEL_OVERRIDE_ARGS} --test_output=streamed //sw/host/provisioning/orchestrator/tests/...
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/manuf/keys/README.md:29:bazel test --test_output=streamed \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:16:      tags: ["rom", "verilator", "dv", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:57:      tags: ["rom", "verilator", "dv", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:137:      tags: ["rom", "verilator", "dv", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:647:      tags: ["rom", "verilator", "dv", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:736:      tags: ["rom", "verilator", "dv", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:896:      tags: ["rom", "dv", "verilator", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:937:      tags: ["rom", "verilator", "dv", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:1091:      tags: ["rom", "verilator", "dv", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:1229:      tags: ["rom", "dv", "verilator", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_e2e_testplan.hjson:1249:      tags: ["rom", "dv", "verilator", "fpga", "silicon"]
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/data/rom_manual_testplan.hjson:120:            `bazel test //sw/device/silicon_creator/rom/e2e:rom_e2e_self_hash_test_fpga_cw310_rom_with_real_keys --test_output=streamed`
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/keymgr/BUILD:23:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/keymgr/BUILD:80:            "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/keymgr/BUILD:90:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/BUILD:10:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/BUILD:21:        "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/BUILD:44:        #"//hw/top_earlgrey:sim_verilator": ":straps_unsigned",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/BUILD:54:        "//hw/top_earlgrey:sim_verilator_rom_with_fake_keys": "empty.vmem",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/BUILD:57:        "verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/BUILD:65:        "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/BUILD:74:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:8:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:46:def strap_combination_test(name, env, value, evaluator = None, tags = [], extra_verilator_args = "", binaries = None):
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:57:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:60:            test_cmd = extra_verilator_args + """
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:93:                extra_verilator_args = "--verilator-args=--term-after-cycles=200000"
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:94:                evaluator = "transport verilator-watch --timeout=300s \"Illegal instruction\""
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:96:                extra_verilator_args = ""
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/weak_straps/gpio.bzl:105:                extra_verilator_args = extra_verilator_args,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/sigverify_spx/BUILD:102:        "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:33:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:94:            "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:108:# The following filegroup is required to allow dvsim to build the
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:132:            "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:156:            "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:174:# The following filegroup is required to allow dvsim to build the
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:206:# Note: the naming of the files is important for dvsim. The code expects fiel to be named:
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:294:        "//hw/top_earlgrey:sim_verilator_rom_with_fake_keys": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:303:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:327:        "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:330:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:349:        "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/BUILD:353:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/epmp_init/BUILD:11:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/epmp_init/BUILD:33:            "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/epmp_init/BUILD:47:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/watchdog/BUILD:12:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/watchdog/BUILD:89:            "//hw/top_earlgrey:sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/watchdog/BUILD:124:            "@//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/watchdog/BUILD:136:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/e2e/watchdog/BUILD:146:            # Test cases that enable the watchdog time out in verilator, cause
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:201:    # Generate targets with `sim_dv` and `sim_verilator` suffixes as expected
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:202:    # by dvsim.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:209:        "sim_verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:220:        "//hw/top_earlgrey:sim_verilator_base",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:297:    # This test doesn't use the OTTF and can only run in verilator right now.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:305:        "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:481:        "sim_verilator_elf",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:482:        "sim_verilator_rom",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:483:        "sim_verilator_mapfile",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:514:        "sim_verilator_binary",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/BUILD:526:        "sim_verilator_disassembly",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/binaries/earlgrey_a2/README.md:28:./bazelisk.sh clean --async
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/binaries/earlgrey_a2/README.md:29:./bazelisk.sh build --stamp //sw/device/silicon_creator/rom:mask_rom
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/binaries/earlgrey_a2/README.md:42:./bazelisk.sh clean --async
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/binaries/earlgrey_a2/README.md:43:./bazelisk.sh build --stamp //sw/device/silicon_creator/rom:mask_rom
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/binaries/earlgrey_a2/BUILD:16:        "//hw/top_earlgrey:sim_verilator_base": "verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/binaries/earlgrey_a2/BUILD:24:        "files/mask_rom_sim_verilator.39.scr.vmem": "verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/binaries/earlgrey_a2/BUILD:33:        "files/mask_rom_sim_verilator.39.scr.vmem": "verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/doc/e2e_tests.md:48:Once the hardware setup is done and the FPGA is connected to the USB, the full suite of ROM E2E tests can be executed with the command `bazel test` with the wildcard `sw/device/silicon_creator/rom/e2e`.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/doc/e2e_tests.md:51:bazel test --define DISABLE_VERILATOR_BUILD=true --define bitstream=gcp_splice --test_tag_filters=-verilator,-dv,-broken --build_tests_only //sw/device/silicon_creator/rom/e2e/...
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom/doc/bootstrap.md:165:The bootstrap module will also have functional tests which use verilator to simulate the bootstrap flows via the SPI device interface.
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:24:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:93:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:257:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:343:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:400:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:603:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:742:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:830:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/drivers/BUILD:1014:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/BUILD:18:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/BUILD:82:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/BUILD:224:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/BUILD:527:    verilator = verilator_params(tags = ["manual"]),
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/BUILD:17:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/BUILD:108:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/BUILD:136:    verilator = verilator_params(tags = ["manual"]),
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/BUILD:197:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/BUILD:228:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/BUILD:297:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/BUILD:329:    verilator = verilator_params(tags = ["manual"]),
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:16:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:31:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:55:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:76:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:111:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:133:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:229:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:252:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:275:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:298:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:321:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:344:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:367:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:390:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:413:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/sigverify/sphincsplus/test/BUILD:436:            ["//hw/top_earlgrey:sim_verilator"],
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/cert/cert_unittest.cc:28:  // $ bazel test --test_output=streamed --cache_test_results=no \
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/cert/cwt_dice_chain_entry_input.hjson:14:            // generated by `./bazelisk.sh build //sw/device/silicon_creator/lib/cert:cwt_dice_chain_entry_payload_template`
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/cert/cwt_dice_chain_entry.hjson:14:            // generated by `./bazelisk.sh build //sw/device/silicon_creator/lib/cert:cwt_dice_chain_entry_payload_template`
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/lib/rescue/BUILD:17:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom_ext/BUILD:350:            "//hw/top_earlgrey:sim_verilator_base",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom_ext/BUILD:436:        "//hw/top_earlgrey:sim_verilator_base",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom_ext/imm_section/README.md:55:$ ./bazelisk.sh query //sw/device/silicon_creator/rom_ext/imm_section/prebuilts/2025-03-28-v0.1-d686b36b/...
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/silicon_creator/rom_ext/imm_section/defs.bzl:16:    "//hw/top_earlgrey:sim_verilator_base",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:14:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:23:# - verilator
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:27:    "//hw/top_earlgrey:sim_verilator": "verilator",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:232:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:285:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:338:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:391:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:444:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:513:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:566:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:635:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:688:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:741:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:1369:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/pentest.bzl:1428:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/lib/pentest_lib.c:1105:void pentest_verilator_signal_test_end(void) {
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/lib/pentest_lib.h:544:void pentest_verilator_signal_test_end(void);
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:17:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:261:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:284:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:307:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:330:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:353:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:376:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:399:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/BUILD:422:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:524:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:634:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:730:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:825:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:916:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1014:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1108:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1202:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1296:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1586:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1674:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1762:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1850:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:1938:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2026:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2114:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2195:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2276:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2446:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2585:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2804:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2857:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2907:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:2957:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3007:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3057:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3107:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3167:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3236:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3371:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3440:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3513:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3585:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3675:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3782:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3876:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:3945:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4105:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4205:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4400:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4485:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4570:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4631:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4695:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4766:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/penetrationtests/firmware/fi/ibex_fi.c:4875:  pentest_verilator_signal_test_end();
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/sim_dv/flash_rma_unlocked_test.c:5:// Note that since rma process takes more than 100ms in dvsim,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/BUILD.bazel:32:#   bazel test //sw/device/tests:aes_smoketest --define test_hooks=default
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/BUILD.bazel:34:#   bazel test //sw/device/tests:aes_smoketest
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/BUILD.bazel:43:#   bazel test //sw/device/tests:aes_smoketest --define test_hooks=hooks_1
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/BUILD.bazel:129:# `bazel test @manufacturer_test_hooks//:example_test`
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/BUILD.bazel:134:#     bazel test @manufacturer_test_hooks//:example_test`
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/BUILD.bazel:172:# `bazel test @manufacturer_test_hooks//:statically_hooked_opensource_test`
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/BUILD.bazel:177:#     bazel test @manufacturer_test_hooks//:statically_hooked_opensource_test`
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/closed_source/README.md:42:   `MANUFACTURER_HOOKS_DIR=</path/to/test_hooks/> bazel test
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/autogen/BUILD:18:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/autogen/BUILD:41:        verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/pwrmgr_deep_sleep_all_reset_reqs_test.c:28:// In dvsim, one run
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/BUILD:31:    "verilator_params",
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/BUILD:57:    verilator = verilator_params(
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/BUILD:137:            "//hw/top_earlgrey:sim_verilator": None,
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/sw/device/tests/BUILD:141:    verilator = verilator_params(
+
+===== 5. EXISTING PROJECT CONTAINER / TOOLCHAIN CONFIGURATION =====
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omamobile/docker/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omamobile/tests/owl/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/omamobile/tools/toolchain.lock
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/site/redirector/docs/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/site/redirector/landing/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-earlgrey/util/container/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omamobile/docker/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omamobile/tests/owl/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omamobile/tools/toolchain.lock
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/opentitan-earlgrey/site/redirector/docs/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/opentitan-earlgrey/site/redirector/landing/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/opentitan-earlgrey/util/container/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/docker/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/tests/owl/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omamobile/tools/toolchain.lock
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/opentitan-earlgrey/site/redirector/docs/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/opentitan-earlgrey/site/redirector/landing/Dockerfile
+/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/opentitan-earlgrey/util/container/Dockerfile
+
+===== 6. CONTAINER RUNTIME AVAILABILITY =====
+FOUND docker: /usr/local/bin/docker
+docker version 5.7.0
+FOUND podman: /usr/bin/podman
+podman version 5.7.0
+FOUND buildah: /usr/bin/buildah
+buildah version 1.42.1 (image-spec 1.1.1, runtime-spec 1.2.1)
+
+--- Docker daemon access (read-only info) ---
+Server=Error: template: info:1:9: executing "info" at <.ServerVersion>: can't evaluate field ServerVersion in type system.infoReport
+
+--- Podman host information ---
+Version=5.7.0 Rootless=true Runtime=crun
+
+===== 7. CURRENT LOCAL TOOL AVAILABILITY =====
+MISSING bazel
+MISSING bazelisk
+MISSING verilator
+MISSING fusesoc
+MISSING iverilog
+MISSING vvp
+MISSING yosys
+FOUND   python3      /usr/bin/python3
+FOUND   pip3         /usr/bin/pip3
+FOUND   gcc          /usr/bin/gcc
+FOUND   g++          /usr/bin/g++
+FOUND   make         /usr/bin/make
+MISSING cmake
+MISSING ninja
+FOUND   git          /usr/bin/git
+FOUND   curl         /usr/bin/curl
+FOUND   wget         /usr/bin/wget
+FOUND   dtc          /usr/bin/dtc
+
+===== 8. EXISTING OMARCHY-RELATED PROJECT NOTES =====
+/home/builder/zuma-husky-virtual-hardware-lab/docs/ROADMAP.md:34:- [ ] Inspect OpenTitan RTL and Verilator targets.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/TITAN-OPENTITAN-INVESTIGATION.md:31:- Verilator simulation targets.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:17:It is not a claim that an Earlgrey EDN implementation exists in Zuma, nor that
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:18:Earlgrey's entropy distribution protocol is equivalent to a Titan M2, Weaver,
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:53:## 3. Reference material: OpenTitan Earlgrey
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:55:The Earlgrey EDN investigation is a reference for source-level study and
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:72:The lab may use Earlgrey as a reference when developing:
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:84:### 3.2 Earlgrey-specific details that must not be copied as assumptions
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:88:- Earlgrey register maps or address decoding
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:165:an assumption imported from Earlgrey.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:313:| D-001 | Earlgrey is a reference for verification methods, not proof of Zuma equivalence | Earlgrey extraction and audit | Accepted scope boundary |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:321:- That Titan M2 or Weaver uses the Earlgrey EDN protocol
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:336:## 17. Earlgrey reference protocol: source-derived behavior
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:338:This section records the Earlgrey EDN behavior examined in the published
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:406:The Earlgrey reference includes:
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:414:These widths and interface counts are Earlgrey-specific observations. They
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:456:The Earlgrey investigation includes reset, disable, endpoint clearing and
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:467:to Earlgrey. Record exact behavior from the relevant RTL before making a
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:476:### Layer A: Earlgrey reference protocol
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:478:This layer records what the examined Earlgrey implementation actually does.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:484:- Keep Earlgrey-specific widths, state machines and entropy semantics here.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:504:These are lab design decisions, not inherited Earlgrey or Zuma facts.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:527:It is not a required representation of Earlgrey EDN.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:556:1. Review the Earlgrey reference state machine and surrounding data path.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:581:| D-001 | Earlgrey is a reference for verification methods, not proof of Zuma equivalence | Earlgrey extraction and audit | Accepted scope boundary |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:584:| D-004 | Earlgrey endpoint acknowledgement must not automatically be equated with generic transaction completion | `edn_ack_sm.sv` and surrounding EDN source | Accepted modeling constraint |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:585:| D-005 | Producer-side and consumer-side backpressure must be distinguished | Earlgrey EDN data path investigation | Accepted modeling constraint |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:586:| D-006 | Earlgrey widths and endpoint counts must not become Zuma parameters without evidence | Earlgrey source extraction | Accepted scope boundary |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md:602:they could be mistaken for Earlgrey behavior or established Zuma requirements.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:17:It is not a claim that an Earlgrey EDN implementation exists in Zuma, nor that
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:18:Earlgrey's entropy distribution protocol is equivalent to a Titan M2, Weaver,
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:53:## 3. Reference material: OpenTitan Earlgrey
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:55:The Earlgrey EDN investigation is a reference for source-level study and
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:72:The lab may use Earlgrey as a reference when developing:
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:84:### 3.2 Earlgrey-specific details that must not be copied as assumptions
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:88:- Earlgrey register maps or address decoding
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:165:an assumption imported from Earlgrey.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:313:| D-001 | Earlgrey is a reference for verification methods, not proof of Zuma equivalence | Earlgrey extraction and audit | Accepted scope boundary |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/specifications/ZUMA-LAB-PROTOCOL-SPECIFICATION.md.bak-20261201-105544:321:- That Titan M2 or Weaver uses the Earlgrey EDN protocol
+/home/builder/zuma-husky-virtual-hardware-lab/docs/opentitan/README.md:4:The imported OpenTitan Earlgrey source is a reference implementation and
+/home/builder/zuma-husky-virtual-hardware-lab/docs/github-main-original-readme-20261130-051355.md:89:- OpenTitan RTL and Verilator where applicable.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:6:**Status (2026-10-30):** U1-U4 done. UFS links at HS-G4 on two lanes behind the guard, Arch runs from `userdata`, and Omarchy's image, built from the signed repository's development channel, boots to Omarchy's lock screen (results below). The kernel side is derekross/linux-omamobile#13, #49 (PMU tables), #50 (pinctrl), #51 (UFS bindings) and #53 (the DT follow-up), all merged. U5 and U6 are next for UFS.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:89:### U4 The Omarchy root image (gate e)
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:91:1. **Fill `out/repo/aarch64`** from the signed repository's development channel (`https://pkgs.omamobile.org/development/aarch64`): `omamobile.db` with its `.sig`, and every package the index lists with its `.sig`. Check each signature against `packages/omamobile-keyring/omamobile.gpg` and each sha256 against the index before using them. Don't run `tools/build-packages`: it signs with `keys/`, which only the maintainer holds. `build-rootfs`'s container trusts only omamobile-keyring's key, so a file the maintainer didn't sign stops the build.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:94:- **Needs:** `omamobile-device-husky` in the signed `[omamobile]` repository (issue #1), an aarch64 binfmt handler on the laptop (`qemu-user-binfmt`, installed), and Omarchy's keyring. On a laptop without Omarchy, `OMARCHY_KEYRING_DIR` points at the three files of the `omarchy-keyring` package from `https://pkgs.omarchy.org/stable/aarch64`, after checking its signature against Omarchy's key `40DFB630FF42BCFFB047046CF0134EE680CAC571`, the fingerprint Omarchy's `omarchy-update-keyring` pins.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:96:  - as U3, then `omamobile-firstboot` creates the user from `firstboot.conf` and runs Omarchy's setup;
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:140:Omarchy's menu offers Suspend. At `spm_lvl` 5, system suspend powers the UFS device down and turns the link off, then re-initialises both on resume. Its runbook, on the model of the Pixel 7 Pro's [SUSPEND-PLAN](../cheetah/SUSPEND-PLAN.md), is [SUSPEND-PLAN](SUSPEND-PLAN.md), written before U5: Lef's `systemctl suspend` runs (#640, #642) already took UFS through system suspend at `spm_lvl` 5.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:150:Each kernel is the merge the phone booted, tagged on greenbrettmichael/linux-omarchy-mobile, so every `uname -r` resolves to public code. U2 to K sit on BRINGUP-M1 test 32's kernel (#13, #42, #49 and the two DT follow-ups, tag `husky-test-20261026-s`); U4's is `omamobile` itself. All have the shipped config, images by #27 and main's init. Logs are kept outside the repository (`~/android/reference/husky-u2*`, `husky-u3-*`, `husky-k-*`, `husky-u4-*`).
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:168:| K | U3's root, test K's images by `bin/omamobile flash` | Arch `running`, ssh. No `OVERLAP DETECTED`: ABL's `debug_kinfo_reserved@fd3fe000` is in the booted tree and `debug@fd3f0000` is 0xe000, and `/proc/iomem` reserves `fd3f0000-fd3fefff`, as before. `tools/phone-smoke`: boot (with the tool's bootconfig fix), storage guard, root, kernel health and USB ok; GPU, session and touch not ok (no drivers, no Omarchy). `slot-retry-count:b` 2 after this one boot, then 3 after `--set-active=b` | #53's head as published [V]. Every boot of slot B uses a retry, clean ones too [V] |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:169:| U4 | `install-phone` with the Omarchy image (`build-rootfs`, development channel at 39 packages, Omarchy 4.0.6 from `stable`) and U4's images | first boot: `omamobile-firstboot` succeeded; the user exists, SDDM autologs into Hyprland with Omarchy's shell, and the panel shows Omarchy's lock screen. Its warnings: Node.js deferred (no network), and the pacman keyring (below). `systemd-firstboot` failed (208/STDIN, no console), as on panther. `tools/phone-smoke`: boot, storage guard, root, kernel health, USB, display, session and the lock ok; GPU and touch not ok (no drivers). Second boot, after `reboot-to bootloader` (20 s) and `--set-active=b`: ssh in 31 s, `running`, no failed units, first boot not rerun. The user's own ssh login works and `sudo` asks for the password. Without touch, `qs ipc call lock wake` and `wtype` over ssh unlock it, as on lynx | **gate e passed**: Omarchy on husky [V] |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/UFS-PLAN.md:175:- **Omarchy runs on husky (U4),** from the signed repository, with no touch, buttons, GPU or Wi-Fi yet: the lock screen is unlocked over ssh.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md:17:   - Disadvantage: container ownership and module-staging behavior require
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/SUSPEND-PLAN.md:17:(CP3A.261005.005); slot B holds Omarchy, whose root is `userdata`.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/SUSPEND-PLAN.md:37:| Wi-Fi: a sleep hook (cheetah, raven) that keeps it connected through brcmfmac's D3 handshake, or unloads Wi-Fi and the PCIe host | **no hook**: `/usr/lib/systemd/system-sleep/` has only Omarchy's `unmount-fuse`. Loaded: `brcmfmac_wcc`, `brcmfmac`, `pcie_gs201`, `phy_zuma_pcie`; the BCM4398 at `0000:01:00.0` in D0. Whether the D3 handshake works on zuma is unknown [U] (Lef's sleeps kept Wi-Fi loaded: "hot resume" and `Flowring creation failed` lines, section 4). So every stage unloads Wi-Fi and the PCIe host first, once H0b shows the unload and reload work on their own |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/SUSPEND-PLAN.md:49:gauge 10 (no storm). Omarchy's `suspend-off` toggle is set and
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/SUSPEND-PLAN.md:52:Inhibitors: NetworkManager, UPower and Omarchy's lock, all `delay`.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/SUSPEND-PLAN.md:87:  boots stock, which can't read Omarchy's `userdata` and offers a factory
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/SUSPEND-PLAN.md:121:cd ~/omarchy-mobile
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/SUSPEND-PLAN.md:339:  inhibitors (NetworkManager, UPower, Omarchy's lock).
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md:8:**Related reference:** OpenTitan Earlgrey entropy distribution (`entropy_src → CSRNG → EDN → consumers`)  
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md:20:The goal is not to transplant Earlgrey or recovery implementation details into Zuma. The goal is to identify reusable interface and provenance patterns, then determine which details are independently supported by Zuma/Titan evidence.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md:112:The Earlgrey EDN investigation and Weaver investigation share a provenance method, not a common function.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md:309:1. Omarchy.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md:312:4. OpenTitan Earlgrey.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md:435:- Complete the Earlgrey entropy source → CSRNG → EDN → consumer provenance path.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md:507:The result should be a traceable model of what is known about Husky/Zuma, not a model that merely resembles Earlgrey or a recovery implementation.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:1:# Earlgrey Reference and Verification Plan
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:5:Use the imported OpenTitan Earlgrey project as a reference for reusable
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:11:1. Treat Earlgrey as a substitute platform.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:26:- [x] [Imported and preserved the Earlgrey source tree.](../../resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041845/REPORT.md)
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:33:  Evidence: Source-analysis reference: [Earlgrey capability report](../../resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041845/REPORT.md); [EDN source inventory](../../resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041845/file-inventory.csv). This is source-level identification, not a runtime test.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:35:  Evidence: Source-analysis reference: [Earlgrey capability report](../../resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041845/REPORT.md); [EDN source inventory](../../resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041845/file-inventory.csv). The report is an analysis artifact, not evidence of runtime endpoint traffic.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:37:  Evidence: Boundary/provenance comparison: [Earlgrey capability report](../../resources/opentitan-google-husky/manifests/earlgrey-capability-v2-20261130-041845/REPORT.md); [Weaver/Titan M2 provenance report](../../manifests/weaver-titan-m2-provenance-v1/REPORT.md).
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:62:- [ ] Document every divergence from Earlgrey behavior.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:67:independent laboratory test. No Earlgrey-specific entropy semantics may be
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:71:## Hardware-first Earlgrey architecture reference
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:74:[Earlgrey hardware architecture reference](../hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md).
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:79:The current source baseline is OpenTitan Earlgrey revision
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:122:- [ ] Compare the pinned Earlgrey revision against newer upstream revisions
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:129:be used to describe generic Earlgrey hardware. The
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:136:## Earlgrey EDN evidence and provenance
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:153:[The physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) defines target-side interfaces and evidence boundaries. Earlgrey can provide reusable patterns for TL-UL decode/handshake/backpressure, register packages, reset/clock sequencing, alert handling, IRQ aggregation, DMA-window checks, assertions, scoreboards and formal verification.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:155:For each reused block, record the Earlgrey source commit and exact RTL/testbench paths, generic behavior reused, Zuma target interface, protocol/register/reset/security differences and independent adaptation evidence. Do not reuse Earlgrey addresses or call Earlgrey Titan M2, Weaver, AoC or a Google security processor. EDN/CSRNG is an architectural reference, not proof of Husky entropy-source equivalence.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:159:## Earlgrey-to-Zuma/Husky reference compatibility and evidence boundary
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:163:Use OpenTitan Earlgrey as a source of reusable hardware-protocol and
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:164:verification methods for the virtual Zuma/Husky platform. Earlgrey is a
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:168:The pinned Earlgrey source in this repository is:
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:180:Earlgrey is a security-focused microcontroller architecture. Its relevant
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:194:### Earlgrey EDN findings
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:196:The Earlgrey EDN implementation is a useful reference for a consumer-facing
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:208:The Earlgrey architecture uses two EDN instances connected to a CSRNG and an
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:210:higher-quality random-number path for OTBN. These are Earlgrey-specific
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:221:| Earlgrey material | Zuma/Husky reuse decision | Required work |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:227:| Assertions and protocol scoreboards | Reusable verification methods | Write properties against the target interface, not Earlgrey assumptions |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:231:| Earlgrey entropy-source semantics | Do not transplant | No evidence establishes that this is the Husky entropy architecture |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:233:| Earlgrey top-level wiring and alerts | Do not transplant | Reconstruct target-specific connectivity and alert behaviour |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:237:Earlgrey EDN must not be equated with Titan M2, GSA, Weaver, AoC or a
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:272:3. Compare protocol concepts with Earlgrey without importing Earlgrey-specific
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md:307:- Add target-interface contracts before adapting Earlgrey RTL or DV material.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md:47:| `resources/omarchy` | Omarchy source project |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md:50:| `resources/opentitan-earlgrey` | OpenTitan Earlgrey reference |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/MODEM-PLAN.md:389:  Somnius/linux-omarchy-mobile (commit 058a439b3). It is test only and not
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:277:## Omarchy reference baseline and complete build-toolchain reuse
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:279:The Omarchy Mobile Husky implementation is the reference implementation
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:280:for this DTB/DTBO work. The user has confirmed that the Omarchy DTBO has
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:284:### 1. Known-working Omarchy DTBO
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:286:- [x] Record the Omarchy Husky DTBO as the known-working device baseline.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:292:- [ ] Identify the exact Omarchy source commit used for the successful
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:298:  the Omarchy baseline.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:303:### 2. Import the complete Omarchy toolchain
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:305:Use the actual Omarchy Mobile provisioning implementation as the
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:310:- The associated container and build definitions.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:327:- The pinned Ubuntu 24.04 build container, including its immutable
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:328:  image digest where provided by Omarchy.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:336:- [ ] Inspect the actual Omarchy fetch script and lockfile.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:344:- [ ] Record the container image digest and dependency revisions.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:345:- [ ] Ensure the Husky build runner invokes the provisioned Omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:350:- [ ] Record the Omarchy source revision and imported kernel revision.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:363:Omarchy implementation:
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:372:Do not replace a known-working Omarchy implementation with a
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:377:The successful historical Omarchy physical-device DTBO is the
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md:386:5. Artifact comparison with Omarchy.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md:43:- [x] Identified Earlgrey as a reference rather than a platform substitute.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md:62:- Verilator or equivalent RTL simulation: evaluate where actual RTL is
+/home/builder/zuma-husky-virtual-hardware-lab/docs/plans/AOC-PLAN.md:6:The code that ran is public: branch `husky-e1-aoc-20261106` and tag `husky-test-20261106-e1-aoc` on https://github.com/Somnius/linux-omarchy-mobile (commit `7fa4d8b91`; the `uname -r` of its last build is `7.3.0-rc6-omamobile-push1-g1f109674c767`). It is Brett's c6 tag plus my commits, all "TEST ONLY": nothing there is meant to go upstream as it is. Two of the commit messages were reworded for publishing, so the commit ids in the `uname -r` of the later builds differ from the branch (the trees are the same); the table below gives both. No firmware, calibration or other blob is in the branch.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md:230:## 8. Earlgrey EDN: reusable endpoint design principles
+/home/builder/zuma-husky-virtual-hardware-lab/docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md:232:Reference OpenTitan Earlgrey revision:
+/home/builder/zuma-husky-virtual-hardware-lab/docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md:245:Earlgrey EDN is an entropy distribution network. It is not Weaver, Titan M2,
+/home/builder/zuma-husky-virtual-hardware-lab/docs/architecture/TITAN-M2-WEAVER-ENDPOINT-ARCHITECTURE.md:431:- [OpenTitan Earlgrey](https://github.com/lowRISC/opentitan)
+/home/builder/zuma-husky-virtual-hardware-lab/docs/FIDELITY-MODEL.md:78:For every fidelity claim, record exact operation, physical unit, kernel/commit, firmware/overlay, date, conditions, evidence class and unsupported behavior. Earlgrey RTL fidelity applies to Earlgrey itself; it does not transfer to Zuma or Titan M2 by analogy.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md:42:| Boot | Signed Omarchy image booted on slot B to lock screen; separate bring-up records describe ABL, kernel, initramfs and userspace progress. | Physical boot evidence, not proof of every boot path or every current source revision. |
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md:168:## 9. Earlgrey reuse boundary
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md:170:Imported OpenTitan Earlgrey is a reference platform, not a physical component of Husky and not an equivalent of Titan M2, Weaver, AoC or Google's security hardware.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md:183:For every reuse, record the exact Earlgrey source commit and module, the generic behavior being reused, the Zuma target interface, protocol/register/reset/security differences, and the independent evidence needed for the adaptation.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md:185:Do not transplant Earlgrey addresses or claim that Earlgrey EDN is Titan M2, Weaver, AoC or a Husky entropy source.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md:200:10. Reuse Earlgrey only where a documented interface mapping exists.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:1:# Earlgrey Hardware Architecture Reference
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:6:OpenTitan Earlgrey source. It is a source-level reference, not a claim that
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:7:Earlgrey is equivalent to Tensor G3, Zuma, Titan M2, Weaver, AoC or any
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:50:The imported source contains the Earlgrey top-level configuration, generated
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:334:The Earlgrey source is a reference for hardware architecture and reusable
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:352:3. Earlgrey top-specific generated integration.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:353:4. Earlgrey ASIC/FPGA implementation choice.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:435:comparison. They are not part of the generic Earlgrey architecture.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:439:- Earlgrey source commit and exact RTL/testbench path.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/hardware/EARLGREY-HARDWARE-ARCHITECTURE-REFERENCE.md:447:establish equivalence between Earlgrey IP and Husky hardware. EDN/CSRNG is
+/home/builder/zuma-husky-virtual-hardware-lab/docs/ARCHITECTURE.md:34: Verilator              storage                clocks / resets
+/home/builder/zuma-husky-virtual-hardware-lab/docs/ARCHITECTURE.md:51:- A Verilator executable.
+/home/builder/zuma-husky-virtual-hardware-lab/docs/ARCHITECTURE.md:127:Keep Earlgrey a reference for reusable RTL and verification patterns. It is not Titan M2, Weaver, AoC or a drop-in Zuma security block.
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/merge-histories-20261130-051355.log:16:  OK: resources/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:114:resources/omamobile/packages/omamobile-omarchy/test/upstream45/migrations/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=0d696de97b8276ea3fde77b89f475d5a97bcfd1f39d8850a52bc75456e307e1d
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:127:resources/omarchy/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=5bf8370906b45cca994fba5b617fffe804ce2ec6fa46353ab8fdeaa4b061bd98
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:128:resources/omarchy/default/fonts/omarchy/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=34b01a81176a1321eaf13dc91b1fc1f7ce24dd11c9b82c32bde491f9adca0b56
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:129:resources/omarchy/shell/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=8c01aca99560c4730412862bc1fd0b5a6625e5b6f597e4dc50fb6c664d343189
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:130:resources/omarchy/shell/plugins/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=194e84cb356ead38814081491463a84f16f62d0a9a619c58a59613a07f111b1f
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:131:resources/omarchy/shell/plugins/agents/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=4fcbf3f800cd52cb0b9011cf233cd943897383a5be6e9474dfe466abb5f85804
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:132:resources/omarchy/shell/plugins/bar/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=9eed1a67fe3784339d680317b0be586e1598a52a546d4c49cde4ea89b60dd75c
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:133:resources/omarchy/shell/plugins/panels/tailscale/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=aaa4285a80d41a63b089773479d0772e67d72e2c47d577dab7d5736041ad5e84
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:134:resources/omarchy/test/shell.d/fixtures/legacy-icon-font/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=ab554ac2b68093da7c67c1d26c6d375801328640f0341156b94abe7aa109f144
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:400:resources/opentitan-earlgrey/util/container/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=8bfd45204798523f378f006a16b3c3d8a449f9c9feb0ac3cf7a6b56a6f99619a
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:526:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omamobile/packages/omamobile-omarchy/test/upstream45/migrations/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=0d696de97b8276ea3fde77b89f475d5a97bcfd1f39d8850a52bc75456e307e1d
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:539:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=5bf8370906b45cca994fba5b617fffe804ce2ec6fa46353ab8fdeaa4b061bd98
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:540:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/default/fonts/omarchy/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=34b01a81176a1321eaf13dc91b1fc1f7ce24dd11c9b82c32bde491f9adca0b56
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:541:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=8c01aca99560c4730412862bc1fd0b5a6625e5b6f597e4dc50fb6c664d343189
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:542:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=194e84cb356ead38814081491463a84f16f62d0a9a619c58a59613a07f111b1f
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:543:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/agents/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=4fcbf3f800cd52cb0b9011cf233cd943897383a5be6e9474dfe466abb5f85804
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:544:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/bar/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=9eed1a67fe3784339d680317b0be586e1598a52a546d4c49cde4ea89b60dd75c
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:545:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/panels/tailscale/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=aaa4285a80d41a63b089773479d0772e67d72e2c47d577dab7d5736041ad5e84
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:546:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/test/shell.d/fixtures/legacy-icon-font/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=ab554ac2b68093da7c67c1d26c6d375801328640f0341156b94abe7aa109f144
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:812:resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/opentitan-earlgrey/util/container/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=8bfd45204798523f378f006a16b3c3d8a449f9c9feb0ac3cf7a6b56a6f99619a
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:938:resources/opentitan-google-husky/imports/omamobile/packages/omamobile-omarchy/test/upstream45/migrations/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=0d696de97b8276ea3fde77b89f475d5a97bcfd1f39d8850a52bc75456e307e1d
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:951:resources/opentitan-google-husky/imports/omarchy/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=5bf8370906b45cca994fba5b617fffe804ce2ec6fa46353ab8fdeaa4b061bd98
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:952:resources/opentitan-google-husky/imports/omarchy/default/fonts/omarchy/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=34b01a81176a1321eaf13dc91b1fc1f7ce24dd11c9b82c32bde491f9adca0b56
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:953:resources/opentitan-google-husky/imports/omarchy/shell/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=8c01aca99560c4730412862bc1fd0b5a6625e5b6f597e4dc50fb6c664d343189
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:954:resources/opentitan-google-husky/imports/omarchy/shell/plugins/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=194e84cb356ead38814081491463a84f16f62d0a9a619c58a59613a07f111b1f
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:955:resources/opentitan-google-husky/imports/omarchy/shell/plugins/agents/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=4fcbf3f800cd52cb0b9011cf233cd943897383a5be6e9474dfe466abb5f85804
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:956:resources/opentitan-google-husky/imports/omarchy/shell/plugins/bar/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=9eed1a67fe3784339d680317b0be586e1598a52a546d4c49cde4ea89b60dd75c
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:957:resources/opentitan-google-husky/imports/omarchy/shell/plugins/panels/tailscale/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=aaa4285a80d41a63b089773479d0772e67d72e2c47d577dab7d5736041ad5e84
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:958:resources/opentitan-google-husky/imports/omarchy/test/shell.d/fixtures/legacy-icon-font/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=ab554ac2b68093da7c67c1d26c6d375801328640f0341156b94abe7aa109f144
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-repair-v2-20261130-034104/file-actions.csv:1224:resources/opentitan-google-husky/imports/opentitan-earlgrey/util/container/README.md,RESTORE,Verified exact backup-plus-append; backup_sha256=8bfd45204798523f378f006a16b3c3d8a449f9c9feb0ac3cf7a6b56a6f99619a
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/fix-device-tree-audit-20261130-021703.log:57:omarchy: 0
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/include-resolution-v2-20261130-023447.log:7:omarchy: 2332 files
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/earlgrey-capability-v2-20261130-041717.log:10: 6f750628a46e35e52c9bbe0d275e4073fbde7d10 resources/opentitan-earlgrey (Earlgrey-PROD-A2-M6-RC0-3046-g6f750628a)
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/publish-local-lab-20261130-050713.log:16:  OK: resources/omarchy -> https://github.com/mikethi/omarchy.git
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:9:[2026-11-29T07:30:55-05:00] RESOURCE: omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:10:[2026-11-29T07:30:55-05:00] URL: https://github.com/mikethi/omarchy.git
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:12:[2026-11-29T07:30:55-05:00] DESTINATION: /home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:14:Cloning into '/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy'...
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:48:[2026-11-29T07:40:08-05:00] DESCRIBE: Earlgrey-A2-Provisioning-RC20-14-g6f750628a
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:51:/home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:52:https://github.com/mikethi/omarchy.git
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/resource-bootstrap-20261129-073051.log:69:Earlgrey-A2-Provisioning-RC20-14-g6f750628a
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:23:   8  resources/opentitan-google-husky/imports/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:53:   8  resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:55:   5  resources/opentitan-google-husky/imports/omarchy/shell
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:93:   1  resources/opentitan-google-husky/imports/omarchy/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:94:   1  resources/opentitan-google-husky/imports/omarchy/default
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:95:   1  resources/opentitan-google-husky/imports/omarchy/test
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:126:   5  resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:129:   4  resources/opentitan-google-husky/imports/omarchy/shell/plugins
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:177:   1  resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:178:   1  resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/default
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:179:   1  resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/test
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:230:   1  resources/opentitan-google-husky/imports/omamobile/packages/omamobile-omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:241:   1  resources/opentitan-google-husky/imports/omarchy/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:242:   1  resources/opentitan-google-husky/imports/omarchy/default/fonts
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:243:   1  resources/opentitan-google-husky/imports/omarchy/shell/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:244:   1  resources/opentitan-google-husky/imports/omarchy/test/shell.d
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:265:   1  resources/opentitan-google-husky/imports/opentitan-earlgrey/util/container
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:391:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omamobile/packages/omamobile-omarchy/test/upstream45/migrations/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:404:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:405:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/default/fonts/omarchy/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:406:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:407:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:408:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/agents/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:409:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/bar/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:410:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/shell/plugins/panels/tailscale/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:411:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/omarchy/test/shell.d/fixtures/legacy-icon-font/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:677:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/opentitan-earlgrey/util/container/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:956:       resources/opentitan-google-husky/.opentitan-google-husky.stage-20261129-102552/imports/opentitan-earlgrey/util/container/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-keep-path-distribution-20261130-033436.log:1234:       resources/opentitan-google-husky/imports/opentitan-earlgrey/util/container/README.md
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:13:omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:14:  URL:    https://github.com/mikethi/omarchy.git
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:35:--- Copying omarchy ---
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:36:Source:      /home/builder/zuma-husky-virtual-hardware-lab/resources/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:37:Destination: /home/builder/zuma-husky-virtual-hardware-lab/resources/.opentitan-google-husky.staging-20261129-101613/imports/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:62:omarchy: 2332 copied entries hashed
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:73:omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/opentitan-google-husky-import-20261129-101613.log:113:/home/builder/zuma-husky-virtual-hardware-lab/resources/opentitan-google-husky/imports/omarchy
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/device-tree-audit-20261130-021704.log:9:omarchy: 0
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/project-roadmap-backup-20261130-032414/README.md:11:- `resources/omarchy`
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/project-roadmap-backup-20261130-032414/README.md:25:The Earlgrey OpenTitan repository is a historical OpenTitan reference. Its
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/include-resolution-v2-20261130-023831.log:7:omarchy: 2332 files
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-correction-20261130-030922/document-classification.csv:114:resources/omamobile/packages/omamobile-omarchy/test/upstream45/migrations/README.md,RESTORE,Unrelated to Husky/Zuma project
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-correction-20261130-030922/document-classification.csv:127:resources/omarchy/README.md,RESTORE,Unrelated to Husky/Zuma project
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-correction-20261130-030922/document-classification.csv:128:resources/omarchy/default/fonts/omarchy/README.md,RESTORE,Unrelated to Husky/Zuma project
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-correction-20261130-030922/document-classification.csv:129:resources/omarchy/shell/README.md,RESTORE,Unrelated to Husky/Zuma project
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-correction-20261130-030922/document-classification.csv:130:resources/omarchy/shell/plugins/README.md,RESTORE,Unrelated to Husky/Zuma project
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-correction-20261130-030922/document-classification.csv:131:resources/omarchy/shell/plugins/agents/README.md,RESTORE,Unrelated to Husky/Zuma project
+/home/builder/zuma-husky-virtual-hardware-lab/cli/log/v7-documentation-correction-20261130-030922/document-classification.csv:132:resources/omarchy/shell/plugins/bar/README.md,RESTORE,Unrelated to Husky/Zuma project
+
+===== 9. PINNED SOURCE IDENTIFIERS =====
+Omarchy HEAD:  9480d1b6a98156314dbabe6bfef08f39f8b9cd07
+Earlgrey HEAD: 6f750628a46e35e52c9bbe0d275e4073fbde7d10
+Earlgrey describe: Earlgrey-A2-Provisioning-RC20-14-g6f750628a
+
+===== 10. RESULT =====
+This audit did not install or modify anything.
+Review the Omarchy package definitions and Earlgrey build entry points
+before selecting a container base image and pinning tool versions.
+Log: /home/builder/logs/omarchy-earlgrey-toolchain-audit-20261201-110442.log
