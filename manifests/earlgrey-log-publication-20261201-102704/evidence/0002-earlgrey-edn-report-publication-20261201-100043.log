@@ -1,0 +1,2167 @@
+===== RECONSTRUCT EARLGREY EDN REPORT =====
+2026-12-01T10:00:43-05:00
+Repository: /home/builder/zuma-husky-virtual-hardware-lab
+Source log: /home/builder/logs/earlgrey-edn-protocol-20261201-095849.log
+Destination: manifests/earlgrey-edn-protocol-reconstructed-20261201-100043
+Publication log: /home/builder/logs/earlgrey-edn-report-publication-20261201-100043.log
+
+===== VERIFY REMOTE SYNCHRONIZATION =====
+From https://github.com/mikethi/zuma-husky-virtual-hardware-lab
+ * branch                integration/local-and-github-20261130-051355 -> FETCH_HEAD
+Local:  3d49385bef216d961b134ff7c30f714883d3258e
+Remote: 3d49385bef216d961b134ff7c30f714883d3258e
+
+===== CREATE REPORT STRUCTURE =====
+Reconstructed sections: 17
+  01-preamble.md: 2 lines
+  02-edn-protocol-extraction.md: 5 lines
+  03-source-revision-and-provenance.md: 7 lines
+  04-edn-source-file-inventory.md: 70 lines
+  05-core-rtl-files.md: 3128 lines
+  06-rtl-state-machines-and-handshake-signals.md: 1315 lines
+  07-edn-interface-and-connections.md: 918 lines
+  08-edn-dv-file-inventory.md: 45 lines
+  09-edn-dv-tests-and-checkers.md: 1011 lines
+  10-edn-assertions-and-formal-properties.md: 187 lines
+  11-edn-simulation-configuration.md: 333 lines
+  12-edn-consumer-and-endpoint-inventory.md: 834 lines
+  13-edn-change-history.md: 55 lines
+  14-edn-file-hash-manifest.md: 62 lines
+  15-local-verification-tool-availability.md: 17 lines
+  16-lab-architectural-boundary.md: 19 lines
+  17-generated-report-location.md: 4 lines
+
+===== VERIFY REPORT =====
+Sections generated: 17
+Original log:
+f4c125edad00dd5a9ebd74e355b6f9eb60ba3eb3f86a95d191389c3a831a3e05  /home/builder/logs/earlgrey-edn-protocol-20261201-095849.log
+f4c125edad00dd5a9ebd74e355b6f9eb60ba3eb3f86a95d191389c3a831a3e05  /home/builder/zuma-husky-virtual-hardware-lab/manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log
+
+===== REPORT FILE INVENTORY =====
+INDEX.md (1689 bytes)
+README.md (847 bytes)
+original-extraction.log (856240 bytes)
+sections/01-preamble.md (13 bytes)
+sections/02-edn-protocol-extraction.md (200 bytes)
+sections/03-source-revision-and-provenance.md (286 bytes)
+sections/04-edn-source-file-inventory.md (2337 bytes)
+sections/05-core-rtl-files.md (119526 bytes)
+sections/06-rtl-state-machines-and-handshake-signals.md (198222 bytes)
+sections/07-edn-interface-and-connections.md (153166 bytes)
+sections/08-edn-dv-file-inventory.md (1495 bytes)
+sections/09-edn-dv-tests-and-checkers.md (175757 bytes)
+sections/10-edn-assertions-and-formal-properties.md (30713 bytes)
+sections/11-edn-simulation-configuration.md (15478 bytes)
+sections/12-edn-consumer-and-endpoint-inventory.md (141789 bytes)
+sections/13-edn-change-history.md (5023 bytes)
+sections/14-edn-file-hash-manifest.md (10523 bytes)
+sections/15-local-verification-tool-availability.md (442 bytes)
+sections/16-lab-architectural-boundary.md (763 bytes)
+sections/17-generated-report-location.md (151 bytes)
+1.7M	/home/builder/zuma-husky-virtual-hardware-lab/manifests/earlgrey-edn-protocol-reconstructed-20261201-100043
+
+===== STAGE ONLY NEW REPORT =====
+ .../INDEX.md                                       |   23 +
+ .../README.md                                      |   22 +
+ .../original-extraction.log                        | 8029 ++++++++++++++++++++
+ .../sections/01-preamble.md                        |    3 +
+ .../sections/02-edn-protocol-extraction.md         |    5 +
+ .../sections/03-source-revision-and-provenance.md  |    7 +
+ .../sections/04-edn-source-file-inventory.md       |   70 +
+ .../sections/05-core-rtl-files.md                  | 3128 ++++++++
+ .../06-rtl-state-machines-and-handshake-signals.md | 1315 ++++
+ .../sections/07-edn-interface-and-connections.md   |  918 +++
+ .../sections/08-edn-dv-file-inventory.md           |   45 +
+ .../sections/09-edn-dv-tests-and-checkers.md       | 1011 +++
+ .../10-edn-assertions-and-formal-properties.md     |  187 +
+ .../sections/11-edn-simulation-configuration.md    |  333 +
+ .../12-edn-consumer-and-endpoint-inventory.md      |  834 ++
+ .../sections/13-edn-change-history.md              |   55 +
+ .../sections/14-edn-file-hash-manifest.md          |   62 +
+ .../15-local-verification-tool-availability.md     |   17 +
+ .../sections/16-lab-architectural-boundary.md      |   19 +
+ .../sections/17-generated-report-location.md       |    4 +
+ 20 files changed, 16087 insertions(+)
+
+===== WHITESPACE DIAGNOSTIC =====
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:98: trailing whitespace.
++     7	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:102: trailing whitespace.
++    11	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:112: trailing whitespace.
++    21	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:142: trailing whitespace.
++    51	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:144: trailing whitespace.
++    53	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:186: trailing whitespace.
++    95	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:205: trailing whitespace.
++   114	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:210: trailing whitespace.
++   119	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:214: trailing whitespace.
++   123	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:226: trailing whitespace.
++     8	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:231: trailing whitespace.
++    13	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:257: trailing whitespace.
++    39	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:259: trailing whitespace.
++    41	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:261: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:263: trailing whitespace.
++    45	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:403: trailing whitespace.
++   185	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:446: trailing whitespace.
++   228	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:451: trailing whitespace.
++   233	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:468: trailing whitespace.
++    10	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:470: trailing whitespace.
++    12	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:477: trailing whitespace.
++    19	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:480: trailing whitespace.
++    22	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:484: trailing whitespace.
++    26	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:488: trailing whitespace.
++    30	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:494: trailing whitespace.
++    36	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:499: trailing whitespace.
++    41	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:501: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:512: trailing whitespace.
++    54	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:537: trailing whitespace.
++    79	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:589: trailing whitespace.
++   131	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:600: trailing whitespace.
++   142	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:613: trailing whitespace.
++   155	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:626: trailing whitespace.
++   168	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:645: trailing whitespace.
++   187	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:648: trailing whitespace.
++   190	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:652: trailing whitespace.
++   194	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:657: trailing whitespace.
++   199	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:679: trailing whitespace.
++   221	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:723: trailing whitespace.
++   265	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:727: trailing whitespace.
++   269	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:742: trailing whitespace.
++   284	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:743: trailing whitespace.
++   285	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:758: trailing whitespace.
++   300	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:761: trailing whitespace.
++   303	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:770: trailing whitespace.
++   312	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:776: trailing whitespace.
++   318	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:788: trailing whitespace.
++   330	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:801: trailing whitespace.
++   343	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:802: trailing whitespace.
++   344	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:806: trailing whitespace.
++   348	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:809: trailing whitespace.
++   351	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:812: trailing whitespace.
++   354	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:815: trailing whitespace.
++   357	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:818: trailing whitespace.
++   360	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:821: trailing whitespace.
++   363	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:822: trailing whitespace.
++   364	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:826: trailing whitespace.
++   368	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:829: trailing whitespace.
++   371	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:832: trailing whitespace.
++   374	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:833: trailing whitespace.
++   375	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:838: trailing whitespace.
++   380	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:844: trailing whitespace.
++   386	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:848: trailing whitespace.
++   390	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:863: trailing whitespace.
++   405	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:866: trailing whitespace.
++   408	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:876: trailing whitespace.
++   418	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:878: trailing whitespace.
++   420	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:885: trailing whitespace.
++   427	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:889: trailing whitespace.
++   431	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:899: trailing whitespace.
++   441	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:906: trailing whitespace.
++   448	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:910: trailing whitespace.
++   452	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:920: trailing whitespace.
++   462	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:923: trailing whitespace.
++   465	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:934: trailing whitespace.
++   476	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:944: trailing whitespace.
++   486	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:945: trailing whitespace.
++   487	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:950: trailing whitespace.
++   492	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:953: trailing whitespace.
++   495	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:956: trailing whitespace.
++   498	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:959: trailing whitespace.
++   501	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:963: trailing whitespace.
++   505	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:972: trailing whitespace.
++   514	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:980: trailing whitespace.
++   522	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:982: trailing whitespace.
++   524	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:998: trailing whitespace.
++   540	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1004: trailing whitespace.
++   546	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1014: trailing whitespace.
++   556	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1019: trailing whitespace.
++   561	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1036: trailing whitespace.
++   578	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1048: trailing whitespace.
++   590	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1057: trailing whitespace.
++   599	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1066: trailing whitespace.
++   608	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1076: trailing whitespace.
++   618	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1123: trailing whitespace.
++   665	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1146: trailing whitespace.
++   688	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1149: trailing whitespace.
++   691	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1153: trailing whitespace.
++   695	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1157: trailing whitespace.
++   699	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1159: trailing whitespace.
++   701	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1161: trailing whitespace.
++   703	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1166: trailing whitespace.
++   708	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1189: trailing whitespace.
++   731	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1192: trailing whitespace.
++   734	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1196: trailing whitespace.
++   738	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1200: trailing whitespace.
++   742	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1202: trailing whitespace.
++   744	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1204: trailing whitespace.
++   746	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1209: trailing whitespace.
++   751	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1241: trailing whitespace.
++   783	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1242: trailing whitespace.
++   784	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1244: trailing whitespace.
++   786	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1263: trailing whitespace.
++   805	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1264: trailing whitespace.
++   806	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1268: trailing whitespace.
++   810	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1270: trailing whitespace.
++   812	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1271: trailing whitespace.
++   813	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1279: trailing whitespace.
++   821	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1284: trailing whitespace.
++   826	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1290: trailing whitespace.
++   832	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1297: trailing whitespace.
++   839	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1301: trailing whitespace.
++   843	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1311: trailing whitespace.
++   853	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1312: trailing whitespace.
++   854	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1316: trailing whitespace.
++   858	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1333: trailing whitespace.
++   875	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1337: trailing whitespace.
++   879	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1341: trailing whitespace.
++   883	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1358: trailing whitespace.
++   900	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1367: trailing whitespace.
++   909	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1372: trailing whitespace.
++   914	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1379: trailing whitespace.
++   921	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1381: trailing whitespace.
++   923	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1384: trailing whitespace.
++   926	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1386: trailing whitespace.
++   928	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1391: trailing whitespace.
++   933	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1395: trailing whitespace.
++   937	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1398: trailing whitespace.
++   940	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1402: trailing whitespace.
++   944	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1420: trailing whitespace.
++   962	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1423: trailing whitespace.
++   965	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1429: trailing whitespace.
++   971	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1433: trailing whitespace.
++   975	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1447: trailing whitespace.
++   989	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1449: trailing whitespace.
++   991	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1453: trailing whitespace.
++   995	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1465: trailing whitespace.
++  1007	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1469: trailing whitespace.
++  1011	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1471: trailing whitespace.
++  1013	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1472: trailing whitespace.
++  1014	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1482: trailing whitespace.
++     6	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1484: trailing whitespace.
++     8	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1493: trailing whitespace.
++    17	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1497: trailing whitespace.
++    21	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1499: trailing whitespace.
++    23	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1503: trailing whitespace.
++    27	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1512: trailing whitespace.
++    36	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1514: trailing whitespace.
++    38	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1517: trailing whitespace.
++    41	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1520: trailing whitespace.
++    44	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1521: trailing whitespace.
++    45	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1528: trailing whitespace.
++    52	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1541: trailing whitespace.
++    65	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1550: trailing whitespace.
++    74	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1554: trailing whitespace.
++    78	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1564: trailing whitespace.
++    88	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1567: trailing whitespace.
++    91	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1575: trailing whitespace.
++    99	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1578: trailing whitespace.
++   102	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1581: trailing whitespace.
++   105	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1591: trailing whitespace.
++   115	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1593: trailing whitespace.
++   117	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1596: trailing whitespace.
++   120	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1677: trailing whitespace.
++   201	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1689: trailing whitespace.
++   213	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1693: trailing whitespace.
++   217	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1697: trailing whitespace.
++   221	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1702: trailing whitespace.
++   226	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1706: trailing whitespace.
++   230	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1716: trailing whitespace.
++   240	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1720: trailing whitespace.
++   244	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1724: trailing whitespace.
++   248	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1729: trailing whitespace.
++   253	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1733: trailing whitespace.
++   257	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1734: trailing whitespace.
++   258	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1745: trailing whitespace.
++   269	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1749: trailing whitespace.
++   273	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1753: trailing whitespace.
++   277	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1758: trailing whitespace.
++   282	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1762: trailing whitespace.
++   286	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1772: trailing whitespace.
++   296	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1776: trailing whitespace.
++   300	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1780: trailing whitespace.
++   304	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1785: trailing whitespace.
++   309	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1789: trailing whitespace.
++   313	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1790: trailing whitespace.
++   314	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1810: trailing whitespace.
++   334	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1826: trailing whitespace.
++   350	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1827: trailing whitespace.
++   351	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1847: trailing whitespace.
++   371	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1863: trailing whitespace.
++   387	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1864: trailing whitespace.
++   388	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1874: trailing whitespace.
++   398	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1878: trailing whitespace.
++   402	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1882: trailing whitespace.
++   406	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1887: trailing whitespace.
++   411	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1891: trailing whitespace.
++   415	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1892: trailing whitespace.
++   416	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1906: trailing whitespace.
++   430	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1910: trailing whitespace.
++   434	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1914: trailing whitespace.
++   438	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1919: trailing whitespace.
++   443	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1923: trailing whitespace.
++   447	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1933: trailing whitespace.
++   457	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1937: trailing whitespace.
++   461	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1941: trailing whitespace.
++   465	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1946: trailing whitespace.
++   470	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1950: trailing whitespace.
++   474	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1960: trailing whitespace.
++   484	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1964: trailing whitespace.
++   488	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1968: trailing whitespace.
++   492	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1973: trailing whitespace.
++   497	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1977: trailing whitespace.
++   501	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1987: trailing whitespace.
++   511	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1991: trailing whitespace.
++   515	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:1995: trailing whitespace.
++   519	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2000: trailing whitespace.
++   524	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2004: trailing whitespace.
++   528	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2005: trailing whitespace.
++   529	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2015: trailing whitespace.
++   539	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2019: trailing whitespace.
++   543	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2023: trailing whitespace.
++   547	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2028: trailing whitespace.
++   552	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2032: trailing whitespace.
++   556	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2033: trailing whitespace.
++   557	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2043: trailing whitespace.
++   567	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2047: trailing whitespace.
++   571	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2051: trailing whitespace.
++   575	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2056: trailing whitespace.
++   580	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2060: trailing whitespace.
++   584	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2061: trailing whitespace.
++   585	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2080: trailing whitespace.
++   604	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2081: trailing whitespace.
++   605	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2092: trailing whitespace.
++   616	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2096: trailing whitespace.
++   620	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2100: trailing whitespace.
++   624	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2105: trailing whitespace.
++   629	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2109: trailing whitespace.
++   633	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2119: trailing whitespace.
++   643	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2123: trailing whitespace.
++   647	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2127: trailing whitespace.
++   651	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2132: trailing whitespace.
++   656	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2136: trailing whitespace.
++   660	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2146: trailing whitespace.
++   670	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2150: trailing whitespace.
++   674	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2154: trailing whitespace.
++   678	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2159: trailing whitespace.
++   683	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2163: trailing whitespace.
++   687	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2173: trailing whitespace.
++   697	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2177: trailing whitespace.
++   701	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2181: trailing whitespace.
++   705	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2186: trailing whitespace.
++   710	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2190: trailing whitespace.
++   714	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2191: trailing whitespace.
++   715	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2202: trailing whitespace.
++   726	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2206: trailing whitespace.
++   730	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2210: trailing whitespace.
++   734	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2215: trailing whitespace.
++   739	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2219: trailing whitespace.
++   743	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2229: trailing whitespace.
++   753	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2233: trailing whitespace.
++   757	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2237: trailing whitespace.
++   761	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2242: trailing whitespace.
++   766	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2246: trailing whitespace.
++   770	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2256: trailing whitespace.
++   780	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2260: trailing whitespace.
++   784	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2264: trailing whitespace.
++   788	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2269: trailing whitespace.
++   793	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2273: trailing whitespace.
++   797	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2283: trailing whitespace.
++   807	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2287: trailing whitespace.
++   811	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2291: trailing whitespace.
++   815	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2296: trailing whitespace.
++   820	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2300: trailing whitespace.
++   824	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2310: trailing whitespace.
++   834	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2314: trailing whitespace.
++   838	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2318: trailing whitespace.
++   842	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2323: trailing whitespace.
++   847	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2327: trailing whitespace.
++   851	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2328: trailing whitespace.
++   852	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2347: trailing whitespace.
++   871	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2348: trailing whitespace.
++   872	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2367: trailing whitespace.
++   891	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2368: trailing whitespace.
++   892	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2389: trailing whitespace.
++   913	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2393: trailing whitespace.
++   917	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2397: trailing whitespace.
++   921	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2402: trailing whitespace.
++   926	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2407: trailing whitespace.
++   931	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2408: trailing whitespace.
++   932	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2419: trailing whitespace.
++   943	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2423: trailing whitespace.
++   947	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2427: trailing whitespace.
++   951	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2432: trailing whitespace.
++   956	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2436: trailing whitespace.
++   960	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2446: trailing whitespace.
++   970	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2450: trailing whitespace.
++   974	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2454: trailing whitespace.
++   978	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2459: trailing whitespace.
++   983	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2463: trailing whitespace.
++   987	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2473: trailing whitespace.
++   997	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2477: trailing whitespace.
++  1001	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2481: trailing whitespace.
++  1005	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2486: trailing whitespace.
++  1010	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2490: trailing whitespace.
++  1014	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2500: trailing whitespace.
++  1024	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2504: trailing whitespace.
++  1028	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2508: trailing whitespace.
++  1032	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2513: trailing whitespace.
++  1037	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2517: trailing whitespace.
++  1041	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2527: trailing whitespace.
++  1051	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2531: trailing whitespace.
++  1055	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2535: trailing whitespace.
++  1059	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2540: trailing whitespace.
++  1064	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2544: trailing whitespace.
++  1068	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2554: trailing whitespace.
++  1078	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2558: trailing whitespace.
++  1082	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2562: trailing whitespace.
++  1086	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2567: trailing whitespace.
++  1091	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2571: trailing whitespace.
++  1095	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2572: trailing whitespace.
++  1096	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2583: trailing whitespace.
++  1107	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2587: trailing whitespace.
++  1111	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2591: trailing whitespace.
++  1115	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2596: trailing whitespace.
++  1120	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2600: trailing whitespace.
++  1124	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2610: trailing whitespace.
++  1134	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2614: trailing whitespace.
++  1138	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2618: trailing whitespace.
++  1142	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2623: trailing whitespace.
++  1147	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2627: trailing whitespace.
++  1151	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2637: trailing whitespace.
++  1161	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2641: trailing whitespace.
++  1165	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2645: trailing whitespace.
++  1169	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2650: trailing whitespace.
++  1174	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2654: trailing whitespace.
++  1178	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2664: trailing whitespace.
++  1188	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2668: trailing whitespace.
++  1192	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2672: trailing whitespace.
++  1196	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2677: trailing whitespace.
++  1201	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2681: trailing whitespace.
++  1205	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2691: trailing whitespace.
++  1215	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2695: trailing whitespace.
++  1219	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2699: trailing whitespace.
++  1223	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2704: trailing whitespace.
++  1228	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2708: trailing whitespace.
++  1232	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2718: trailing whitespace.
++  1242	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2722: trailing whitespace.
++  1246	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2726: trailing whitespace.
++  1250	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2731: trailing whitespace.
++  1255	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2735: trailing whitespace.
++  1259	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2745: trailing whitespace.
++  1269	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2749: trailing whitespace.
++  1273	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2753: trailing whitespace.
++  1277	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2758: trailing whitespace.
++  1282	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2762: trailing whitespace.
++  1286	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2772: trailing whitespace.
++  1296	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2776: trailing whitespace.
++  1300	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2780: trailing whitespace.
++  1304	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2785: trailing whitespace.
++  1309	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2789: trailing whitespace.
++  1313	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2790: trailing whitespace.
++  1314	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2811: trailing whitespace.
++  1335	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2815: trailing whitespace.
++  1339	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2819: trailing whitespace.
++  1343	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2824: trailing whitespace.
++  1348	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2829: trailing whitespace.
++  1353	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2830: trailing whitespace.
++  1354	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2840: trailing whitespace.
++  1364	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2844: trailing whitespace.
++  1368	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2848: trailing whitespace.
++  1372	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2853: trailing whitespace.
++  1377	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2857: trailing whitespace.
++  1381	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2858: trailing whitespace.
++  1382	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2859: trailing whitespace.
++  1383	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2882: trailing whitespace.
++  1406	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2884: trailing whitespace.
++  1408	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2907: trailing whitespace.
++  1431	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2910: trailing whitespace.
++  1434	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2912: trailing whitespace.
++  1436	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2915: trailing whitespace.
++  1439	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2917: trailing whitespace.
++  1441	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2920: trailing whitespace.
++  1444	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2922: trailing whitespace.
++  1446	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2925: trailing whitespace.
++  1449	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2927: trailing whitespace.
++  1451	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2930: trailing whitespace.
++  1454	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2933: trailing whitespace.
++  1457	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2935: trailing whitespace.
++  1459	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2937: trailing whitespace.
++  1461	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2939: trailing whitespace.
++  1463	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2942: trailing whitespace.
++  1466	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2945: trailing whitespace.
++  1469	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2948: trailing whitespace.
++  1472	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2951: trailing whitespace.
++  1475	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2954: trailing whitespace.
++  1478	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2957: trailing whitespace.
++  1481	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2960: trailing whitespace.
++  1484	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2962: trailing whitespace.
++  1486	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2964: trailing whitespace.
++  1488	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2966: trailing whitespace.
++  1490	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2968: trailing whitespace.
++  1492	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2970: trailing whitespace.
++  1494	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2973: trailing whitespace.
++  1497	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2975: trailing whitespace.
++  1499	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:2998: trailing whitespace.
++  1522	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3007: trailing whitespace.
++  1531	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3012: trailing whitespace.
++  1536	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3017: trailing whitespace.
++  1541	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3022: trailing whitespace.
++  1546	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3026: trailing whitespace.
++  1550	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3033: trailing whitespace.
++  1557	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3037: trailing whitespace.
++  1561	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3041: trailing whitespace.
++  1565	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3045: trailing whitespace.
++  1569	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3052: trailing whitespace.
++  1576	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3060: trailing whitespace.
++  1584	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3064: trailing whitespace.
++  1588	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3068: trailing whitespace.
++  1592	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3072: trailing whitespace.
++  1596	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3081: trailing whitespace.
++  1605	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3092: trailing whitespace.
++  1616	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3096: trailing whitespace.
++  1620	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3100: trailing whitespace.
++  1624	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3106: trailing whitespace.
++  1630	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3110: trailing whitespace.
++  1634	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3113: trailing whitespace.
++  1637	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3115: trailing whitespace.
++  1639	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3122: trailing whitespace.
++  1646	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3126: trailing whitespace.
++  1650	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3128: trailing whitespace.
++  1652	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3130: trailing whitespace.
++  1654	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3134: trailing whitespace.
++  1658	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3143: trailing whitespace.
++     5	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3144: trailing whitespace.
++     6	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3149: trailing whitespace.
++    11	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3153: trailing whitespace.
++    15	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3163: trailing whitespace.
++    25	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3167: trailing whitespace.
++    29	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:3213: trailing whitespace.
++    75	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6707: trailing whitespace.
++     7	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6710: trailing whitespace.
++    10	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6713: trailing whitespace.
++    13	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6716: trailing whitespace.
++    16	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6719: trailing whitespace.
++    19	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6722: trailing whitespace.
++    22	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6725: trailing whitespace.
++    25	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6736: trailing whitespace.
++    36	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6742: trailing whitespace.
++    42	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6744: trailing whitespace.
++    44	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6747: trailing whitespace.
++    47	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6751: trailing whitespace.
++    51	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6754: trailing whitespace.
++    54	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6762: trailing whitespace.
++    62	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6769: trailing whitespace.
++    69	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6776: trailing whitespace.
++    76	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6782: trailing whitespace.
++    82	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6787: trailing whitespace.
++    87	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6793: trailing whitespace.
++    93	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6800: trailing whitespace.
++   100	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6807: trailing whitespace.
++   107	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6815: trailing whitespace.
++   115	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6824: trailing whitespace.
++   124	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6845: trailing whitespace.
++    11	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6854: trailing whitespace.
++    20	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6862: trailing whitespace.
++    28	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6891: trailing whitespace.
++    25	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6900: trailing whitespace.
++    34	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6909: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6910: trailing whitespace.
++    44	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6915: trailing whitespace.
++    49	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6916: trailing whitespace.
++    50	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6924: trailing whitespace.
++    58	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6938: trailing whitespace.
++     2	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6944: trailing whitespace.
++     8	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6946: trailing whitespace.
++    10	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6949: trailing whitespace.
++    13	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6951: trailing whitespace.
++    15	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6965: trailing whitespace.
++    29	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6967: trailing whitespace.
++    31	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6975: trailing whitespace.
++    39	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6979: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6981: trailing whitespace.
++    45	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6985: trailing whitespace.
++    49	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6987: trailing whitespace.
++    51	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:6998: trailing whitespace.
++    62	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:7000: trailing whitespace.
++    64	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:7009: trailing whitespace.
++    73	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:7011: trailing whitespace.
++    75	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:7014: trailing whitespace.
++    78	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:7021: trailing whitespace.
++    85	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:7022: trailing whitespace.
++    86	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log:7028: trailing whitespace.
++    92	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/01-preamble.md:2: new blank line at EOF.
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:12: trailing whitespace.
++     7	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:16: trailing whitespace.
++    11	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:26: trailing whitespace.
++    21	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:56: trailing whitespace.
++    51	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:58: trailing whitespace.
++    53	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:100: trailing whitespace.
++    95	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:119: trailing whitespace.
++   114	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:124: trailing whitespace.
++   119	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:128: trailing whitespace.
++   123	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:140: trailing whitespace.
++     8	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:145: trailing whitespace.
++    13	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:171: trailing whitespace.
++    39	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:173: trailing whitespace.
++    41	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:175: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:177: trailing whitespace.
++    45	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:317: trailing whitespace.
++   185	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:360: trailing whitespace.
++   228	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:365: trailing whitespace.
++   233	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:382: trailing whitespace.
++    10	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:384: trailing whitespace.
++    12	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:391: trailing whitespace.
++    19	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:394: trailing whitespace.
++    22	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:398: trailing whitespace.
++    26	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:402: trailing whitespace.
++    30	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:408: trailing whitespace.
++    36	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:413: trailing whitespace.
++    41	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:415: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:426: trailing whitespace.
++    54	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:451: trailing whitespace.
++    79	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:503: trailing whitespace.
++   131	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:514: trailing whitespace.
++   142	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:527: trailing whitespace.
++   155	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:540: trailing whitespace.
++   168	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:559: trailing whitespace.
++   187	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:562: trailing whitespace.
++   190	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:566: trailing whitespace.
++   194	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:571: trailing whitespace.
++   199	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:593: trailing whitespace.
++   221	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:637: trailing whitespace.
++   265	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:641: trailing whitespace.
++   269	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:656: trailing whitespace.
++   284	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:657: trailing whitespace.
++   285	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:672: trailing whitespace.
++   300	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:675: trailing whitespace.
++   303	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:684: trailing whitespace.
++   312	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:690: trailing whitespace.
++   318	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:702: trailing whitespace.
++   330	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:715: trailing whitespace.
++   343	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:716: trailing whitespace.
++   344	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:720: trailing whitespace.
++   348	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:723: trailing whitespace.
++   351	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:726: trailing whitespace.
++   354	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:729: trailing whitespace.
++   357	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:732: trailing whitespace.
++   360	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:735: trailing whitespace.
++   363	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:736: trailing whitespace.
++   364	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:740: trailing whitespace.
++   368	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:743: trailing whitespace.
++   371	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:746: trailing whitespace.
++   374	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:747: trailing whitespace.
++   375	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:752: trailing whitespace.
++   380	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:758: trailing whitespace.
++   386	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:762: trailing whitespace.
++   390	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:777: trailing whitespace.
++   405	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:780: trailing whitespace.
++   408	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:790: trailing whitespace.
++   418	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:792: trailing whitespace.
++   420	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:799: trailing whitespace.
++   427	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:803: trailing whitespace.
++   431	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:813: trailing whitespace.
++   441	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:820: trailing whitespace.
++   448	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:824: trailing whitespace.
++   452	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:834: trailing whitespace.
++   462	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:837: trailing whitespace.
++   465	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:848: trailing whitespace.
++   476	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:858: trailing whitespace.
++   486	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:859: trailing whitespace.
++   487	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:864: trailing whitespace.
++   492	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:867: trailing whitespace.
++   495	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:870: trailing whitespace.
++   498	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:873: trailing whitespace.
++   501	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:877: trailing whitespace.
++   505	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:886: trailing whitespace.
++   514	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:894: trailing whitespace.
++   522	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:896: trailing whitespace.
++   524	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:912: trailing whitespace.
++   540	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:918: trailing whitespace.
++   546	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:928: trailing whitespace.
++   556	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:933: trailing whitespace.
++   561	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:950: trailing whitespace.
++   578	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:962: trailing whitespace.
++   590	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:971: trailing whitespace.
++   599	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:980: trailing whitespace.
++   608	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:990: trailing whitespace.
++   618	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1037: trailing whitespace.
++   665	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1060: trailing whitespace.
++   688	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1063: trailing whitespace.
++   691	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1067: trailing whitespace.
++   695	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1071: trailing whitespace.
++   699	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1073: trailing whitespace.
++   701	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1075: trailing whitespace.
++   703	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1080: trailing whitespace.
++   708	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1103: trailing whitespace.
++   731	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1106: trailing whitespace.
++   734	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1110: trailing whitespace.
++   738	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1114: trailing whitespace.
++   742	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1116: trailing whitespace.
++   744	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1118: trailing whitespace.
++   746	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1123: trailing whitespace.
++   751	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1155: trailing whitespace.
++   783	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1156: trailing whitespace.
++   784	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1158: trailing whitespace.
++   786	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1177: trailing whitespace.
++   805	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1178: trailing whitespace.
++   806	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1182: trailing whitespace.
++   810	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1184: trailing whitespace.
++   812	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1185: trailing whitespace.
++   813	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1193: trailing whitespace.
++   821	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1198: trailing whitespace.
++   826	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1204: trailing whitespace.
++   832	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1211: trailing whitespace.
++   839	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1215: trailing whitespace.
++   843	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1225: trailing whitespace.
++   853	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1226: trailing whitespace.
++   854	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1230: trailing whitespace.
++   858	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1247: trailing whitespace.
++   875	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1251: trailing whitespace.
++   879	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1255: trailing whitespace.
++   883	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1272: trailing whitespace.
++   900	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1281: trailing whitespace.
++   909	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1286: trailing whitespace.
++   914	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1293: trailing whitespace.
++   921	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1295: trailing whitespace.
++   923	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1298: trailing whitespace.
++   926	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1300: trailing whitespace.
++   928	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1305: trailing whitespace.
++   933	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1309: trailing whitespace.
++   937	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1312: trailing whitespace.
++   940	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1316: trailing whitespace.
++   944	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1334: trailing whitespace.
++   962	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1337: trailing whitespace.
++   965	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1343: trailing whitespace.
++   971	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1347: trailing whitespace.
++   975	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1361: trailing whitespace.
++   989	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1363: trailing whitespace.
++   991	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1367: trailing whitespace.
++   995	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1379: trailing whitespace.
++  1007	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1383: trailing whitespace.
++  1011	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1385: trailing whitespace.
++  1013	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1386: trailing whitespace.
++  1014	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1396: trailing whitespace.
++     6	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1398: trailing whitespace.
++     8	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1407: trailing whitespace.
++    17	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1411: trailing whitespace.
++    21	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1413: trailing whitespace.
++    23	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1417: trailing whitespace.
++    27	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1426: trailing whitespace.
++    36	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1428: trailing whitespace.
++    38	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1431: trailing whitespace.
++    41	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1434: trailing whitespace.
++    44	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1435: trailing whitespace.
++    45	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1442: trailing whitespace.
++    52	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1455: trailing whitespace.
++    65	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1464: trailing whitespace.
++    74	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1468: trailing whitespace.
++    78	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1478: trailing whitespace.
++    88	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1481: trailing whitespace.
++    91	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1489: trailing whitespace.
++    99	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1492: trailing whitespace.
++   102	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1495: trailing whitespace.
++   105	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1505: trailing whitespace.
++   115	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1507: trailing whitespace.
++   117	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1510: trailing whitespace.
++   120	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1591: trailing whitespace.
++   201	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1603: trailing whitespace.
++   213	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1607: trailing whitespace.
++   217	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1611: trailing whitespace.
++   221	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1616: trailing whitespace.
++   226	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1620: trailing whitespace.
++   230	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1630: trailing whitespace.
++   240	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1634: trailing whitespace.
++   244	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1638: trailing whitespace.
++   248	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1643: trailing whitespace.
++   253	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1647: trailing whitespace.
++   257	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1648: trailing whitespace.
++   258	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1659: trailing whitespace.
++   269	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1663: trailing whitespace.
++   273	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1667: trailing whitespace.
++   277	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1672: trailing whitespace.
++   282	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1676: trailing whitespace.
++   286	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1686: trailing whitespace.
++   296	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1690: trailing whitespace.
++   300	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1694: trailing whitespace.
++   304	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1699: trailing whitespace.
++   309	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1703: trailing whitespace.
++   313	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1704: trailing whitespace.
++   314	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1724: trailing whitespace.
++   334	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1740: trailing whitespace.
++   350	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1741: trailing whitespace.
++   351	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1761: trailing whitespace.
++   371	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1777: trailing whitespace.
++   387	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1778: trailing whitespace.
++   388	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1788: trailing whitespace.
++   398	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1792: trailing whitespace.
++   402	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1796: trailing whitespace.
++   406	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1801: trailing whitespace.
++   411	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1805: trailing whitespace.
++   415	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1806: trailing whitespace.
++   416	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1820: trailing whitespace.
++   430	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1824: trailing whitespace.
++   434	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1828: trailing whitespace.
++   438	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1833: trailing whitespace.
++   443	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1837: trailing whitespace.
++   447	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1847: trailing whitespace.
++   457	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1851: trailing whitespace.
++   461	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1855: trailing whitespace.
++   465	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1860: trailing whitespace.
++   470	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1864: trailing whitespace.
++   474	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1874: trailing whitespace.
++   484	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1878: trailing whitespace.
++   488	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1882: trailing whitespace.
++   492	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1887: trailing whitespace.
++   497	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1891: trailing whitespace.
++   501	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1901: trailing whitespace.
++   511	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1905: trailing whitespace.
++   515	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1909: trailing whitespace.
++   519	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1914: trailing whitespace.
++   524	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1918: trailing whitespace.
++   528	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1919: trailing whitespace.
++   529	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1929: trailing whitespace.
++   539	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1933: trailing whitespace.
++   543	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1937: trailing whitespace.
++   547	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1942: trailing whitespace.
++   552	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1946: trailing whitespace.
++   556	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1947: trailing whitespace.
++   557	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1957: trailing whitespace.
++   567	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1961: trailing whitespace.
++   571	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1965: trailing whitespace.
++   575	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1970: trailing whitespace.
++   580	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1974: trailing whitespace.
++   584	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1975: trailing whitespace.
++   585	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1994: trailing whitespace.
++   604	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:1995: trailing whitespace.
++   605	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2006: trailing whitespace.
++   616	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2010: trailing whitespace.
++   620	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2014: trailing whitespace.
++   624	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2019: trailing whitespace.
++   629	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2023: trailing whitespace.
++   633	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2033: trailing whitespace.
++   643	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2037: trailing whitespace.
++   647	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2041: trailing whitespace.
++   651	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2046: trailing whitespace.
++   656	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2050: trailing whitespace.
++   660	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2060: trailing whitespace.
++   670	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2064: trailing whitespace.
++   674	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2068: trailing whitespace.
++   678	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2073: trailing whitespace.
++   683	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2077: trailing whitespace.
++   687	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2087: trailing whitespace.
++   697	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2091: trailing whitespace.
++   701	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2095: trailing whitespace.
++   705	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2100: trailing whitespace.
++   710	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2104: trailing whitespace.
++   714	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2105: trailing whitespace.
++   715	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2116: trailing whitespace.
++   726	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2120: trailing whitespace.
++   730	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2124: trailing whitespace.
++   734	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2129: trailing whitespace.
++   739	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2133: trailing whitespace.
++   743	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2143: trailing whitespace.
++   753	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2147: trailing whitespace.
++   757	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2151: trailing whitespace.
++   761	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2156: trailing whitespace.
++   766	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2160: trailing whitespace.
++   770	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2170: trailing whitespace.
++   780	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2174: trailing whitespace.
++   784	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2178: trailing whitespace.
++   788	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2183: trailing whitespace.
++   793	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2187: trailing whitespace.
++   797	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2197: trailing whitespace.
++   807	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2201: trailing whitespace.
++   811	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2205: trailing whitespace.
++   815	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2210: trailing whitespace.
++   820	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2214: trailing whitespace.
++   824	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2224: trailing whitespace.
++   834	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2228: trailing whitespace.
++   838	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2232: trailing whitespace.
++   842	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2237: trailing whitespace.
++   847	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2241: trailing whitespace.
++   851	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2242: trailing whitespace.
++   852	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2261: trailing whitespace.
++   871	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2262: trailing whitespace.
++   872	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2281: trailing whitespace.
++   891	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2282: trailing whitespace.
++   892	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2303: trailing whitespace.
++   913	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2307: trailing whitespace.
++   917	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2311: trailing whitespace.
++   921	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2316: trailing whitespace.
++   926	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2321: trailing whitespace.
++   931	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2322: trailing whitespace.
++   932	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2333: trailing whitespace.
++   943	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2337: trailing whitespace.
++   947	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2341: trailing whitespace.
++   951	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2346: trailing whitespace.
++   956	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2350: trailing whitespace.
++   960	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2360: trailing whitespace.
++   970	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2364: trailing whitespace.
++   974	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2368: trailing whitespace.
++   978	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2373: trailing whitespace.
++   983	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2377: trailing whitespace.
++   987	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2387: trailing whitespace.
++   997	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2391: trailing whitespace.
++  1001	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2395: trailing whitespace.
++  1005	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2400: trailing whitespace.
++  1010	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2404: trailing whitespace.
++  1014	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2414: trailing whitespace.
++  1024	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2418: trailing whitespace.
++  1028	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2422: trailing whitespace.
++  1032	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2427: trailing whitespace.
++  1037	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2431: trailing whitespace.
++  1041	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2441: trailing whitespace.
++  1051	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2445: trailing whitespace.
++  1055	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2449: trailing whitespace.
++  1059	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2454: trailing whitespace.
++  1064	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2458: trailing whitespace.
++  1068	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2468: trailing whitespace.
++  1078	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2472: trailing whitespace.
++  1082	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2476: trailing whitespace.
++  1086	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2481: trailing whitespace.
++  1091	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2485: trailing whitespace.
++  1095	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2486: trailing whitespace.
++  1096	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2497: trailing whitespace.
++  1107	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2501: trailing whitespace.
++  1111	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2505: trailing whitespace.
++  1115	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2510: trailing whitespace.
++  1120	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2514: trailing whitespace.
++  1124	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2524: trailing whitespace.
++  1134	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2528: trailing whitespace.
++  1138	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2532: trailing whitespace.
++  1142	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2537: trailing whitespace.
++  1147	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2541: trailing whitespace.
++  1151	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2551: trailing whitespace.
++  1161	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2555: trailing whitespace.
++  1165	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2559: trailing whitespace.
++  1169	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2564: trailing whitespace.
++  1174	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2568: trailing whitespace.
++  1178	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2578: trailing whitespace.
++  1188	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2582: trailing whitespace.
++  1192	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2586: trailing whitespace.
++  1196	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2591: trailing whitespace.
++  1201	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2595: trailing whitespace.
++  1205	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2605: trailing whitespace.
++  1215	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2609: trailing whitespace.
++  1219	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2613: trailing whitespace.
++  1223	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2618: trailing whitespace.
++  1228	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2622: trailing whitespace.
++  1232	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2632: trailing whitespace.
++  1242	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2636: trailing whitespace.
++  1246	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2640: trailing whitespace.
++  1250	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2645: trailing whitespace.
++  1255	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2649: trailing whitespace.
++  1259	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2659: trailing whitespace.
++  1269	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2663: trailing whitespace.
++  1273	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2667: trailing whitespace.
++  1277	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2672: trailing whitespace.
++  1282	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2676: trailing whitespace.
++  1286	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2686: trailing whitespace.
++  1296	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2690: trailing whitespace.
++  1300	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2694: trailing whitespace.
++  1304	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2699: trailing whitespace.
++  1309	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2703: trailing whitespace.
++  1313	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2704: trailing whitespace.
++  1314	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2725: trailing whitespace.
++  1335	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2729: trailing whitespace.
++  1339	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2733: trailing whitespace.
++  1343	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2738: trailing whitespace.
++  1348	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2743: trailing whitespace.
++  1353	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2744: trailing whitespace.
++  1354	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2754: trailing whitespace.
++  1364	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2758: trailing whitespace.
++  1368	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2762: trailing whitespace.
++  1372	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2767: trailing whitespace.
++  1377	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2771: trailing whitespace.
++  1381	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2772: trailing whitespace.
++  1382	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2773: trailing whitespace.
++  1383	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2796: trailing whitespace.
++  1406	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2798: trailing whitespace.
++  1408	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2821: trailing whitespace.
++  1431	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2824: trailing whitespace.
++  1434	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2826: trailing whitespace.
++  1436	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2829: trailing whitespace.
++  1439	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2831: trailing whitespace.
++  1441	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2834: trailing whitespace.
++  1444	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2836: trailing whitespace.
++  1446	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2839: trailing whitespace.
++  1449	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2841: trailing whitespace.
++  1451	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2844: trailing whitespace.
++  1454	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2847: trailing whitespace.
++  1457	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2849: trailing whitespace.
++  1459	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2851: trailing whitespace.
++  1461	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2853: trailing whitespace.
++  1463	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2856: trailing whitespace.
++  1466	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2859: trailing whitespace.
++  1469	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2862: trailing whitespace.
++  1472	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2865: trailing whitespace.
++  1475	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2868: trailing whitespace.
++  1478	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2871: trailing whitespace.
++  1481	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2874: trailing whitespace.
++  1484	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2876: trailing whitespace.
++  1486	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2878: trailing whitespace.
++  1488	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2880: trailing whitespace.
++  1490	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2882: trailing whitespace.
++  1492	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2884: trailing whitespace.
++  1494	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2887: trailing whitespace.
++  1497	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2889: trailing whitespace.
++  1499	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2912: trailing whitespace.
++  1522	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2921: trailing whitespace.
++  1531	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2926: trailing whitespace.
++  1536	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2931: trailing whitespace.
++  1541	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2936: trailing whitespace.
++  1546	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2940: trailing whitespace.
++  1550	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2947: trailing whitespace.
++  1557	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2951: trailing whitespace.
++  1561	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2955: trailing whitespace.
++  1565	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2959: trailing whitespace.
++  1569	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2966: trailing whitespace.
++  1576	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2974: trailing whitespace.
++  1584	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2978: trailing whitespace.
++  1588	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2982: trailing whitespace.
++  1592	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2986: trailing whitespace.
++  1596	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:2995: trailing whitespace.
++  1605	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3006: trailing whitespace.
++  1616	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3010: trailing whitespace.
++  1620	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3014: trailing whitespace.
++  1624	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3020: trailing whitespace.
++  1630	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3024: trailing whitespace.
++  1634	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3027: trailing whitespace.
++  1637	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3029: trailing whitespace.
++  1639	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3036: trailing whitespace.
++  1646	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3040: trailing whitespace.
++  1650	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3042: trailing whitespace.
++  1652	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3044: trailing whitespace.
++  1654	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3048: trailing whitespace.
++  1658	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3057: trailing whitespace.
++     5	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3058: trailing whitespace.
++     6	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3063: trailing whitespace.
++    11	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3067: trailing whitespace.
++    15	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3077: trailing whitespace.
++    25	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3081: trailing whitespace.
++    29	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md:3127: trailing whitespace.
++    75	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:11: trailing whitespace.
++     7	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:14: trailing whitespace.
++    10	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:17: trailing whitespace.
++    13	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:20: trailing whitespace.
++    16	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:23: trailing whitespace.
++    19	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:26: trailing whitespace.
++    22	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:29: trailing whitespace.
++    25	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:40: trailing whitespace.
++    36	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:46: trailing whitespace.
++    42	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:48: trailing whitespace.
++    44	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:51: trailing whitespace.
++    47	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:55: trailing whitespace.
++    51	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:58: trailing whitespace.
++    54	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:66: trailing whitespace.
++    62	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:73: trailing whitespace.
++    69	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:80: trailing whitespace.
++    76	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:86: trailing whitespace.
++    82	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:91: trailing whitespace.
++    87	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:97: trailing whitespace.
++    93	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:104: trailing whitespace.
++   100	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:111: trailing whitespace.
++   107	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:119: trailing whitespace.
++   115	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:128: trailing whitespace.
++   124	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:149: trailing whitespace.
++    11	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:158: trailing whitespace.
++    20	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:166: trailing whitespace.
++    28	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:195: trailing whitespace.
++    25	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:204: trailing whitespace.
++    34	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:213: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:214: trailing whitespace.
++    44	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:219: trailing whitespace.
++    49	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:220: trailing whitespace.
++    50	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:228: trailing whitespace.
++    58	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:242: trailing whitespace.
++     2	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:248: trailing whitespace.
++     8	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:250: trailing whitespace.
++    10	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:253: trailing whitespace.
++    13	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:255: trailing whitespace.
++    15	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:269: trailing whitespace.
++    29	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:271: trailing whitespace.
++    31	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:279: trailing whitespace.
++    39	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:283: trailing whitespace.
++    43	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:285: trailing whitespace.
++    45	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:289: trailing whitespace.
++    49	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:291: trailing whitespace.
++    51	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:302: trailing whitespace.
++    62	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:304: trailing whitespace.
++    64	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:313: trailing whitespace.
++    73	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:315: trailing whitespace.
++    75	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:318: trailing whitespace.
++    78	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:325: trailing whitespace.
++    85	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:326: trailing whitespace.
++    86	
+manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md:332: trailing whitespace.
++    92	
+Whitespace warnings detected; original evidence is preserved.
+
+===== COMMIT =====
+[integration/local-and-github-20261130-051355 424af6131] docs: reconstruct Earlgrey EDN extraction report
+ 20 files changed, 16087 insertions(+)
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/INDEX.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/README.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/01-preamble.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/02-edn-protocol-extraction.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/03-source-revision-and-provenance.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/04-edn-source-file-inventory.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/06-rtl-state-machines-and-handshake-signals.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/07-edn-interface-and-connections.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/08-edn-dv-file-inventory.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/09-edn-dv-tests-and-checkers.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/10-edn-assertions-and-formal-properties.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/12-edn-consumer-and-endpoint-inventory.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/13-edn-change-history.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/14-edn-file-hash-manifest.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/15-local-verification-tool-availability.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/16-lab-architectural-boundary.md
+ create mode 100644 manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/17-generated-report-location.md
+
+===== PUSH =====
+To https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git
+   3d49385be..424af6131  integration/local-and-github-20261130-051355 -> integration/local-and-github-20261130-051355
+
+===== VERIFY REMOTE =====
+From https://github.com/mikethi/zuma-husky-virtual-hardware-lab
+ * branch                integration/local-and-github-20261130-051355 -> FETCH_HEAD
+Local:  424af6131307ae681c058e1f2366a0ec46468c64
+Remote: 424af6131307ae681c058e1f2366a0ec46468c64
+
+===== VERIFY COMMITTED FILES =====
+100644 blob fae84b8ec98abeafde8142e148720aa48375cfc3    1689	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/INDEX.md
+100644 blob f400f601dc26e28b4d5ad64487423154a33ed9f3     847	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/README.md
+100644 blob b47982b4aa99fddb32de2699a21ec4d4c9f0ab39  856240	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/original-extraction.log
+100644 blob 33a53b2c50a0fc223fb1fea19faf52b5787f25a6      13	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/01-preamble.md
+100644 blob 22e610fa68228041aba1a0d7dad27f91e4b202ce     200	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/02-edn-protocol-extraction.md
+100644 blob 60fdef5885f91c84a4e1253c7108b90d682c8867     286	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/03-source-revision-and-provenance.md
+100644 blob 3bee20651c6937264a365374bdab5aedaef03627    2337	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/04-edn-source-file-inventory.md
+100644 blob c3d7d475c32a75abfe773812f5b701105e44944d  119526	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/05-core-rtl-files.md
+100644 blob 5a10245e4fdfad9a48fb8748ba857eff173c0c79  198222	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/06-rtl-state-machines-and-handshake-signals.md
+100644 blob cc641093debdb7b141204dea7b0618fb10ce6054  153166	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/07-edn-interface-and-connections.md
+100644 blob a43efc52ffcafb2cacc000d4c6e46d61f5c33034    1495	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/08-edn-dv-file-inventory.md
+100644 blob b179c7619e98aa1326b18eb03fb5644b9a154d9a  175757	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/09-edn-dv-tests-and-checkers.md
+100644 blob 13d911ef1ab34493b74bc788c71b6c24214f9f8f   30713	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/10-edn-assertions-and-formal-properties.md
+100644 blob 7f9791a00a74c3ce16a1442cb2e44dd25b356182   15478	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/11-edn-simulation-configuration.md
+100644 blob 19901a48e78200dbbb784ff4f0088f5ec1a3685b  141789	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/12-edn-consumer-and-endpoint-inventory.md
+100644 blob c5c8b0b5269fe1ae9cc1eaed6ffaf50e5ebac436    5023	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/13-edn-change-history.md
+100644 blob 44c0a2e74b88bbd743fa47be9221e41278f618f3   10523	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/14-edn-file-hash-manifest.md
+100644 blob e59c3066398a2b54515730d14ed8425cb6e3704f     442	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/15-local-verification-tool-availability.md
+100644 blob 83ad3458b2ee53984741af392aacecfad3d37f11     763	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/16-lab-architectural-boundary.md
+100644 blob 514470e7b1d03c145d5c0dd484d120536412dc9b     151	manifests/earlgrey-edn-protocol-reconstructed-20261201-100043/sections/17-generated-report-location.md
+## integration/local-and-github-20261130-051355...origin/integration/local-and-github-20261130-051355
+?? README.md.bak-20261130-064310
+?? docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md.bak-20261201-075925
+?? main
+?? "n' '=== SUBMODULE PLAN FILE HASHES ==='"
+
+Published directory: manifests/earlgrey-edn-protocol-reconstructed-20261201-100043
+Published sections:  17
+Commit: 424af6131307ae681c058e1f2366a0ec46468c64
+Publication log: /home/builder/logs/earlgrey-edn-report-publication-20261201-100043.log
+===== COMPLETE =====
