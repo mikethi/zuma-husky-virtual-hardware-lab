@@ -273,3 +273,123 @@ inspection or historical test notes alone:
 ## Evidence scope and device-tree interpretation
 
 Use [the physical evidence catalog](../hardware/HUSKY-PHYSICAL-EVIDENCE-CATALOG.md) alongside upstream [Omamobile device status](https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md). Keep these states separate: DT node exists; DTB/DTBO compiles; overlay applies; driver probes; a physical operation is observed; subsystem survives reset/suspend/recovery. Compiled GNSS overlays do not prove receiver operation; modem source/overlay stages did not bring the modem online; AoC SMMU generation mismatches have caused resets. Record unit, kernel, overlay, source revision, IRQ, clock, reset, IOMMU and memory-region provenance for each extracted relationship.
+
+## Omarchy reference baseline and complete build-toolchain reuse
+
+The Omarchy Mobile Husky implementation is the reference implementation
+for this DTB/DTBO work. The user has confirmed that the Omarchy DTBO has
+already worked on the physical device. Treat that result as established
+historical device evidence and the known-good comparison baseline.
+
+### 1. Known-working Omarchy DTBO
+
+- [x] Record the Omarchy Husky DTBO as the known-working device baseline.
+- [x] Preserve the established configuration:
+  - DTB: `exynos/google/zuma-husky.dtb`
+  - Overlay: `husky-m1-overlay.dts`
+  - Board ID: `0x40206`
+  - Board revision: `0x10000`
+- [ ] Identify the exact Omarchy source commit used for the successful
+  device result.
+- [ ] Record the original build invocation and source inputs.
+- [ ] Record the known-good `dtbo.img` SHA-256 and available device-test
+  evidence.
+- [ ] Compare the current repository's DTBO metadata and payload against
+  the Omarchy baseline.
+
+Do not alter board ID, board revision, overlay contents, entry ordering
+or packaging behavior without a specific source-backed reason.
+
+### 2. Import the complete Omarchy toolchain
+
+Use the actual Omarchy Mobile provisioning implementation as the
+source of truth. Import and follow:
+
+- `tools/fetch-toolchain`
+- `tools/toolchain.lock`
+- The associated container and build definitions.
+- Every dependency manifest and setup step referenced by those files.
+
+Do not create a partial substitute toolchain or silently use floating
+versions or unrelated host-installed tools.
+
+The expected pinned environment includes:
+
+- Android Clang `clang-r596125` (Clang 22.0.2).
+- LLVM source revision
+  `de03d430485c884861198b25459851f429cbdbad`.
+- `mkbootimg`.
+- `mkdtboimg`.
+- `avbtool`.
+- The complete Python dependency environment.
+- All declared system build packages.
+- Required source checkouts and submodules.
+- The pinned Ubuntu 24.04 build container, including its immutable
+  image digest where provided by Omarchy.
+
+These are not an exhaustive substitute for reading the lockfile:
+every dependency declared by the actual provisioning implementation
+must be accounted for.
+
+### 3. Provisioning and dependency verification
+
+- [ ] Inspect the actual Omarchy fetch script and lockfile.
+- [ ] Record their repository commit and SHA-256 hashes.
+- [ ] Extract every declared tool version, URL, checksum and dependency.
+- [ ] Reuse the original provisioning scripts and pinned revisions.
+- [ ] Verify the provisioned environment at
+  `/home/builder/.cache/omamobile/toolchain`.
+- [ ] Verify the actual compiler, linker, DTC, image utilities and
+  Python dependencies used by the build.
+- [ ] Record the container image digest and dependency revisions.
+- [ ] Ensure the Husky build runner invokes the provisioned Omarchy
+  tools rather than unrelated PATH entries.
+
+### 4. Reproducible build integration
+
+- [ ] Record the Omarchy source revision and imported kernel revision.
+- [ ] Record the exact toolchain lockfile and fetch-script hashes.
+- [ ] Record all dependencies and submodule revisions.
+- [ ] Build in a clean, uniquely named output directory.
+- [ ] Preserve the complete build command and relevant environment.
+- [ ] Generate the Husky DTB using the pinned environment.
+- [ ] Compile the intended overlay using the pinned environment.
+- [ ] Package the DTBO using the original configured board identifiers.
+- [ ] Record generated artifact hashes and tool versions.
+
+### 5. Known-good artifact comparison
+
+Compare the newly generated artifacts against the known-working
+Omarchy implementation:
+
+- Base DTB identity and compatible strings.
+- Overlay source and compiled overlay payload.
+- DTBO board ID and board revision.
+- DTBO entry ordering and metadata.
+- DTBO image header and packaging format.
+- Generated artifact SHA-256 values.
+
+Do not replace a known-working Omarchy implementation with a
+different implementation merely because the latter compiles.
+
+### 6. Evidence and status discipline
+
+The successful historical Omarchy physical-device DTBO is the
+reference baseline.
+
+Keep these separate:
+
+1. Historical physical-device success.
+2. Toolchain and dependency import.
+3. Reproducible current-source build.
+4. Generated DTB and DTBO inspection.
+5. Artifact comparison with Omarchy.
+6. Boot-image and AVB validation.
+7. Bootloader acceptance.
+8. Physical boot and hardware initialization.
+
+Only mark a stage complete when its own evidence exists.
+
+This plan addition authorizes documentation and build-environment
+preparation only. It does not authorize flashing, partition writes
+or device rebooting.
