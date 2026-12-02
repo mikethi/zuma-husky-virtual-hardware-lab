@@ -1,5 +1,7 @@
 # Zuma-Husky Virtual Hardware Lab
 
+[Ordered task roadmap](TASKSREADME.md)
+
 A source-provenance-preserving engineering workspace for investigating and
 developing a high-fidelity virtual hardware environment for Google Pixel 8 Pro
 (Husky), Tensor G3 (Zuma / GS301), and associated hardware and firmware.
@@ -54,32 +56,32 @@ subsystem is fully implemented or physically verified.
 
 ### Repository foundation and provenance
 
-- [x] Establish the laboratory repository and source-project structure.
-- [x] Preserve the four principal source projects as independent submodules.
-- [x] Maintain the separate Google Husky integration target.
-- [x] Preserve imported snapshots and source provenance.
-- [x] Create a history-preserving local/GitHub integration commit.
-- [x] Add the Weaver endpoint architecture document to the project.
-- [ ] Complete the local/GitHub integration pull-request lifecycle.
-- [ ] Automate source revision and submodule consistency checks.
-- [ ] Document repeatable source-update procedures.
+- [x] 🟩 **Establish the laboratory repository and source-project structure.**
+- [x] 🟩 **Preserve the four principal source projects as independent submodules.**
+- [x] 🟢 **Maintain the separate Google Husky integration target.**
+- [x] 🟡 **Preserve imported snapshots and source provenance.**
+- [x] 🟡 **Create a history-preserving local/GitHub integration commit.**
+- [x] 🟡 **Add the Weaver endpoint architecture document to the project.**
+- [ ] 🟠 Complete the local/GitHub integration pull-request lifecycle.
+- [ ] 🔴 Automate source revision and submodule consistency checks.
+- [ ] 🔴 Document repeatable source-update procedures.
 
 Plan: [Repository integration and provenance](docs/plans/REPOSITORY-INTEGRATION-AND-PROVENANCE-PLAN.md)
 
 ### Husky DTB/DTBO and boot-image pipeline
 
-- [x] Identify the Husky kernel DTB build target.
-- [x] Identify the Omamobile Husky device configuration.
-- [x] Identify the Husky M1 overlay and board identifiers.
-- [x] Trace the source-declared DTB and DTBO build/package implementation.
-- [x] Complete the V8 source-level execution-path audit.
-- [ ] Rebuild and verify the DTB from recorded inputs.
-- [ ] Compile and inspect the intended overlays.
-- [ ] Verify packaged DTBO board identifiers and revisions.
-- [ ] Verify boot-image assembly and DTB/DTBO inclusion.
-- [ ] Verify AVB footer and vbmeta-chain consistency.
-- [ ] Verify bootloader acceptance.
-- [ ] Verify physical boot and hardware initialization.
+- [x] 🟩 **Identify the Husky kernel DTB build target.**
+- [x] 🟩 **Identify the Omamobile Husky device configuration.**
+- [x] 🟢 **Identify the Husky M1 overlay and board identifiers.**
+- [x] 🟢 **Trace the source-declared DTB and DTBO build/package implementation.**
+- [x] 🟢 **Complete the V8 source-level execution-path audit.**
+- [ ] 🟡 Rebuild and verify the DTB from recorded inputs.
+- [ ] 🟡 Compile and inspect the intended overlays.
+- [ ] 🟠 Verify packaged DTBO board identifiers and revisions.
+- [ ] 🟠 Verify boot-image assembly and DTB/DTBO inclusion.
+- [ ] 🟠 Verify AVB footer and vbmeta-chain consistency.
+- [ ] 🔴 Verify bootloader acceptance.
+- [ ] 🔴 Verify physical boot and hardware initialization.
 
 Plan: [Husky DTB/DTBO build and validation](docs/plans/HUSKY-DTB-DTBO-BUILD-AND-VALIDATION-PLAN.md)
 
@@ -89,16 +91,16 @@ Evidence:
 
 ### Kernel and Linux integration
 
-- [x] Identify the Husky device and kernel configuration.
-- [x] Identify the Omamobile kernel build workflow.
-- [x] Produce the Husky kernel/modules build archive.
-- [x] Verify the modules archive's Zstandard integrity.
-- [x] Record the archive hash and module count.
-- [ ] Reproduce the build from recorded source and toolchain revisions.
-- [ ] Verify kernel image and configuration hashes.
-- [ ] Verify module dependency and installation metadata.
-- [ ] Validate boot-image compatibility.
-- [ ] Verify physical driver initialization.
+- [x] 🟩 **Identify the Husky device and kernel configuration.**
+- [x] 🟩 **Identify the Omamobile kernel build workflow.**
+- [x] 🟢 **Produce the Husky kernel/modules build archive.**
+- [x] 🟢 **Verify the modules archive's Zstandard integrity.**
+- [x] 🟡 **Record the archive hash and module count.**
+- [ ] 🟡 Reproduce the build from recorded source and toolchain revisions.
+- [ ] 🟠 Verify kernel image and configuration hashes.
+- [ ] 🟠 Verify module dependency and installation metadata.
+- [ ] 🔴 Validate boot-image compatibility.
+- [ ] 🔴 Verify physical driver initialization.
 
 Plan: [Husky kernel integration and validation](docs/plans/HUSKY-KERNEL-INTEGRATION-AND-VALIDATION-PLAN.md)
 
@@ -110,18 +112,18 @@ SHA-256:
 
 ### Titan M2, GSC and Weaver
 
-- [x] Separate the GSA/AoC and GSC/Weaver investigations.
-- [x] Examine recovery-derived Weaver service and transport references.
-- [x] Record the referenced `/dev/gsc0` and `GSC_IOC_GSA_NOS_CALL` path.
-- [x] Identify the Android-facing Weaver operations.
-- [x] Separate Weaver transport from recovery storage-proxy/RPMB.
-- [x] Document the proposed serialized GSC transport architecture.
-- [x] Record the initial Titan M2 provenance milestone.
-- [ ] Verify the actual Husky kernel GSC interface.
-- [ ] Verify the shipping service-to-transport relationship.
-- [ ] Implement a bounded virtual Weaver model.
-- [ ] Test reset, timeout, concurrency and uncertain-write behavior.
-- [ ] Obtain physical-device evidence.
+- [x] 🟩 **Separate the GSA/AoC and GSC/Weaver investigations.**
+- [x] 🟩 **Examine recovery-derived Weaver service and transport references.**
+- [x] 🟢 **Record the referenced `/dev/gsc0` and `GSC_IOC_GSA_NOS_CALL` path.**
+- [x] 🟢 **Identify the Android-facing Weaver operations.**
+- [x] 🟢 **Separate Weaver transport from recovery storage-proxy/RPMB.**
+- [x] 🟡 **Document the proposed serialized GSC transport architecture.**
+- [x] 🟡 **Record the initial Titan M2 provenance milestone.**
+- [ ] 🟠 Verify the actual Husky kernel GSC interface.
+- [ ] 🟠 Verify the shipping service-to-transport relationship.
+- [ ] 🟠 Implement a bounded virtual Weaver model.
+- [ ] 🔴 Test reset, timeout, concurrency and uncertain-write behavior.
+- [ ] 🔴 Obtain physical-device evidence.
 
 Plan: [Titan M2 provenance investigation](docs/plans/TITAN-M2-PROVENANCE-INVESTIGATION-PLAN.md)
 
@@ -134,58 +136,58 @@ Evidence:
 
 ### OpenTitan Earlgrey reference
 
-- [x] Import and preserve the Earlgrey reference source.
-- [x] Inspect EDN source and state-machine components.
-- [x] Identify the two top-level EDN instances and endpoint structure.
-- [x] Establish the boundary between reusable verification patterns and
+- [x] 🟩 **Import and preserve the Earlgrey reference source.**
+- [x] 🟢 **Inspect EDN source and state-machine components.**
+- [x] 🟢 **Identify the two top-level EDN instances and endpoint structure.**
+- [x] 🟡 **Establish the boundary between reusable verification patterns and**
   Titan M2-specific behavior.
-- [ ] Extract reusable handshake, reset and backpressure test patterns.
-- [ ] Create laboratory-owned verification components.
-- [ ] Validate adapted components independently.
+- [ ] 🟠 Extract reusable handshake, reset and backpressure test patterns.
+- [ ] 🟠 Create laboratory-owned verification components.
+- [ ] 🔴 Validate adapted components independently.
 
 Plan: [Earlgrey reference and verification](docs/plans/EARLGREY-REFERENCE-AND-VERIFICATION-PLAN.md)
 
 ### Virtual Zuma hardware environment
 
-- [x] Establish the virtual-hardware objective and evidence policy.
-- [x] Inventory the initial source foundation.
-- [x] Identify major subsystem integration targets.
-- [ ] Define the Zuma machine topology and address-space model.
-- [ ] Evaluate QEMU machine and device-model extension points.
-- [ ] Define CPU, interconnect, interrupt and DMA models.
-- [ ] Define clock, reset and power-state models.
-- [ ] Integrate device-tree-derived hardware descriptions.
-- [ ] Model firmware and Linux-driver interfaces.
-- [ ] Build subsystem simulation and regression tests.
-- [ ] Compare virtual behavior against physical Husky measurements.
+- [x] 🟩 **Establish the virtual-hardware objective and evidence policy.**
+- [x] 🟩 **Inventory the initial source foundation.**
+- [x] 🟢 **Identify major subsystem integration targets.**
+- [ ] 🟢 Define the Zuma machine topology and address-space model.
+- [ ] 🟡 Evaluate QEMU machine and device-model extension points.
+- [ ] 🟡 Define CPU, interconnect, interrupt and DMA models.
+- [ ] 🟡 Define clock, reset and power-state models.
+- [ ] 🟠 Integrate device-tree-derived hardware descriptions.
+- [ ] 🟠 Model firmware and Linux-driver interfaces.
+- [ ] 🔴 Build subsystem simulation and regression tests.
+- [ ] 🔴 Compare virtual behavior against physical Husky measurements.
 
 Plan: [Virtual Zuma architecture and implementation roadmap](docs/plans/VIRTUAL-ZUMA-ARCHITECTURE-AND-IMPLEMENTATION-ROADMAP.md)
 
 ### Storage, GPU and connectivity
 
-- [x] Identify UFS, GPU, wireless and graphics-proxy investigation targets.
-- [ ] Validate the UFS/pinctrl proof of concept.
-- [ ] Establish the storage-controller model.
-- [ ] Investigate Mali-G715 and `1f000000.mali`.
-- [ ] Investigate BCM4389/bcmdhd.
-- [ ] Investigate HuskyFE and glproxy/vkproxy.
-- [ ] Establish display, wireless and peripheral models.
-- [ ] Compare modeled behavior with physical observations.
+- [x] 🟩 **Identify UFS, GPU, wireless and graphics-proxy investigation targets.**
+- [ ] 🟢 Validate the UFS/pinctrl proof of concept.
+- [ ] 🟢 Establish the storage-controller model.
+- [ ] 🟡 Investigate Mali-G715 and `1f000000.mali`.
+- [ ] 🟡 Investigate BCM4389/bcmdhd.
+- [ ] 🟠 Investigate HuskyFE and glproxy/vkproxy.
+- [ ] 🟠 Establish display, wireless and peripheral models.
+- [ ] 🔴 Compare modeled behavior with physical observations.
 
 Plan: [Zuma peripheral and subsystem integration](docs/plans/ZUMA-PERIPHERAL-AND-SUBSYSTEM-INTEGRATION-PLAN.md)
 
 ### Verification and evidence infrastructure
 
-- [x] Establish source-inspection and provenance-reporting conventions.
-- [x] Establish audit manifest and log locations.
-- [x] Establish distinct source, build, artifact, simulation and physical
+- [x] 🟩 **Establish source-inspection and provenance-reporting conventions.**
+- [x] 🟩 **Establish audit manifest and log locations.**
+- [x] 🟢 **Establish distinct source, build, artifact, simulation and physical**
   evidence categories.
-- [ ] Standardize manifest schemas.
-- [ ] Automate report and artifact hash recording.
-- [ ] Add repeatable build and artifact verification.
-- [ ] Add subsystem simulation regression tests.
-- [ ] Add formal verification where appropriate.
-- [ ] Establish physical-device reference procedures.
+- [ ] 🟡 Standardize manifest schemas.
+- [ ] 🟡 Automate report and artifact hash recording.
+- [ ] 🟡 Add repeatable build and artifact verification.
+- [ ] 🟠 Add subsystem simulation regression tests.
+- [ ] 🔴 Add formal verification where appropriate.
+- [ ] 🔴 Establish physical-device reference procedures.
 
 Plan: [Verification and evidence management](docs/plans/VERIFICATION-AND-EVIDENCE-MANAGEMENT-PLAN.md)
 
@@ -797,17 +799,17 @@ Key documents:
 
 ### Integration tasks
 
-- [ ] Resolve the exact D: path for the LWIZ expanded-region inventory.
-- [ ] Fingerprint source inputs and runtime module files.
-- [ ] Implement structured DTS/DTB parsing and phandle resolution.
-- [ ] Build resource and provider/consumer dependency graphs.
-- [ ] Match device-tree compatibles to drivers and probe dependencies.
-- [ ] Map driver sources through Kbuild and Kconfig dependency closure.
-- [ ] Reconcile runtime modules, vermagic, dependencies, aliases, and symbols.
-- [ ] Generate and validate a proposed Husky kernel configuration.
-- [ ] Implement virtual hardware models in dependency order.
-- [ ] Run parser, graph, build, artifact, and virtual-device tests.
-- [ ] Update the evidence register with independently verified results.
+- [ ] 🟩 Resolve the exact D: path for the LWIZ expanded-region inventory.
+- [ ] 🟩 Fingerprint source inputs and runtime module files.
+- [ ] 🟢 Implement structured DTS/DTB parsing and phandle resolution.
+- [ ] 🟢 Build resource and provider/consumer dependency graphs.
+- [ ] 🟡 Match device-tree compatibles to drivers and probe dependencies.
+- [ ] 🟡 Map driver sources through Kbuild and Kconfig dependency closure.
+- [ ] 🟡 Reconcile runtime modules, vermagic, dependencies, aliases, and symbols.
+- [ ] 🟠 Generate and validate a proposed Husky kernel configuration.
+- [ ] 🟠 Implement virtual hardware models in dependency order.
+- [ ] 🔴 Run parser, graph, build, artifact, and virtual-device tests.
+- [ ] 🔴 Update the evidence register with independently verified results.
 
 **Evidence boundary:** source presence, module-file presence, successful builds, and successful flashing are not equivalent to driver initialization or physical boot.
 
